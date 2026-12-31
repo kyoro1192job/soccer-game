@@ -812,6 +812,11 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:landscape) and (max-height:600px){.tdet .ph .fw,.tdet .ph .fw .face{width:38px;height:38px}.tdet .meta{margin:3px 0}.tdet .apts{margin:4px 0}.tdet .srs{gap:1px;margin-top:3px}.ord .pd2 .srs{gap:0}.ord .pd2 .sr{font-size:11px;line-height:1.3;gap:0 5px;padding:0 2px}.ord .pd2 .sr em{font-size:12px}.ord .pd2 .sr .rk{font-size:11px;line-height:1.25}.pbox .row{margin-top:-30px}.box.scq{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px;max-height:calc(var(--vh) - 8px)}.scq h2{font-size:17px;margin:0}.scq .hint{margin:1px 0 5px;font-size:12px}.scq .row{grid-area:1/2/3/3;margin:0}.scq .row button{padding-block:6px;font-size:14px}.scq .scl{grid-area:3/1/4/3}.box.fresh{max-height:calc(var(--vh) - 8px)}.box.fresh .frt{padding:3px 6px;gap:2px}.box.fresh .frs{gap:1px 3px}.box.fresh .frs .rk{line-height:1.2}.ord .pd2 .apts{margin:3px 0}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}body.au .tdet{zoom:.9}}
 /* thicker outlines take room from the text inside */
 .prq .row .pfx{padding-block:0;line-height:1}
+/* the choice of the prefecture the school moves to */
+.mvq .pfb small{margin-left:2px;font-size:11.5px;color:var(--mut)}.mvq .row .mvn,.mvq .mvn small{background:var(--yl);color:var(--ink)}.mvc{background:var(--soft);border-radius:3px;padding:8px 12px;margin:0 0 8px;font-size:17px}.mvc p{margin:0}.mvc b{font-size:20px}
+@media(orientation:landscape) and (max-width:740px){.mvq .pfb{padding:0;font-size:12px;letter-spacing:-.08em}.mvq .pfb small{margin-left:1px;font-size:10px}}
+@media(orientation:landscape) and (max-height:350px){.box.mvs{padding:12px 16px}.mvs .row{margin-top:8px}}
+@media(orientation:portrait){.box.mvq{padding:12px}.mvq .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}.mvq .row button{min-height:40px;margin:0;padding:2px 0;font-size:14px;line-height:1.15}.mvq .pfb{background:#e4ebe0;border-radius:3px}.mvq .pfb small{display:block;margin:0}.mvq .row .pfx{grid-column:-4/-1}}
 @media(orientation:landscape) and (max-height:600px){.tf2 input,.tf2 .pkb{padding:0 6px}}
 /* soccer: the whole squad on one screen, names of the abilities in full */
 .sr{grid-template-columns:6.4em minmax(0,1fr) 20px 1.9em;border-radius:3px}.srs.x .sr{grid-template-columns:6.4em minmax(0,1fr) 20px 1.9em 2.9em}.sr .rk,.nv .rk,.frs .rk{border-radius:3px}.sbr,.sbr>i{border-radius:3px}.sr.fo{background:#fff0b3}
@@ -1805,8 +1810,14 @@ function advanceHalf(notes){
 }
 /* the 3rd years leave the club once our run in 新春全国大会予選 → 新春全国大会 → 世界大会 is over and no 冬の全国大会 is left to play either (stay3) */
 const RETIRE=['hk','ktn','hkn','wc'],stay3=()=>RETIRE.some(id=>TOURS[id].nt&&natIn(id)&&S.hw<schAt(id));
+/* the players who have left the club (S.alu, oldest first), as they were on their last day; kept small, since the whole save has to fit in one document.
+   y: the year of their last season, i id, n name, p position, h height, r personality, f face, s abilities (STK order), a aptitudes (APTO order);
+   only when they apply: k special abilities, g genius, l left-handed, c captain, e ace */
+function keepAlu(g,y){(S.alu=S.alu||[]).push(...g.map(p=>({y,i:p.id,n:p.name,p:p.pos,h:p.h,r:p.per,f:p.face,s:STK.map(k=>p[k]),a:APTO.map(k=>apt(p,k)),
+  ...((p.sk||[]).length?{k:p.sk}:{}),...(p.gen?{g:1}:{}),...(p.lh?{l:1}:{}),...(S.capt===p.id?{c:1}:{}),...(S.ace===p.id?{e:1}:{})})));}
 function retire3(notes){
   const g=S.players.filter(p=>p.grade>=3);if(!g.length)return;
+  keepAlu(g,S.year);
   S.players=S.players.filter(p=>p.grade<3);S.retN=(S.retN||0)+g.length;
   if(!P(S.ace))S.ace=null;if(!P(S.capt))S.capt=null;
   autoLineup();
@@ -1861,6 +1872,7 @@ const FRN=[7,7,7,8,8,8,9,9];
 function newYear(notes){
   S.year++;
   const g=S.players.filter(p=>p.grade>=3),gn=g.length+(S.retN||0);delete S.retN;
+  keepAlu(g,S.year-1);
   S.players=S.players.filter(p=>p.grade<3);
   S.players.forEach(p=>p.grade++);
   const mo=S.mgrs.filter(m=>m.grade>=3),mn=newMgr(1);S.mgrs=S.mgrs.filter(m=>m.grade<3);S.mgrs.forEach(m=>m.grade++);S.mgrs.push(mn);
@@ -1894,6 +1906,28 @@ function getTour(id){
   const sc=field(id);
   S.tour={id,y:S.year,alive:shuffle(['me',...sc.map((s,i)=>i)]),round:0,out:false,champ:null,res:[]};
   return S.tour;
+}
+/* the school may move to another prefecture every MOVE.y years, in April (4年目, 7年目 …; S.mvY: the year it was last asked). The players, cards, money,
+   rank and records stay; the 15 other schools are new ones, of the level of the new prefecture. Its place among the national schools goes
+   to one of the prefecture left behind */
+const MOVE={y:3};
+const mvDue=()=>S.year>1&&(S.year-1)%MOVE.y===0&&S.mvY!==S.year&&SCH[S.hw].m===4&&!(S.lg&&S.lg.y===S.year&&S.lg.g.length);/* not once the league has begun */
+function moveTo(pf){
+  const old=S.pf,used=natUsed(S.nat||[]),rks=PRKS[PLV[pf]];
+  S.pf=pf;S.schools=rks.map(rk=>{let n;do n=schoolName();while(used.has(n));used.add(n);return {name:n,rk,b:rk,v:schoolV(rk)};});
+  if(S.nat){const ps=S.nat.map(x=>x.p);S.nat=S.nat.map(s=>s.p!==pf?s:natSchool(s.rk,prefOk(old)&&!ps.includes(old)?old:natNear(pf,ps),used));}
+  S.pm=S.tour=S.lg=null;/* the league is one of the new prefecture too */
+  const t=`${prefOk(old)?PREF[old]+'から':''}${PREF[pf]}へ学校を移転`;S.hist.push({y:S.year,t,big:1});addLog(t+'した');
+}
+async function movePick(){
+  const pl=i=>`${PREF[i]} ★${PLV[i]}`,nx=S.year+MOVE.y,lv=i=>`<b>${PREF[i]}</b>　★${PLV[i]} ${PLVN[PLV[i]]}`;
+  for(;;){
+    const v=await ask(`<h2>学校の移転：どこに移る？</h2><p class="hint">${prefOk(S.pf)?`今は${pl(S.pf)}。`:''}★が多いほど県内のライバルが強くなります。次に移転できるのは${nx}年目の4月</p>`,
+      [...PREF.map((n,i)=>({t:`${n}<small>★${PLV[i]}</small>`,v:i,cls:'pfb'+(i===S.pf?' mvn':'')})),{t:'移転しない',v:-1,cls:'ghost pfx'}],'wide prq mvq');
+    if(v<0)break;if(v===S.pf)continue;
+    if(await ask(`<h2>${PREF[v]}に移転する？</h2><div class="mvc">${prefOk(S.pf)?`<p>今　${lv(S.pf)}</p>`:''}<p>移転先　${lv(v)}</p></div><p>${prefNote(v).split('：')[1]}</p><p class="hint">県リーグと予選で戦うライバル15校は、新しい学校に変わります。部員・カード・部費・学校ランク・記録はそのままです。</p>`,[{t:'移転する',v:1},{t:'選び直す',v:0,cls:'ghost'}],'mvs')){moveTo(v);sfx('ui');break;}
+  }
+  S.mvY=S.year;save();cloudSave(true);render();
 }
 /* the league (S.lg): we and seven schools of the prefecture, every other one in the order of their strength, each against each on the days LGW. y: the year, ids:
    the seven (places in S.schools, -1 is our school), g: the results of each round [a, b, goals a, goals b].
@@ -1950,10 +1984,11 @@ const WNM=Object.fromEntries(Object.entries({
 const worldField=()=>Object.keys(WCT).map((n,i)=>({name:n+'代表',c:n,rk:WRK[i],v:schoolV(WRK[i])+WUP}));
 /* the 15 opponents of a tournament; those of the national ones and of the 世界大会 are made the first time they are needed, and kept */
 const field=id=>id==='wc'?S.wf=S.wf||worldField():TOURS[id].nt?S.nat=S.nat||natField():S.schools;
+const natNear=(p,ps)=>shuffle(PREF.map((x,i)=>i).filter(i=>i!==S.pf&&!ps.includes(i))).sort((a,b)=>Math.abs(PLV[a]-PLV[p])-Math.abs(PLV[b]-PLV[p]))[0];/* a prefecture not in ps, of about the level of p */
 function nextFields(){
   if(S.nat){const used=natUsed(S.nat),ps=S.nat.map(x=>x.p);S.nat=S.nat.map(s=>{
     if(rnd()<NATK){s.v=nextV(s.v,s.rk,0);nextPl(s);return s;}
-    const p=shuffle(PREF.map((x,i)=>i).filter(i=>i!==S.pf&&!ps.includes(i))).sort((a,b)=>Math.abs(PLV[a]-PLV[s.p])-Math.abs(PLV[b]-PLV[s.p]))[0];ps.push(p);return natSchool(s.rk,p,used);});}
+    const p=natNear(s.p,ps);ps.push(p);return natSchool(s.rk,p,used);});}
   if(S.wf)S.wf.forEach(s=>{s.v=nextV(s.v-WUP,s.rk,0)+WUP;nextPl(s);});
 }
 /* one of them (t.sc: the field of a tournament begun before it was kept in S) */
@@ -2065,6 +2100,7 @@ async function monthIn(){
   if(!S||busy||S.match)return;
   if(S.frNew){const fr=S.frNew.map(P).filter(Boolean),sn=S.scN||[];S.frNew=null;S.scN=null;save();
     if(fr.length){busy=true;try{await ask(`<h2>新入部員がやってきた！</h2><p class="hint">${S.year}年目の新入部員${fr.length}人です。</p><div class="frg">${fr.map(p=>frCard(p,sn.includes(p.id)?'<small class="scd">スカウトで入部</small>':'')).join('')}</div>`,[{t:'OK'}],'fresh');}finally{busy=false;}}}
+  if(mvDue()){busy=true;try{await movePick();}finally{busy=false;}}
   if(!S.mpick)return;
   if(S.fresh){busy=true;try{await freshmenPick();}finally{busy=false;}}
   const mo=S.mpick;
@@ -2772,7 +2808,7 @@ function think(m){
 /* the one of L nearest to p; the one who was already going (T[k]) stays on it unless another is clearly nearer */
 function keepN(T,k,L,p){const a=nearest(L,p),c=L.find(q=>q.id===T[k]),r=c&&dist(c,p)<dist(a,p)+1.5?c:a;T[k]=r?r.id:null;return r;}
 /* LNH: how far the back four push up from their places in the formation */
-const LNH=.09;
+const LNH=.09,KEEP=2.5;
 /* how much a team is after a goal (1) or content with the score (-1) in the last quarter of an hour */
 const need=(m,t)=>{if(m.half%2||m.clock<h1(m.half)-900)return 0;const d=m.sides[t].score-m.sides[1-t].score;return d<0?1:d>0?-1:0;};
 /* TRT: seconds after the ball changed hands in which one team breaks and the other runs back, or goes for the ball at once */
@@ -2809,6 +2845,7 @@ function aim(m){
         if(bd<.42&&!tr){if(a.pos==='CB')x=.5+(x-.5)*1.55;else if(a.pos==='SB')y+=.07;else if(a===low)y-=.1;}
         /* one forward comes towards the ball, the other stays on the last line */
         if(a===chk&&bd<.68)y-=.09;
+        y=Math.max(y,.13);/* room for the keeper */
         /* the ball has just been won: those in front go at once */
         if(tr&&bd<.7&&(isF(a.pos)||a.pos==='SH')&&y>bd){y+=tac.atk==='ctr'?.16:.09;ur=dep(t,a.x)<y-.03?1:0;}
         y=Math.min(y,a.pos==='CB'?.56:a.pos==='SB'?.8:Math.max(off[t]-.012,Math.min(bd,.97)));
@@ -2819,6 +2856,8 @@ function aim(m){
         if(a.pos==='CB'||a.pos==='SB')y=cl(Math.min(ln+(bd-.5)*.55+LNH+(press?.05:park?-.05:0)+nd*.03-(o?cl((prs-3)*.012,0,.04):0)-cl((.3-bd)*.4,0,.06),bd-.05),.09,.47);else if(isM(a.pos))y=Math.min(y+(park?.03:.06),bd+(park?-.01:.05));else if(a.pos==='WG')y=cl(Math.min(y,bd+.12),.26,.7);else y=Math.max(y,.33);
         /* the ball is lost: who is on the wrong side of it runs back */
         if((tr&&!isF(a.pos)||bd<.33&&(isM(a.pos)||a.pos==='CB'||a.pos==='SB'))&&dep(t,a.x)>y+.035)ur=1;
+        /* the one on the ball is past him: he runs back to be between the ball and the goal again */
+        const h=o||a.rc&&f&&f.k==='pas'&&f.a;/* who runs back goes on while a pass is on its way */if(h&&!isF(a.pos)){const e=dep(t,h.x),w=dep(t,a.x);a.rc=e<.55&&w>e-(a.rc?.07:-.01)?1:0;if(a.rc){y=cl(Math.min(y,e-.1),.07,1);ur=1;}}
       }
       y+=.008*Math.sin(m.simt*.8+a.num);x+=.012*Math.sin(m.simt*.55+a.num*2.1);
       if(rs&&rs.k==='ko')y=Math.min(a.fy*.68,.475);
@@ -2827,7 +2866,7 @@ function aim(m){
     /* two of them offer themselves to the one on the ball: one ahead of him, one level or behind, on either side */
     const h=o||f&&f.k==='pas'&&f.t===t&&findA(m,t,f.to);
     if(has&&h&&!rs){const o={id:h.id,pos:h.pos,x:f?f.b.x:h.x,z:f?f.b.z:h.z},L=T.fld.filter(a=>a!==h&&!a.run&&!box.includes(a)&&!(a.pos==='CB'&&o.pos!=='CB'&&bd>.45)).sort((p,q)=>Math.hypot(p.tx-o.x,p.tz-o.z)-(T.sup&&T.sup.includes(p.id)?4:0)-Math.hypot(q.tx-o.x,q.tz-o.z)+(T.sup&&T.sup.includes(q.id)?4:0)).slice(0,cross?2:3);T.sup=L.map(a=>a.id);
-      const S=[[7,8],[-1.5,10],[-6,5]],up=L.slice().sort((p,q)=>(q.tx-p.tx)*D);up.forEach((a,i)=>{const c=a.tz>o.z?1:-1,X=Math.min((o.x+D*S[i][0])*D,Math.max((off[t]*2-1)*HL-.6,o.x*D)),z=o.z+c*S[i][1],zz=Math.abs(z)>HW-1.5?o.z-c*S[i][1]:z;const x=a.tx+(X*D-a.tx)*.75,w=a.tz+(zz-a.tz)*.75;setT(a,x,w,Math.hypot(x-a.x,w-a.z)>9?1:0);});}
+      const S=[[7,8],[-1.5,10],[-6,5]],up=L.slice().sort((p,q)=>(q.tx-p.tx)*D);up.forEach((a,i)=>{const c=a.tz>o.z?1:-1,X=Math.max(Math.min((o.x+D*S[i][0])*D,Math.max((off[t]*2-1)*HL-.6,o.x*D)),Math.min(o.x*D,11-HL)),z=o.z+c*S[i][1],zz=Math.abs(z)>HW-1.5?o.z-c*S[i][1]:z;const x=a.tx+(X*D-a.tx)*.75,w=a.tz+(zz-a.tz)*.75;setT(a,x,w,Math.hypot(x-a.x,w-a.z)>9?1:0);});}
     /* defenders pick up the attackers in their zone, on the side of their own goal */
     if(!has&&!(rs&&rs.k==='ko')){
       const free=T.fld.filter(a=>!isF(a.pos)),O=m.sides[1-t].fld.filter(q=>q!==o&&dep(1-t,q.x)>(bd<.4?.6:.55)).sort((p,q)=>dep(1-t,q.x)-dep(1-t,p.x));
@@ -2848,12 +2887,13 @@ function aim(m){
     if(rs)continue;
     if(o&&!has&&(o.pos!=='GK'||o.ft)){
       const h=keepN(T,'chs',T.fld.filter(a=>a.stun<=0),o),L=T.fld.filter(a=>a.stun<=0).sort((p,q)=>(p===h?-1:dist(p,o))-(q===h?-1:dist(q,o))),go=press||bd<(park?.55:.74+nd*.1)||tr&&dist(h||o,o)<9,own=bd<.27||Math.hypot(goalX(1-t)-o.x,o.z)<17;
-      L.slice(0,press||tr&&bd>.45&&!park?2:1).forEach((a,i)=>{const d=dist(a,o);if(i===0&&!go&&d>5||i>0&&d>11)return;const gx=-goalX(t),dx=gx-o.x,dz=-o.z,l=Math.hypot(dx,dz)||1,ld=Math.min(.5,d*.07);
+      L.slice(0,press||tr&&bd>.45&&!park?2:1).forEach((a,i)=>{const d=dist(a,o);if(i===0&&!go&&d>5||i>0&&d>11)return;const gx=-goalX(t),dx=gx-o.x,dz=-o.z,l=Math.hypot(dx,dz)||1;let ld=Math.min(.5,d*.07);
         /* he does not dive in: he stands off between the ball and the goal and waits (m.jk: until when), unless there is help, danger or a bad touch */
-        let k=.75;if(i===0&&d<4.2){if(!m.jk||m.jk.id!==a.id||m.jk.o!==o.id)m.jk={id:a.id,o:o.id,t:m.simt+(press?.8:tr?.7:own?.8:1.5)*(.5+rnd()*1.3)};
-          const hlp=L[1]&&dist(L[1],o)<2.2&&m.simt>m.jk.t-.6;if(m.simt<m.jk.t&&!hlp&&!(own&&d<1.5))k=own?1.9:2.7;}
+        let k=.75;if(i===0&&d<5){if(!m.jk||m.jk.id!==a.id||m.jk.o!==o.id)m.jk={id:a.id,o:o.id,t:m.simt+(press?.8:tr?.7:own?.8:1.5)*(.5+rnd()*1.3)};
+          const hlp=L[1]&&dist(L[1],o)<2.2&&m.simt>m.jk.t-.6;if(own&&d<1.2||hlp)m.jk.t=Math.min(m.jk.t,m.simt);if(m.simt<m.jk.t)k=own?2.6:3.2;}
         /* from behind he runs round him, not through him */
         if(k>1&&(a.x-o.x)*dx<0&&!own&&L.some(q=>q!==a&&(q.x-o.x)*dx>0&&dist(q,o)<13)){/* others are between him and the goal: he only keeps him busy from where he is */setT(a,o.x+o.vx*.4+(a.x-o.x)/(d||1)*2.4,o.z+o.vz*.4+(a.z-o.z)/(d||1)*2.4,d>3.5?1:0);return;}
+        if(k>1&&d<k+.6)ld=.5;/* he goes back as fast as the other comes */
         const X=o.x+o.vx*ld+dx/l*k,Z=o.z+o.vz*ld+dz/l*k,wr=k>1&&d<4&&(a.x-o.x)*dx+(a.z-o.z)*dz<0?((a.x-o.x)*-dz+(a.z-o.z)*dx>0?1:-1)*2.1:0;
         a.go2=i>0;setT(a,X-dz/l*wr,Z+dx/l*wr,1);});
       /* the next one covers behind him, towards the middle */
@@ -2862,11 +2902,18 @@ function aim(m){
       const rc=f.to!=null&&f.t===t&&findA(m,t,f.to),e=f.b;
       if(rc)setT(rc,e.x,e.z,1);
       if(f.ic&&f.ic.t===t){const q=findA(m,t,f.ic.id);if(q)setT(q,f.ic.x,f.ic.z,1);}
-      else if(!has){const q=keepN(T,'chs',T.fld.filter(a=>a.stun<=0),e);if(q)setT(q,e.x,e.z,1);}
+      else if(!has){const q=keepN(T,'chs',T.fld.filter(a=>a.stun<=0),e);if(q){const gx=-goalX(t)-e.x,l=Math.hypot(gx,e.z)||1,k=(f.gq||(f.gq=[q.id,runT(q,Math.max(0,dist(q,e)-.8))<f.T-f.el?0:KEEP]))[0]===q.id?f.gq[1]:KEEP;/* settled when the ball is played */const X=e.x+gx/l*k,Z=e.z-e.z/l*k,w=Math.hypot(X-q.x,Z-q.z);if(k&&w<1.6)setT(q,q.x,q.z,0);/* near enough: he stands ready */else setT(q,X,Z,1);}}
     }else if(!o&&!f){let p=b,q=null,bt=9;for(const a of T.fld){if(a.stun>0)continue;for(let k=.15;k<3;k+=.25){const g=(1-Math.exp(-k*.5))/.5,x=b.x+b.vx*g,z=b.z+b.vz*g,r=runT(a,Math.max(0,Math.hypot(x-a.x,z-a.z)-.6))-(T.chs===a.id?.15:0);if(r<=k||k>2.8){const w=Math.max(r,k);if(w<bt){bt=w;q=a;p={x:cl(x,-HL,HL),z:cl(z,-HW,HW)};}break;}}}
       if(q)T.chs=q.id;if(q)setT(q,p.x,p.z,1);
       const g=T.gk,gx=-goalX(t);if(Math.abs(b.x-gx)<BOXD-2&&Math.abs(b.z)<BOXW-3)setT(g,p.x,p.z,1);}
   }
+  /* who does not go for the ball stays KEEP away from the one who has it */
+  if(o&&o.pos!=='GK'&&!rs)m.sides[1-o.t].fld.forEach(a=>{
+    if(a.go2||m.jk&&m.jk.id===a.id&&m.simt>=m.jk.t)return;
+    const fx=o.x+o.vx*.3,fz=o.z+o.vz*.3,d=Math.hypot(a.x-fx,a.z-fz),e=Math.hypot(a.tx-fx,a.tz-fz);if(e>=KEEP&&d>=KEEP)return;
+    if(e<KEEP){const g=e>.3?[a.tx-fx,a.tz-fz,e]:[-dirT(a.t),0,1];setT(a,fx+g[0]/g[2]*KEEP,fz+g[1]/g[2]*KEEP,d<KEEP?1:a.ur);}
+    /* he is too near now: straight away from him first */
+    if(d<KEEP-1&&d>.05&&(a.tx-a.x)*(a.x-fx)+(a.tz-a.z)*(a.z-fz)<=0)setT(a,fx+(a.x-fx)/d*KEEP,fz+(a.z-fz)/d*KEEP,1);});
   /* and from a keeper who has it in his hands */
   if(o&&o.pos==='GK'&&!o.ft&&!rs)m.sides[1-o.t].fld.forEach(a=>{const D=dirT(o.t);let dx=a.tx-o.x,dz=a.tz-o.z,d=Math.hypot(dx,dz);if(d>=5.5)return;if(dx*D<1.5)dx=D*1.5;d=Math.hypot(dx,dz);setT(a,o.x+dx/d*5.5,o.z+dz/d*5.5,1);});
   /* the others keep away from a dead ball */
@@ -2954,6 +3001,8 @@ function decide(m,p){
     let s=(pr>0?Math.min(pr,.22):pr)*((tac.atk==='poss'?3.6:4.6)+(tr?tac.atk==='ctr'?5:3:0)+gn*1.5)*(dp>.6?1.4:1)*(pr>0&&dp>.42?1.8:1)+open*.46+lane*.62+(d<15?.4:0)-(d>20?(d-20)*.13:0)+rnd()*1.7;
     /* not back while there is room in front of him */
     if(pr<-.02&&dp>.42)s-=(last?3.5:cl((room-3)*.4,0,4.2))*(gn<0?.5:1);
+    /* not to somebody right in front of his own goal, nor across it */
+    if(dep(t,q.x)<.16&&Math.abs(q.z)<10||p.z*q.z<0&&dp+dep(t,q.x)<.36)s-=4;
     /* too many here: over to the other side, where there is room */
     if(crowd>3&&Math.abs(q.z-p.z)>20&&open>5&&!nr)s+=2.2+(tac.atk==='side'?.6:0);
     /* with his back to the goal and somebody behind him: lay it off */
@@ -3126,7 +3175,7 @@ function tackles(m,o){
       else{freeB(m,-D*rnd()*6+D*2,Math.abs(o.z)>HW-8&&rnd()<.85?Math.sign(o.z)*(8+rnd()*4):(rnd()*2-1)*8);m.ball.last=rnd()<.7?q.t:o.t;}
       if(rnd()<.4)say(m,q.t,`${q.sn}がボールを奪う！${vsT(vb,va,o.sn)}`);return;
     }
-    q.stun=.7;if(rnd()<.35)say(m,o.t,`${o.sn}が${q.sn}を抜いた！${vsT(va,vb,q.sn)}`);
+    q.stun=.7;m.jk=null;/* and he waits again */if(rnd()<.35)say(m,o.t,`${o.sn}が${q.sn}を抜いた！${vsT(va,vb,q.sn)}`);
     if(rnd()<.45&&!o.kk)o.cd=0;return;
   }
 }
@@ -3306,7 +3355,7 @@ function stepIn(m){
   const b=m.ball,o=owner(m);b.ox=b.x;b.oy=b.y;b.oz=b.z;
   if(!m.pks&&!m.cel&&!m.stp&&!(m.rs&&m.rs.o>0)){m.clock+=DT*RATIO;const mn=Math.floor(m.clock/60);if(mn>m.mn){m.mn=mn;minute(m);}m.sides[m.att].pos+=DT;}
   m.tk=(m.tk||0)+1;if(m.tk%5===1||m.rs&&m.tk%3===1)think(m);
-  if(o&&o.kk)setT(o,o.x+Math.cos(o.kk.a)*.9,o.z+Math.sin(o.kk.a)*.9);else if(o)setT(o,o.dr?o.dr.x:o.x+dirT(o.t)*(o.pos==='GK'?.4:m.jk&&m.jk.o===o.id?.2:2.5)/* somebody waits in front of him: he does not run into him */,o.dr?o.dr.z:o.z);
+  if(o&&o.kk)setT(o,o.x+Math.cos(o.kk.a)*.9,o.z+Math.sin(o.kk.a)*.9);else if(o)setT(o,o.dr?o.dr.x:o.x+dirT(o.t)*(o.pos==='GK'?.4:m.jk&&m.jk.o===o.id?.03:2.5)/* somebody waits in front of him: he does not run into him */,o.dr?o.dr.z:o.z);
   for(const T of m.sides)for(const a of allA(T)){a.ox=a.x;a.oy=a.y;a.oz=a.z;moveA(m,a,a===o);}
   apart(m);
   if(m.wait>0){
@@ -5376,7 +5425,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>練習のあとは監督の行き先を3か所から選びます。選手・マネージャー・先生・OBがいる場所ではイベントが起き、誰もいない場所ではごくまれに珍しいことが起きます。そのあと、ときどきランダムイベント（合同練習、差し入れ、風邪の流行など）も起きます。</li>
 <li>1年目の4月が終わると、カード「練習試合」がデッキに加わります。使うとその日は練習の代わりに練習試合ができます。練習試合の相手は、自校の戦力と比べて格下・普通・格上の3校から選べ、勝ったときの経験値は格上なら×1.5、格下なら×0.8になります。</li>
 <li>8月と3月の合宿はエネルギー4・経験値2倍。</li>
-<li>県大会のライバル15校の強さは、ゲーム開始時に選んだ都道府県で変わります（難易度★1〜5）。★が多いほどランクの高い学校が増え、予選を勝ち抜くのが難しくなります。</li><li>1年の流れ：4月〜10月に県リーグ（8校、全7節）、5月末〜6月に夏の全国大会予選、7月末〜8月に夏の全国大会、10月末〜11月に新春全国大会予選、12月に冬の全国大会（県リーグの優勝校が出場）、年末年始に新春全国大会、1月後半に世界大会、2月に新人戦（1・2年生の県大会）。8月・2月・3月には練習試合があります。勝つと試合ボーナス。</li><li>県リーグは8校の総当たりで、負けても7試合すべて戦います。勝点は勝ち3・引き分け1で、順位は「記録」画面でも見られます。ほかの県の大会は16校のトーナメントです。</li><li>県リーグ・夏の全国大会予選・新春全国大会予選で優勝すると、それぞれ冬の全国大会・夏の全国大会・新春全国大会に出場できます（全国の16校のトーナメントで、相手はランクD〜Sの強豪）。新春全国大会で優勝すると世界大会に出場できます（世界16か国のU-18代表のトーナメントで、相手はランクA〜Sで、新春全国大会より手ごわい）。全国大会と世界大会は賞金とランクポイントが大きく、出場しない年は練習の日になります。</li>
+<li>県大会のライバル15校の強さは、ゲーム開始時に選んだ都道府県で変わります（難易度★1〜5）。★が多いほどランクの高い学校が増え、予選を勝ち抜くのが難しくなります。</li><li>3年ごと（4年目・7年目・10年目…）の4月に、学校を別の都道府県へ移転できます。部員・カード・部費・学校ランク・記録はそのままで、ライバル15校が移転先の難易度の新しい学校に変わります。移転しないこともできます。</li><li>1年の流れ：4月〜10月に県リーグ（8校、全7節）、5月末〜6月に夏の全国大会予選、7月末〜8月に夏の全国大会、10月末〜11月に新春全国大会予選、12月に冬の全国大会（県リーグの優勝校が出場）、年末年始に新春全国大会、1月後半に世界大会、2月に新人戦（1・2年生の県大会）。8月・2月・3月には練習試合があります。勝つと試合ボーナス。</li><li>県リーグは8校の総当たりで、負けても7試合すべて戦います。勝点は勝ち3・引き分け1で、順位は「記録」画面でも見られます。ほかの県の大会は16校のトーナメントです。</li><li>県リーグ・夏の全国大会予選・新春全国大会予選で優勝すると、それぞれ冬の全国大会・夏の全国大会・新春全国大会に出場できます（全国の16校のトーナメントで、相手はランクD〜Sの強豪）。新春全国大会で優勝すると世界大会に出場できます（世界16か国のU-18代表のトーナメントで、相手はランクA〜Sで、新春全国大会より手ごわい）。全国大会と世界大会は賞金とランクポイントが大きく、出場しない年は練習の日になります。</li>
 <li>公式戦（練習試合以外）の結果で学校ランクのポイントが増減します。格上に勝つほど多く増え、格下に負けるほど多く減り、ポイントが尽きるとランクが下がります。ランクが上がると毎月の部費と練習の手札が増えます。</li>
 <li>「編成」で陣形（4-4-2・4-3-3・3-5-2・4-5-1・3-4-3）とポジションを決め、試合は3Dで観戦しながら作戦と交代で流れを変えます。試合の前には両チームの編成が並んで表示され、相手を見てから自分の編成と基本作戦を変えられます（変えた編成は試合のあとも残ります）。試合中の「編成」で選手ごとの体力を確かめて交代でき、「相手」で相手校の並びと体力も見られます。プレー中に選んだ交代は、ボールが外に出るなどプレーが切れたときに行われます。陣形を変えられるのは試合前とハーフタイムです。</li>
 <li>「作戦」はいつでも変えられ、すぐに切り替わります。開いている間は試合が止まるので、落ち着いて選べます。作戦は攻撃と守備の相性で決まります。攻撃も守備も5つずつで、どれも勝てる相手が1つずつあります（攻撃：サイド攻撃▶中央封鎖、カウンター▶ハイプレス、ポゼッション▶エース警戒、中央突破▶サイド封鎖、エース頼み▶引いて守る。守備：サイド封鎖▶サイド攻撃、引いて守る▶カウンター、ハイプレス▶ポゼッション、中央封鎖▶中央突破、エース警戒▶エース頼み）。相性のボーナスが入るのは自分のチームだけで、相性で負けても損はありません。相手校がよく選ぶ作戦は、試合前の画面と作戦カードの下に表示されます。それに勝てる作戦を選べば、格上にも勝つチャンスがあります。相手校には得意な攻撃と守備の組み合わせの型（25通り）があり、試合はその作戦で始めます。失点したときやハーフタイムに作戦を選び直しますが、こちらの作戦を読んでくることはなく、得意な攻撃・守備をそれぞれ4割の確率で選びます。</li>
@@ -5903,6 +5952,7 @@ function auPick(){
   if(has('rwd')){AU.say='カードを選ぶ';const v=o=>CD[o.x.v].r*10+(CD[o.x.v].t==='tr'?3:0)+rnd()*4,o=yes.sort((a,b)=>v(b)-v(a))[0];/* a deck that grows too big gives the good cards too seldom */return !o||CD[o.x.v].r<(S.deck.length>24?3:S.deck.length>17?2:1)?at(''):o.i;}
   if(has('rmv')){const v=o=>{const c=CD[CK(o.x.v)];return c.r*10+(c.t==='cr'?5:0);},o=yes.sort((a,b)=>v(a)-v(b))[0];return !o||S.deck.length<11?at(-1):o.i;}
   if(has('locs')){AU.say='練習後の行き先を選ぶ';const g=L.filter(o=>!/t-e/.test(o.x.cls));return pick(g.length?g:L).i;}
+  if(has('mvq'))return at(-1);
   if(has('prq')){AU.say='スカウトに行く';const sp=scPool().pf,n=L.filter(o=>o.x.v>=0&&!sp[o.x.v]);AU.pf=pick(n.length?n:yes).x.v;return at(AU.pf);}
   if(has('scq')){const ps=scPref(AU.pf),o=ps.map((p,i)=>[p.st==='ok'?-1:ovr(p)+(p.gen?15:0),i]).sort((a,b)=>b[0]-a[0])[0];return at(o[0]<0?-1:o[1]);}
   if(has('pmq'))return at(rnd()<.3?2:1);
