@@ -2747,6 +2747,9 @@ function moveA(m,a,own){
   const air=a.y>.001||a.vy>0,dv=a.act&&m.simt<a.act.t0+a.act.d&&(a.act.k==='slide'||a.act.k==='dive'||a.act.k==='fall');
   if(!air&&!dv){
     const dx=a.tx-a.x,dz=a.tz-a.z,d=Math.hypot(dx,dz);let top=runV(a)*(a.stun>0?.25:own?(a.kk?(Math.cos(a.kk.a)*a.vx+Math.sin(a.kk.a)*a.vz<0?.12:.5):(hs(a,'drb')?.95:.88)*(a.pc||1)):a.ur?1:cl(.17+d/16,.22,.8));
+    if(a.jy){/* backwards and sideways he is slower, and he starts and stops softly */
+      const b=m.ball,l=Math.hypot(b.x-a.x,b.z-a.z)||1,f=d>.05?(dx*(b.x-a.x)+dz*(b.z-a.z))/d/l:0,s=d<.25?0:Math.min(runV(a)*(.49+.23*Math.max(0,f)),Math.sqrt(2*3.2*d)),ux=(d?dx/d*s:0)-a.vx,uz=(d?dz/d*s:0)-a.vz,u=Math.hypot(ux,uz),mx=8*DT,k=u>mx?mx/u:1;
+      a.vx+=ux*k;a.vz+=uz*k;a.x+=a.vx*DT;a.z+=a.vz*DT;a.go=1;a.hx+=((b.x-a.x)/l-a.hx)*.18;a.hz+=((b.z-a.z)/l-a.hz)*.18;return;}
     /* who has no hurry stands until his place is some way off, then walks or jogs there */
     if(!own&&!a.ur&&!m.rs){if(a.go)a.go=d>.7;else a.go=d>2.5;if(!a.go)top=0;}else a.go=1;
     let wx=0,wz=0;if(d>.05&&top>0){const s=Math.min(top,Math.sqrt(2*9*d));wx=dx/d*s;wz=dz/d*s;}
@@ -2808,7 +2811,7 @@ function think(m){
 /* the one of L nearest to p; the one who was already going (T[k]) stays on it unless another is clearly nearer */
 function keepN(T,k,L,p){const a=nearest(L,p),c=L.find(q=>q.id===T[k]),r=c&&dist(c,p)<dist(a,p)+1.5?c:a;T[k]=r?r.id:null;return r;}
 /* LNH: how far the back four push up from their places in the formation */
-const LNH=.09,KEEP=2.5;
+const LNH=.09,KEEP=3;
 /* how much a team is after a goal (1) or content with the score (-1) in the last quarter of an hour */
 const need=(m,t)=>{if(m.half%2||m.clock<h1(m.half)-900)return 0;const d=m.sides[t].score-m.sides[1-t].score;return d<0?1:d>0?-1:0;};
 /* TRT: seconds after the ball changed hands in which one team breaks and the other runs back, or goes for the ball at once */
@@ -2889,11 +2892,11 @@ function aim(m){
       const h=keepN(T,'chs',T.fld.filter(a=>a.stun<=0),o),L=T.fld.filter(a=>a.stun<=0).sort((p,q)=>(p===h?-1:dist(p,o))-(q===h?-1:dist(q,o))),go=press||bd<(park?.55:.74+nd*.1)||tr&&dist(h||o,o)<9,own=bd<.27||Math.hypot(goalX(1-t)-o.x,o.z)<17;
       L.slice(0,press||tr&&bd>.45&&!park?2:1).forEach((a,i)=>{const d=dist(a,o);if(i===0&&!go&&d>5||i>0&&d>11)return;const gx=-goalX(t),dx=gx-o.x,dz=-o.z,l=Math.hypot(dx,dz)||1;let ld=Math.min(.5,d*.07);
         /* he does not dive in: he stands off between the ball and the goal and waits (m.jk: until when), unless there is help, danger or a bad touch */
-        let k=.75;if(i===0&&d<5){if(!m.jk||m.jk.id!==a.id||m.jk.o!==o.id)m.jk={id:a.id,o:o.id,t:m.simt+(press?.8:tr?.7:own?.8:1.5)*(.5+rnd()*1.3)};
-          const hlp=L[1]&&dist(L[1],o)<2.2&&m.simt>m.jk.t-.6;if(own&&d<1.2||hlp)m.jk.t=Math.min(m.jk.t,m.simt);if(m.simt<m.jk.t)k=own?2.6:3.2;}
+        let k=.75;if(i===0&&d<6){if(!m.jk||m.jk.id!==a.id||m.jk.o!==o.id)m.jk={id:a.id,o:o.id,t:m.simt+(d<1.8&&m.simt>=(o.safe||0)?.1+rnd()*.25/* he is at him already: he goes in */:(press?.8:tr?.7:own?.8:1.5)*(.5+rnd()*1.3))};
+          const hlp=L[1]&&dist(L[1],o)<2.2&&m.simt>m.jk.t-.6;if(own&&d<1.2||hlp)m.jk.t=Math.min(m.jk.t,m.simt);if(m.simt<m.jk.t)k=cl(d,own?2.5:2.8,own?3:3.5);/* where he is, if that is near enough: he waits there */}
         /* from behind he runs round him, not through him */
         if(k>1&&(a.x-o.x)*dx<0&&!own&&L.some(q=>q!==a&&(q.x-o.x)*dx>0&&dist(q,o)<13)){/* others are between him and the goal: he only keeps him busy from where he is */setT(a,o.x+o.vx*.4+(a.x-o.x)/(d||1)*2.4,o.z+o.vz*.4+(a.z-o.z)/(d||1)*2.4,d>3.5?1:0);return;}
-        if(k>1&&d<k+.6)ld=.5;/* he goes back as fast as the other comes */
+        if(k>1&&d<k+.6)ld=.35;
         const X=o.x+o.vx*ld+dx/l*k,Z=o.z+o.vz*ld+dz/l*k,wr=k>1&&d<4&&(a.x-o.x)*dx+(a.z-o.z)*dz<0?((a.x-o.x)*-dz+(a.z-o.z)*dx>0?1:-1)*2.1:0;
         a.go2=i>0;setT(a,X-dz/l*wr,Z+dx/l*wr,1);});
       /* the next one covers behind him, towards the middle */
@@ -2907,13 +2910,12 @@ function aim(m){
       if(q)T.chs=q.id;if(q)setT(q,p.x,p.z,1);
       const g=T.gk,gx=-goalX(t);if(Math.abs(b.x-gx)<BOXD-2&&Math.abs(b.z)<BOXW-3)setT(g,p.x,p.z,1);}
   }
-  /* who does not go for the ball stays KEEP away from the one who has it */
-  if(o&&o.pos!=='GK'&&!rs)m.sides[1-o.t].fld.forEach(a=>{
-    if(a.go2||m.jk&&m.jk.id===a.id&&m.simt>=m.jk.t)return;
-    const fx=o.x+o.vx*.3,fz=o.z+o.vz*.3,d=Math.hypot(a.x-fx,a.z-fz),e=Math.hypot(a.tx-fx,a.tz-fz);if(e>=KEEP&&d>=KEEP)return;
-    if(e<KEEP){const g=e>.3?[a.tx-fx,a.tz-fz,e]:[-dirT(a.t),0,1];setT(a,fx+g[0]/g[2]*KEEP,fz+g[1]/g[2]*KEEP,d<KEEP?1:a.ur);}
-    /* he is too near now: straight away from him first */
-    if(d<KEEP-1&&d>.05&&(a.tx-a.x)*(a.x-fx)+(a.tz-a.z)*(a.z-fz)<=0)setT(a,fx+(a.x-fx)/d*KEEP,fz+(a.z-fz)/d*KEEP,1);});
+  /* who does not go for the ball: his place is not nearer than KEEP to the one who has it. Near him (a.jy) he does not run: he faces the ball, half turned,
+     and gives ground step by step (moveA) - until the other runs, then he turns and runs with him */
+  m.sides.forEach(T=>T.fld.forEach(a=>{const w=a.jy;a.jy=0;if(!o||rs||a.t===o.t||o.pos==='GK'||a.stun>0||a.go2||m.jk&&m.jk.id===a.id&&m.simt>=m.jk.t)return;
+    const fx=o.x+o.vx*.2,fz=o.z+o.vz*.2,ex=a.tx-fx,ez=a.tz-fz,e=Math.hypot(ex,ez);if(e<KEEP)setT(a,fx+(e>.3?ex/e:-dirT(a.t))*KEEP,fz+(e>.3?ez/e:0)*KEEP,a.ur);
+    const d=dist(a,o),gx=goalX(o.t)-o.x,gl=Math.hypot(gx,o.z)||1,g=((a.x-o.x)*gx-(a.z-o.z)*o.z)/gl,v=(o.vx*gx-o.vz*o.z)/gl;/* g: how far he is on the side of his goal, v: how fast the other comes */
+    if(d<(w?6:5.2)&&g>(w?-.2:.3)&&v<(w?3.4:2.9)&&Math.hypot(a.tx-a.x,a.tz-a.z)<(w?4.5:3.5))a.jy=1;}));
   /* and from a keeper who has it in his hands */
   if(o&&o.pos==='GK'&&!o.ft&&!rs)m.sides[1-o.t].fld.forEach(a=>{const D=dirT(o.t);let dx=a.tx-o.x,dz=a.tz-o.z,d=Math.hypot(dx,dz);if(d>=5.5)return;if(dx*D<1.5)dx=D*1.5;d=Math.hypot(dx,dz);setT(a,o.x+dx/d*5.5,o.z+dz/d*5.5,1);});
   /* the others keep away from a dead ball */
@@ -3875,7 +3877,7 @@ function basePose(a,m,f,run){
     else if(m.rs&&m.rs.k==='thr'&&m.rs.id===a.id&&m.rs.u>.6)B=THB;else if(!own&&m.att!==a.t&&d<18)B=READY;}
   if(run>0.02){
     const s1=Math.sin(f.ph),r=run;
-    const Rn=P_({lean:.12+.28*r,tL:-s1*.95*r,tR:s1*.95*r,kL:.25+(1+Math.cos(f.ph+.9))*.62*r,kR:.25+(1+Math.cos(f.ph+.9+Math.PI))*.62*r,sL:s1*.75*r-.1,sR:-s1*.75*r-.1,aL:.12,aR:.12,eL:-1.45,eR:-1.45,hp:-.1});
+    const Rn=P_({lean:.12+.28*r*cl(f.fw??1,0,1),tL:-s1*.95*r,tR:s1*.95*r,kL:.25+(1+Math.cos(f.ph+.9))*.62*r,kR:.25+(1+Math.cos(f.ph+.9+Math.PI))*.62*r,sL:s1*.75*r-.1,sR:-s1*.75*r-.1,aL:.12,aR:.12,eL:-1.45,eR:-1.45,hp:-.1});
     B=mix(B,Rn,f.wk);
   }
   return B;
@@ -4812,7 +4814,9 @@ function draw3D(m,rdt,sdt){
       const f=map.get(a);f.g.visible=true;figSet(f,a);const s0=a.h/1.82*1.02*FSC;f.g.scale.setScalar(s0);
       const ax=ip(a.ox,a.x),ay=ip(a.oy,a.y),az=ip(a.oz,a.z),mv=m.state==='play'&&a.ox!=null&&!snap?Math.min(9,Math.hypot(a.x-a.ox,a.z-a.oz)/DT):0;
       f.sp+=(mv-f.sp)*(1-Math.exp(-sdt*20));const sp=f.sp,ak0=a.act&&m.simt-a.act.t0<a.act.d?a.act.k:'';
-      f.wk=ay<.01?sst((sp-.25)/.6):0;const run=f.wk*cl(.3+sp*.14,0,1);f.ph+=sdt*(4.4+sp*1.75);
+      f.wk=ay<.01?sst((sp-.25)/.6):0;
+      /* f.fw: 1 he runs the way he looks, -1 backwards (the legs go the other way round), 0 sideways, with short steps */
+      const fw=sp>.4?Math.cos(angD(Math.atan2(a.vx,a.vz),f.yaw)):1;f.fw=(f.fw??1)+(fw-(f.fw??1))*(1-Math.exp(-sdt*10));const run=f.wk*cl(.3+sp*.14,0,1)*(.62+.38*cl(f.fw,0,1));f.ph+=sdt*(4.4+sp*1.75)*(f.fw<-.15?-1:1);
       const base=basePose(a,m,f,run),win=ewn===a.t;
       const tgt=ewn<0?actPose(a,m,base,f)||base:win?mix(CHEER,CHEER2,bnc*(.5+.5*Math.sin(G.clk*8+a.num))):SAD;
       for(const k of PK)f.P[k]+=(tgt[k]-f.P[k])*(snap?1:ks);
@@ -4832,7 +4836,9 @@ function draw3D(m,rdt,sdt){
       setEmo(f,win||ak0==='cheer'?'joy':ewn>=0||ak0==='sad'?'sad':ak0==='fall'?'ouch':ak0==='dive'||ak0==='slide'||ak0==='head'||ak0==='kick'&&a.act.pw?'go':(G.clk+a.num*.77)%3.6<.13?'blink':'n');
       let ty;if(win)ty=Math.atan2(G.pos.x-ax,G.pos.z-az);else if(ak0==='dive')ty=a.act.f*Math.PI/2;else if(ak0==='kick'&&a.act.a!=null&&m.simt<a.act.t0+a.act.c+.25)ty=a.act.a;else if(sp>1.3&&ak0!=='throw')ty=Math.atan2(a.vx,a.vz);else ty=Math.atan2(bx-ax,bz-az);
       /* a defender who steps back or aside keeps his eyes on the ball */
-      if(sp<3.4&&sp>1.3&&m.att!==a.t&&!ak0){const w=Math.atan2(bx-ax,bz-az);ty=w;}
+      if(!ak0&&(a.jy||sp<3&&sp>1.3&&m.att!==a.t)){const w=Math.atan2(bx-ax,bz-az);ty=w;
+        /* half turned, the way he goes; standing: with the inside open */
+        if(a.jy){const q=sp>.6?Math.sin(angD(Math.atan2(a.vx,a.vz),w)):0,s=Math.abs(q)>.35?Math.sign(q):f.js||(a.z>0?1:-1);f.js=s;f.ja=(f.ja||0)+(s*.55-(f.ja||0))*(1-Math.exp(-sdt*5));ty=w+f.ja;}else f.ja=0;}
       f.yaw+=angD(ty,f.yaw)*(snap?1:ky);f.g.rotation.y=f.yaw;
       const hy=cl(angD(Math.atan2(bx-ax,bz-az),f.yaw+f.P.tw),-1.1,1.1);f.head.rotation.y+=(hy-f.head.rotation.y)*ky;
       f.sh.scale.setScalar(1/(1+(ay+fly)*.6));f.sh.position.y=.02;
