@@ -5031,14 +5031,16 @@ const GYP=2.8,GYF=1/31,GY={t:20,acc:0,el:null,on:false,see:0,z:0};
 function glUse(k){
   if(G.use===k)return;const gy=k==='gym',o=!gy;G.use=k;G.w=0;G.sbk='';G.snap=1;
   G.ref.g.visible=G.trail.visible=G.glow.o.visible=o;if(!G.gyg)G.gyg=gyProps();G.gyg.visible=gy;G.goals.forEach(g=>{g.sw=0;g.net.scale.set(1,1,1);});G.ring.visible=false;[...G.rings,...G.sparks].forEach(q=>{q.life=0;q.material.opacity=0;});
-  if(gy&&G.co&&G.co[1])G.co[1].g.visible=false;G.gyb=G.gyb||[0,1,2,3,4,5,6].map(()=>[G.ball,G.bsh].map(q=>{const c=q.clone();c.scale.setScalar(GYV/VBS);G.sc.add(c);return c;}));G.gyb.forEach(q=>q.forEach(c=>{c.visible=false;}));G.ball.visible=G.bsh.visible=o;
+  if(gy&&G.co&&G.co[1])G.co[1].g.visible=false;G.gyb=G.gyb||[...Array(GYB+6)].map(()=>[G.ball,G.bsh].map(q=>{const c=q.clone();c.scale.setScalar(GYV/VBS);G.sc.add(c);return c;}));G.gyb.forEach(q=>q.forEach(c=>{c.visible=false;}));G.ball.visible=G.bsh.visible=o;
 }
 /* the place at time t on a way of [t, x, z] */
-const gyWay=(t,L)=>{if(t<=L[0][0])return [L[0][1],L[0][2]];for(let i=1;i<L.length;i++)if(t<=L[i][0]){const a=L[i-1],b=L[i],s=(t-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*s,a[2]+(b[2]-a[2])*s];}const e=L[L.length-1];return [e[1],e[2]];};
+const gyWay=(t,L)=>{const n=L.length-1;if(t<=L[0][0])return [L[0][1],L[0][2]];if(t>=L[n][0])return [L[n][1],L[n][2]];let i=1;while(t>L[i][0])i++;
+  const v=(j,k)=>(L[j][k]-L[j-1][k])/(L[j][0]-L[j-1][0]),m=(j,k)=>{if(j<1||j>=n)return 0;const p=v(j,k),q=v(j+1,k);return p*q<=0?0:2*p*q/(p+q);},h=L[i][0]-L[i-1][0],s=(t-L[i-1][0])/h;
+  return [1,2].map(k=>{const A=L[i-1][k],B=L[i][k];return A+(B-A)*s*s*(3-2*s)+h*s*(1-s)*((1-s)*m(i-1,k)-s*m(i,k));});};
 /* a thrown ball: from a to b ([x, y, z]) in d s, at time t */
 const gyArc=(a,b,t,d)=>{const s=t/d;return [a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s+4.9*d*d*s*(1-s),a[2]+(b[2]-a[2])*s];};
 /* the two who run: once round the drill in GYL s */
-const GYO=[[-17.5,-14.2],[13.6,-14.2],[13.6,7.4],[-17.5,7.4]],GYL=28,gyLap=t=>{const w=GYO.map((a,i)=>Math.hypot(GYO[(i+1)%4][0]-a[0],GYO[(i+1)%4][1]-a[1])),T=w.reduce((a,b)=>a+b);let d=((t/GYL)%1+1)%1*T,i=0;while(d>w[i])d-=w[i++];
+const GYO=[[-19.6,-14.2],[13.6,-14.2],[13.6,7.4],[-19.6,7.4]],GYL=28,gyLap=t=>{const w=GYO.map((a,i)=>Math.hypot(GYO[(i+1)%4][0]-a[0],GYO[(i+1)%4][1]-a[1])),T=w.reduce((a,b)=>a+b);let d=((t/GYL)%1+1)%1*T,i=0;while(d>w[i])d-=w[i++];
   const P=(i,d)=>{const a=GYO[i],b=GYO[(i+1)%4],s=d/w[i];return [a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s];},R=2.4;/* round the corners */
   const e=w[i]-d;if(d<R||e<R){const k=d<R?i:(i+1)%4,c=GYO[k],u=d<R?.5+d/R/2:(R-e)/R/2,a=P((k+3)%4,w[(k+3)%4]-R),b=P(k,R),v=1-u;return [v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]];}return P(i,d);};
 /* the way of those who dribble: in and out between GYC cones, a turn, back at a run, a turn; GYD s in all */
@@ -5049,10 +5051,12 @@ const GYC=6,GYCX=-14.5,GYCS=1.9,GYCZ=-8.4,GYD=13.5,gyDr=t=>{
   if(u<12.2)return [x1+(x0-x1)*(u-8.3)/3.9,z1];
   const a=(u-12.2)/1.3*Math.PI;return [x0-Math.sin(a)*R,GYCZ-R-Math.cos(a)*R];};
 const GYX=HL-9.6,GYZ=-.6,GYHZ=1.7,gyMod=(a,n)=>((a%n)+n)%n,GYG=9.6;/* GYG: where the goal line is */
+/* the balls that lie ready by the feeder: the next one comes from the place of the first */
+const GYPB=[[2.95,-4.15],[2.45,-4.05],[2.75,-4.65],[2.2,-4.5]];
 /* the cones, poles and a rack of balls */
 function gyProps(){
   const g=new THREE.Group(),b=mkB(),cone=(x,z,c)=>{b.box(.5,.05,.5,c,x,0,z);for(let i=0;i<8;i++){const P=(a,r,y)=>[x+Math.sin(a*Math.PI/4)*r,y,z+Math.cos(a*Math.PI/4)*r];[[.19,.05,.13,.24,c],[.13,.24,.09,.36,'#ffffff'],[.09,.36,.03,.52,c]].forEach(([r0,y0,r1,y1,k])=>b.quad(P(i,r0,y0),P(i+1,r0,y0),P(i+1,r1,y1),P(i,r1,y1),k));}};
-  for(let i=0;i<GYC;i++)cone(GYCX+i*GYCS,GYCZ,'#ff6a2b');[[-3.2,3],[-3.2,.4],[2.9,-4.4]].forEach(([x,z])=>cone(x,z,'#ffd23f'));
+  for(let i=0;i<GYC;i++)cone(GYCX+i*GYCS,GYCZ,'#ff6a2b');[[-3.2,3],[-3.2,.4],[5.3,-4.3]].forEach(([x,z])=>cone(x,z,'#ffd23f'));GYPB.forEach(([x,z],i)=>[G.ball,G.bsh].forEach((q,j)=>{const c=q.clone();c.visible=true;c.scale.setScalar(GYV/VBS);if(!j)c.rotation.set(i*1.3,i*2.1,i);c.position.set(x,j?.02:BR*GYV,z);g.add(c);}));
   b.box(1.5,.08,.9,'#4a5561',5.2,.35,-6.6);[-.7,.7].forEach(x=>[-.4,.4].forEach(z=>b.box(.06,.75,.06,'#4a5561',5.2+x,0,-6.6+z)));[-.42,.42].forEach(z=>b.box(1.5,.05,.05,'#4a5561',5.2,.72,-6.6+z));
   for(let i=0;i<8;i++)b.ball(.2,i%3?'#f6f6f6':['#f6f6f6','#2c3038'],4.68+(i%4)*.35,.63,-6.8+(i>>2)*.4);
   const o=new THREE.Mesh(b.geo(),new THREE.MeshLambertMaterial({vertexColors:true}));o.castShadow=true;g.add(o);g.position.set(GYX,0,GYZ);G.sc.add(g);return g;
@@ -5063,28 +5067,36 @@ function gyAct(r,i,t,n){
   if(r==='feed')return {x:3.9,z:-3.6,look:[.4,-2.2],act:u<1||u>GYP-.45?['kick',(u<1?0:GYP)+.12-u]:null};
   if(r==='set')return {x:.35,z:-2.3,look:u<.8?[3.9,-3.6]:[-1,GYHZ],act:u>.6&&u<1.6?['kick',1.05-u]:null,rdy:u<.9};
   if(r==='hit'){
-    const C=n*GYP,v=gyMod(t-i*GYP,C),q=j=>-4.5-j*1.15,L=[[0,q(1),GYHZ],[.5,q(0),GYHZ],[1.12,q(0),GYHZ],[1.9,-1.05,GYHZ],[2.35,-.5,GYHZ],[2.75,-.5,GYHZ],[3.6,-2.6,4.1],[4.9,q(n-1),3.6],[5.5,q(n-1),GYHZ]];
+    const C=n*GYP,v=gyMod(t-i*GYP,C),q=j=>-4.5-j*1.15,L=[[0,q(1),GYHZ],[.5,q(0),GYHZ],[1,q(0),GYHZ],[1.9,-1.05,GYHZ],[2.35,-.5,GYHZ],[2.75,-.5,GYHZ],[3.6,-2.6,4.1],[4.9,q(n-1),3.6],[5.5,q(n-1),GYHZ]];
     for(let j=n-2;j>0;j--)L.push([C-j*GYP,q(j+1),GYHZ],[C-j*GYP+.5,q(j),GYHZ]);
     const [x,z]=gyWay(v,L);
     return {x,z,look:[GYG,GYHZ],act:v>1.55&&v<2.7?['kick',2-v,1]:null,rdy:v<.5,e:v>2.6&&v<3.8&&gySv(k-(v>GYP?1:0))===0?'joy':0};
   }
-  if(r==='dig'){const s=gySv(k),z=gyZ(k),d=u<2.05?0:u<2.45?(u-2.05)/.4:u<3?1-(u-2.45)/1.5:0;const w=u<.6&&k?gyMod(0,1):0;return {x:GYG-.35,z:.6+(s===2?-z*.35:z-.6)*(s===2?.6:.72)*Math.max(0,d)+w,look:[-1,GYHZ],act:u>1.7&&u<GYP-.05?['dive',2.45-u,0,(s===2?-1:1)*(z>.6?1:-1)]:null,rdy:1};}
+  if(r==='dig'){/* v: from just before a shot to the next one. He dives, gets up, goes back to the middle and waits */
+    const v=gyMod(t-1.85,GYP),j=Math.floor((t-1.85)/GYP),s=gySv(j),z=gyZ(j),e=[.56,.72,-.35][s]*(z-.6),x0=GYG-.35,z0=.6;
+    const [x,zz]=gyWay(v,[[0,x0,z0],[.1,x0,z0],[.6,x0-.15,z0+e],[1.5,x0-.15,z0+e],[2.5,x0,z0],[GYP,x0,z0]]),bk=v>1.55&&v<2.4;
+    return {x,z:zz,look:bk?[x-1,zz-Math.sign(e)*1.1]:[-1,GYHZ],act:v<1.5?['dive',.6-v,0,e>0?1:-1]:null,rdy:1,side:bk};}
   if(r==='run'){const [x,z]=gyLap(t+i*.42),[a,b]=gyLap(t+i*.42+.35);return {x,z,look:[a,b],turn:1};}
   /* dribbling: small touches with the foot */
   const T=t+i*GYD/3,[x,z]=gyDr(T),[a,b]=gyDr(T+.25),w=gyMod(T,.62)-.31;return {x,z,look:[a,b],turn:1,e:gyMod(T,GYD)>8.6&&gyMod(T,GYD)<11?'go':0,dr:w};
 }
 /* where shot k goes, and what becomes of it: 0, 2 a goal, 1 saved */
-const gyZ=k=>[4.6,-3,3.4,-2.2,4.9][gyMod(k,5)],gySv=k=>[0,1,2,1,0,2,1][gyMod(k,7)];
+const gyZ=k=>{const z=[4.6,-3,3.4,-2.2,4.9][gyMod(k,5)];return gySv(k)===1?.6+(z-.6)*.78:z;},gySv=k=>[0,1,2,1,0,2,1][gyMod(k,7)];
+/* GYB: how many shots a ball stays; GYNZ: where it comes to rest in the net */
+const GYB=5,GYNZ=[4.75,-3.2,3.6,-2.3,4.15];
 /* the balls at time t: [x, y, z] or null */
 function gyBalls(t,has){
-  const out=[],ln=(a,b,s)=>{const w=s*(1.25-.25*s);return a.map((v,i)=>v+(b[i]-v)*w);},shot=k=>{
-    const u=t-k*GYP,z=gyZ(k),s=gySv(k),A=[3.6,BR,-3.45],B=[.1,BR,-2.05],H=[-.7,BR,GYHZ],D=s===1?[GYG-.75,1.1,z]:[GYG+1.9,1.2+gyMod(k*7,5)*.32,z];
-    if(u<-.6)return null;if(u<.12)return A;if(u<.9)return ln(A,B,(u-.12)/.78);if(u<1.05)return B;if(u<2)return ln(B,H,(u-1.05)/.95);
-    if(u<2.45){const w=(u-2)/.45;return [H[0]+(D[0]-H[0])*w,BR+(D[1]-BR)*w+.5*w*(1-w),H[2]+(D[2]-H[2])*w];}
-    const v=u-2.45;if(s===1){const E=[GYG-3,BR,z<0?-5.6:5.9];return v<.8?gyArc(D,E,v,.8):v<2.2?[E[0]-(v-.8)*1.1,BR,E[2]+(z<0?-1:1)*(v-.8)*1.4]:null;}
-    return v<.45?[D[0],D[1]-(D[1]-BR)*(v/.45)**2,z]:v<1.9?[D[0],BR,z]:null;};
-  const k=Math.floor(t/GYP);if(has.has('hit'))[k-1,k,k+1].forEach(j=>out.push(shot(j)));
-  for(let i=0;i<3;i++)if(has.has('dr'+i)){const T=t+i*GYD/3,[x,z]=gyDr(T+.2+.09*Math.sin(T*10));out.push([x,BR,z]);}
+  const out=[],mv=(a,b,s)=>a.map((v,i)=>v+(b[i]-v)*s),ln=(a,b,s)=>mv(a,b,s*(1.25-.25*s)),out2=s=>s*(2-s);
+  /* shot k: [x, y, z, 1 when it is done, size]. A goal stays in the net, a save rolls away beside the goal; after GYB shots it fades */
+  const shot=k=>{
+    const u=t-k*GYP,z=gyZ(k),s=gySv(k),P=[GYPB[0][0],BR,GYPB[0][1]],A=[3.6,BR,-3.45],B=[.1,BR,-2.02],H=[-.7,BR,GYHZ],D=s===1?[GYG-.75,1.1,z]:[GYG+.9,1.2+gyMod(k*7,5)*.32,z];
+    if(u<-1)return null;if(u<-.35)return mv(P,A,sst((u+1)/.65));if(u<.12)return A;if(u<.9)return ln(A,B,(u-.12)/.78);if(u<1.05)return B;if(u<2)return ln(B,H,(u-1.05)/.95);
+    if(u<2.45){const w=(u-2)/.45,p=mv(H,D,w);p[1]+=.5*w*(1-w);return p;}
+    const v=u-2.45,L=GYB*GYP-v,f=cl(L/.6,0,1),n=gyMod(k,GYB);if(f<=0)return null;
+    if(s===1){const lo=z<.6,E=lo?[GYG-.5,BR,-6.3]:[GYG-2.6,BR,5.5],q=lo?.18+n*.29:-.85+n*.29,F=lo?[E[0]+2*Math.cos(q),BR,E[2]-2*Math.sin(q)]:[E[0]-2*Math.cos(q),BR,E[2]+2*Math.sin(q)];return [...(v<.8?gyArc(D,E,v,.8):v<2.6?mv(E,F,out2((v-.8)/1.8)):F),v>.8?1:0,f];}
+    const F=[GYG+1.95-(gyMod(k,10)>4?.55:0),BR,GYNZ[gyMod(k,5)]],p=mv(D,F,out2(cl(v/.9,0,1)));p[1]=v<.45?D[1]-(D[1]-BR)*(v/.45)**2:BR+(v<.75?Math.sin((v-.45)/.3*Math.PI)*.16:0);return [...p,1,f];};
+  const k=Math.floor(t/GYP);if(has.has('hit'))for(let j=k+1;j>=k-GYB-1;j--)out[gyMod(j,GYB+3)]=shot(j);
+  for(let i=0;i<3;i++)if(has.has('dr'+i)){const T=t+i*GYD/3,[x,z]=gyDr(T+.2+.09*Math.sin(T*10));out[GYB+3+i]=[x,BR,z];}
   return out;
 }
 /* who does what: it changes every month. fi: his figure, if possible the one that has his face already */
@@ -5142,15 +5154,15 @@ function drawGym(dt){
     f.sv+=(-f.sq*300-f.sv*17)*jd;f.sq+=f.sv*jd;const z=bnc*cl(f.sq,-.12,.15);f.root.scale.set(1+z*.6,1-z,1+z*.6);f.spine.scale.y=1+bnc*(1-run)*.016*Math.sin(G.clk*3.1+a.num);
     f.tv+=((cl(run*.65-(f.P.lean+f.P.hp)*.5,-.12,1.1)-f.tx)*90-f.tv*9)*jd;f.tx+=f.tv*jd;f.tails.forEach((o,i)=>{o.rotation.x=f.tx;o.rotation.z=bnc*Math.sin(f.ph*.5+i)*.12*run;});
     {const dv=cl(Math.abs(f.P.rl)/1.36,0,1);f.root.position.y=lh*(1-z)*(1-dv*.6)+(dv>.1&&q.act?.35*Math.max(0,1-Math.abs(q.act[1])*2.2):0)+.035;}
-    const go=!q.act&&f.sp>1.2,ty=go&&!q.turn?Math.atan2(q.x-e.x,q.z-e.z):Math.atan2(q.look[0]-q.x,q.look[1]-q.z);
+    const go=!q.act&&f.sp>1.2&&!q.side,ty=go&&!q.turn?Math.atan2(q.x-e.x,q.z-e.z):Math.atan2(q.look[0]-q.x,q.look[1]-q.z);
     f.yaw+=angD(ty,f.yaw)*ky;f.g.rotation.y=f.yaw;
     setEmo(f,q.e||(q.act&&(q.act[2]||q.act[0]==='dive')?'go':(G.clk+a.num*.77)%3.6<.13?'blink':'n'));
     /* he looks at the nearest ball */
-    f.g.position.set(q.x+GYX,0,q.z+GYZ);let nb=null,nd=7;if(!q.turn)B.forEach(b=>{if(!b)return;const l=Math.hypot(b[0]-q.x,b[2]-q.z);if(l<nd&&l>.15){nd=l;nb=b;}});
+    f.g.position.set(q.x+GYX,0,q.z+GYZ);let nb=null,nd=7;if(!q.turn)B.forEach(b=>{if(!b||b[3])return;const l=Math.hypot(b[0]-q.x,b[2]-q.z);if(l<nd&&l>.15){nd=l;nb=b;}});
     const hy=nb&&!go?cl(angD(Math.atan2(nb[0]-q.x,nb[2]-q.z),f.yaw+f.P.tw),-1,1):0;f.head.rotation.y+=(hy-f.head.rotation.y)*ky;
     f.sh.position.y=.015;f.sh.scale.setScalar(1);
   });
-  G.gyb.forEach(([o,s],i)=>{const b=B[i];o.visible=s.visible=!!b;if(!b)return;const X=b[0]+GYX,Z=b[2]+GYZ;o.rotation.z-=(X-o.position.x)*2;o.rotation.x+=(Z-o.position.z)*2;o.position.set(X,b[1]+BR*(GYV-1),Z);s.position.set(X,.02,Z);s.scale.setScalar(GYV/VBS/(1+b[1]*.35));});
+  G.gyb.forEach(([o,s],i)=>{const b=B[i];o.visible=s.visible=!!b;if(!b)return;const X=b[0]+GYX,Z=b[2]+GYZ;o.rotation.z-=(X-o.position.x)*2;o.rotation.x+=(Z-o.position.z)*2;o.position.set(X,b[1]+BR*(GYV-1),Z);s.position.set(X,.02,Z);const z=GYV/VBS*(b[4]??1);o.scale.setScalar(z);s.scale.setScalar(z/(1+b[1]*.35));});
   {const l=G.ven.li;G.hemi.intensity=l[0];G.sun.intensity=l[1];G.fill.intensity=l[2];G.uL.value=1;G.mood=0;}
   /* the net swings when a shot goes in */
   {const g=G.goals[1],u=gyMod(t,GYP)-2.5,on=!still&&has.has('hit')&&u>=0&&gySv(Math.floor(t/GYP))!==1,sw=on?Math.max(0,1-u*1.6):Math.max(0,g.sw-d*1.6);g.sw=sw;g.net.scale.set(1+.2*sw*Math.abs(Math.sin(sw*11)),1,1);}
