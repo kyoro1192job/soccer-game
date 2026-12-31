@@ -460,6 +460,14 @@ body.inmatch .top{display:none}
 .mw{position:relative;display:block;width:min(620px,100%);padding:12px 40px 12px 20px;background:#0d3324;border-radius:4px;color:#fff;text-align:left;font-size:17px;font-weight:800;line-height:26px}
 .mw>span{display:block;height:182px;overflow:hidden}.mw>span>span{display:block}.dnw{color:#c0202a}.upw{color:#1b5fb8}.mw>i{position:absolute;right:14px;bottom:8px;font-style:normal;font-size:14px;animation:mwa .9s ease-in-out infinite}
 @media(orientation:landscape) and (max-height:600px){#msgs{padding-left:84px}}
+/* the lines on the dark box need lighter colours than those on white */
+.mw .dnw{color:#ff9a94}.mw .upw{color:#8fd0ff}
+/* what an ability rose by, running past above the cards (flow) */
+#flow{position:fixed;z-index:12;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;overflow:hidden;pointer-events:none}
+#flow[hidden]{display:none}
+#flow>span{flex:none;display:flex;gap:0 10px;align-items:center;height:24px;margin-top:2px;padding:0 12px;background:#0d3324e6;border-radius:3px;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;animation:flwi .16s ease-out,flwo .3s ease-in 2.7s forwards}
+#flow>.h{background:var(--yl);color:var(--ink)}#flow em{font-style:normal;color:var(--yl)}
+@keyframes flwi{from{height:0;margin-top:0;opacity:0}}@keyframes flwo{to{opacity:0}}
 @keyframes mwa{50%{transform:translateY(4px)}}
 .sched{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 0 #123d2240}
 .sd{border-left:2px solid var(--line);padding:4px 1px;text-align:center;color:var(--ink);line-height:1.15;font-size:13px;white-space:nowrap;overflow:hidden}
@@ -961,7 +969,7 @@ function genApt(p,pts){
    (APTX.camp at a training camp); APTX.cost[a] points take its aptitude from a to a+1. Points are kept per
    position (p.aex) */
 const APTX={pt:1,camp:2,cost:[0,2,3,4,5,6,7,9]};/* G->S takes 36 points: about two months of practice */
-/* pts aptitude points to position k (as many steps up as they pay for); the steps go to T.apu for the turn's messages */
+/* pts aptitude points to position k (as many steps up as they pay for); the steps go to T.apu for the notice after the card */
 function aptAdd(p,k,pts,T){
   if(!k||!p.apt||p.apt[k]>=APTMAX)return;
   const ax=p.aex||(p.aex={});ax[k]=(ax[k]||0)+pts;
@@ -2217,10 +2225,11 @@ async function playCard(i){
   if(c.ex&&!c.keep){S.deck=S.deck.filter(x=>x.u!==u);}else S.disc.push(u);
   const reps=c.t==='tr'&&T.rep?2:1;if(c.t==='tr')T.rep=0;
   const nxNow=c.t==='tr'&&T.nx?T.nx:1;if(c.t==='tr')T.nx=0;
+  const tell=watchUps(),a0=(T.apu||[]).length;
   for(let r=0;r<reps;r++)cardEffect(c,pid,T,nxNow);
   if(c.rep)T.rep=1;
   if(c.nx)T.nx=c.nx;
-  fxCard();save();render();
+  fxCard();save();render();tell(c.n,(T.apu||[]).slice(a0).filter(Array.isArray));
 }
 function cardEffect(c,pid,T,nx){
   const tg=c.wa?[P(S.ace),P(pid)].filter(Boolean):pid!=null?[P(pid)]:c.kohai?S.players.filter(p=>p.grade<3):[...S.players];
@@ -2304,12 +2313,38 @@ function locOptions(){
   const pl=shuffle([...S.players]),mg=shuffle([...S.mgrs]);
   return ks.map(k=>{const ty=pick(LOCS[k].w.split('')),who=ty==='p'?pl.splice(0,rnd()<.5?1:2):ty==='m'?mg.splice(0,1):[];return {k,ty:'pm'.includes(ty)&&!who.length?'e':ty,who};});
 }
-/* remembers the club as it is now. Calling the result after an event tells what changed, if any ability went up */
+/* remembers the abilities and the experience as they are now. Calling the result with a name (a card, a place, a match) tells what changed since (flow): a line
+   for each player who got better, or that there was only experience; nothing if there was none. ap: position aptitudes that rose, [player id, text] */
 function watchUps(){
-  const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),hp0=by(p=>p.hp),mo0=by(motOf),st0=by(p=>STK.map(k=>p[k]));
-  return async()=>{
-    const up=by(p=>Object.fromEntries(STK.map((k,i)=>[k,p[k]-(st0[p.id]?st0[p.id][i]:p[k])])));
-    if(Object.values(up).some(u=>STK.some(k=>u[k]>0)))await showMsgs(turnMsgs({up,hp0,mo0},1));};
+  const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),st0=by(p=>STK.map(k=>p[k])),ex0=by(p=>STK.map(k=>p.ex[k]));
+  return (name,ap=[])=>{
+    const l7=XI(),out=[];let got=ap.length>0;
+    S.players.filter(p=>st0[p.id]).sort((a,b)=>(l7.includes(b.id)-l7.includes(a.id))||b.grade-a.grade).forEach(p=>{
+      if(STK.some((k,i)=>p.ex[k]>ex0[p.id][i]))got=true;
+      const u=STK.map((k,i)=>[k,p[k]-st0[p.id][i]]).filter(x=>x[1]>0);
+      if(u.length)out.push(`<b>${esc(shortNm(p))}</b>${u.map(([k,v])=>`<span>${STN[k]}<em>+${v}</em></span>`).join('')}`);
+      ap.filter(a=>a[0]===p.id).forEach(a=>out.push(esc(shortNm(p)+a[1])));});
+    if(got)flow(name,out.length?out:['経験値が貯まった（能力アップはなし）']);};
+}
+/* the lines run past by themselves on the practice screen, between the calendar and the cards, and nothing waits for them. They stop while something else is
+   on the screen and go on after it. The more there are to come, the faster (FLT: ms for one line at most and at least, ms for all of them, ms a line stays) */
+const FLT=[320,110,3600,3000],FL={q:[],tm:0,s:null};
+function flow(name,L){
+  if(AU.on&&AU.c.s===3)return;/* too fast to be read */
+  if(FL.s!==S){FL.s=S;FL.q=[];}
+  FL.q.push(`h${esc(name)}`,...L.map(x=>'l'+x));if(!FL.tm)FL.tm=setTimeout(flowNext,120);
+}
+function flowNext(){
+  FL.tm=0;let el=document.getElementById('flow');
+  if(FL.s!==S){FL.q=[];if(el)el.remove();return;}
+  const box=S.tab==='home'&&!S.match&&!TS.auo&&!TS.mto&&modalEl.hidden&&pdlgEl.hidden&&!GY.see&&!document.getElementById('msgs')&&document.querySelector('.main.home>:last-child');
+  if(!box){if(el)el.remove();if(FL.q.length)FL.tm=setTimeout(flowNext,250);return;}
+  if(!el){el=document.createElement('div');el.id='flow';el.setAttribute('role','status');document.body.append(el);}
+  const a=box.getBoundingClientRect(),s=document.querySelector('.sched'),top=s?s.getBoundingClientRect().bottom+4:60;
+  el.style.left=a.left+8+'px';el.style.maxWidth=a.width-16+'px';el.style.top=top+'px';el.style.height=Math.max(52,a.top-6-top)+'px';
+  if(!FL.q.length){if(el.childElementCount)FL.tm=setTimeout(flowNext,250);else el.remove();return;}
+  const x=FL.q.shift(),e=document.createElement('span');if(x[0]==='h')e.className='h';e.innerHTML=x.slice(1);el.append(e);setTimeout(()=>e.remove(),FLT[3]);sfx('text',.7);
+  FL.tm=setTimeout(flowNext,cl(FLT[2]/(FL.q.length+1),FLT[1],FLT[0]));
 }
 async function goOut(){
   const ops=locOptions();
@@ -2335,23 +2370,21 @@ async function goOut(){
   if(async_)await fn();
   addLog(`${L}：${txt}`);
   save();render();
-  await tell();
+  tell(L);
 }
 /* the family name, or the whole name if somebody else in the club has the same one */
 const shortNm=p=>{const s=p.name.split(' ')[0];return [...S.players,...S.mgrs].some(q=>q!==p&&q.name.split(' ')[0]===s)?p.name:s;};
-/* what the turn brought, as lines [text, 1 bad (red) / 2 good (light blue)]: those of each player who got better or whose motivation changed, then the stamina of the club.
-   ev: after an event, where only what changed is told */
-function turnMsgs(T,ev){
-  const l7=XI(),nm=shortNm,out=[],hp0=T.hp0||{},ap=(T.apu||[]).filter(Array.isArray);
+/* what else the turn brought (the abilities were told after each card: watchUps), as lines [text, 1 bad (red) / 2 good (light blue)]: whose motivation changed, then the stamina of the club */
+function turnMsgs(T){
+  const l7=XI(),nm=shortNm,out=[],hp0=T.hp0||{};
   [...S.players].sort((a,b)=>(l7.includes(b.id)-l7.includes(a.id))||b.grade-a.grade).forEach(p=>{
-    const u=(T.up||{})[p.id]||{},L=[...STK.filter(k=>u[k]).map(k=>[`${nm(p)}の${STN[k]}が${u[k]}上がった。`]),...ap.filter(a=>a[0]===p.id).map(a=>[nm(p)+a[1]])],mo=motOf(p)-((T.mo0||{})[p.id]??motOf(p));
-    if(mo)L.push([`${nm(p)}のモチベーションが${mo>0?'上':'下'}がった。`,mo<0?1:2]);
-    out.push(...L);});
-  if(!out.length&&!ev)out.push([T.tr?'能力は上がらなかったが、経験値が貯まった。':T.pl?'今日は練習をせず、体のケアに充てた。':'今日は何もせずに終えた。']);
+    const mo=motOf(p)-((T.mo0||{})[p.id]??motOf(p));
+    if(mo)out.push([`${nm(p)}のモチベーションが${mo>0?'上':'下'}がった。`,mo<0?1:2]);});
+  if(!out.length&&!T.tr)out.push([T.pl?'今日は練習をせず、体のケアに充てた。':'今日は何もせずに終えた。']);
   const by=f=>S.players.filter(p=>p.id in hp0&&f(p.hp-hp0[p.id])),dn=by(d=>d<0),hu=by(d=>d>0),who=L=>L.length>1?'複数人':nm(L[0]);
   if(hu.length)out.push([`${who(hu)}の体力が回復した。`,2]);
   if(dn.length)out.push([`${who(dn)}の体力が下がった。`,1]);
-  if(!ev&&S.players.some(p=>p.hp<2))out.push(['体力が残り少ない部員がいるようだ、、、',1]);
+  if(S.players.some(p=>p.hp<2))out.push(['体力が残り少ない部員がいるようだ、、、',1]);
   return out;
 }
 /* shows them at the bottom of the screen: a tap adds the next line below the others (the oldest move out at the top), holding runs through them. Holding stops at the last line, so that one tap closes it.
@@ -2390,7 +2423,7 @@ async function endTurn(){
   const ms=turnMsgs(T);
   if(T.tr)addLog(`${dStr(S.hw)}：練習（レベル合計+${Object.values(T.up||{}).reduce((s,u)=>s+Object.values(u).reduce((a,b)=>a+b,0),0)}）`);
   S.turn=null;S.pend='adv';save();render();
-  await showMsgs(ms);
+  if(ms.length)await showMsgs(ms);
   await goOut();
   if(rnd()<RNDEV)await runEvent();
   const n2=[];advanceHalf(n2);S.pend=null;
@@ -2425,7 +2458,7 @@ async function runEvent(){
   for(const f of shuffle([...EVS])){t=await f();if(t!=null)break;}
   save();render();
   if(t){addLog(t);await ask(notesHTML('イベント',[t]),[{t:'OK'}]);}
-  await tell();
+  tell('イベント');
 }
 /* ================= football match engine =================
    The pitch is a little smaller than a real one (HL, HW: half its length and width in m), so that the 22 figures can be seen.
@@ -2892,13 +2925,13 @@ function aim(m){
       const h=keepN(T,'chs',T.fld.filter(a=>a.stun<=0),o),L=T.fld.filter(a=>a.stun<=0).sort((p,q)=>(p===h?-1:dist(p,o))-(q===h?-1:dist(q,o))),go=press||bd<(park?.55:.74+nd*.1)||tr&&dist(h||o,o)<9,own=bd<.27||Math.hypot(goalX(1-t)-o.x,o.z)<17;
       L.slice(0,press||tr&&bd>.45&&!park?2:1).forEach((a,i)=>{const d=dist(a,o);if(i===0&&!go&&d>5||i>0&&d>11)return;const gx=-goalX(t),dx=gx-o.x,dz=-o.z,l=Math.hypot(dx,dz)||1;let ld=Math.min(.5,d*.07);
         /* he does not dive in: he stands off between the ball and the goal and waits (m.jk: until when), unless there is help, danger or a bad touch */
-        let k=.75;if(i===0&&d<6){if(!m.jk||m.jk.id!==a.id||m.jk.o!==o.id)m.jk={id:a.id,o:o.id,t:m.simt+(d<1.8&&m.simt>=(o.safe||0)?.1+rnd()*.25/* he is at him already: he goes in */:(press?.8:tr?.7:own?.8:1.5)*(.5+rnd()*1.3))};
-          const hlp=L[1]&&dist(L[1],o)<2.2&&m.simt>m.jk.t-.6;if(own&&d<1.2||hlp)m.jk.t=Math.min(m.jk.t,m.simt);if(m.simt<m.jk.t)k=cl(d,own?2.5:2.8,own?3:3.5);/* where he is, if that is near enough: he waits there */}
+        let k=.75,sw=0;if(i===0&&d<6){if(!m.jk||m.jk.id!==a.id||m.jk.o!==o.id)m.jk={id:a.id,o:o.id,t:m.simt+(d<1.8&&m.simt>=(o.safe||0)?.1+rnd()*.25/* he is at him already: he goes in */:(press?.8:tr?.7:own?.7:1.15)*(.5+rnd()*1.2))};
+          const hlp=L[1]&&dist(L[1],o)<2.2&&m.simt>m.jk.t-.6;if(own&&d<1.2||hlp)m.jk.t=Math.min(m.jk.t,m.simt);if(m.simt<m.jk.t){const u=cl((m.jk.t-m.simt)/1.4,0,1);k=(own?2.1:2.2)+u*(own?.6:1)+.2*Math.sin(m.simt*2.6+a.num);/* he waits, and comes nearer little by little */sw=.45*Math.sin(m.simt*2.2+a.num*1.7)*cl(3-Math.hypot(o.vx,o.vz),0,1);}}
         /* from behind he runs round him, not through him */
         if(k>1&&(a.x-o.x)*dx<0&&!own&&L.some(q=>q!==a&&(q.x-o.x)*dx>0&&dist(q,o)<13)){/* others are between him and the goal: he only keeps him busy from where he is */setT(a,o.x+o.vx*.4+(a.x-o.x)/(d||1)*2.4,o.z+o.vz*.4+(a.z-o.z)/(d||1)*2.4,d>3.5?1:0);return;}
         if(k>1&&d<k+.6)ld=.35;
         const X=o.x+o.vx*ld+dx/l*k,Z=o.z+o.vz*ld+dz/l*k,wr=k>1&&d<4&&(a.x-o.x)*dx+(a.z-o.z)*dz<0?((a.x-o.x)*-dz+(a.z-o.z)*dx>0?1:-1)*2.1:0;
-        a.go2=i>0;setT(a,X-dz/l*wr,Z+dx/l*wr,1);});
+        a.go2=i>0;setT(a,X-dz/l*(wr+sw),Z+dx/l*(wr+sw),1);});
       /* the next one covers behind him, towards the middle */
       const c=!press&&L[1];if(c&&dist(c,o)<15&&!isF(c.pos)){const gx=-goalX(t),dx=gx-o.x,dz=-o.z*1.2,l=Math.hypot(dx,dz)||1;setT(c,o.x+dx/l*4.5,o.z+dz/l*4.5);}
     }else if(f&&f.k!=='shot'){
@@ -3357,7 +3390,9 @@ function stepIn(m){
   const b=m.ball,o=owner(m);b.ox=b.x;b.oy=b.y;b.oz=b.z;
   if(!m.pks&&!m.cel&&!m.stp&&!(m.rs&&m.rs.o>0)){m.clock+=DT*RATIO;const mn=Math.floor(m.clock/60);if(mn>m.mn){m.mn=mn;minute(m);}m.sides[m.att].pos+=DT;}
   m.tk=(m.tk||0)+1;if(m.tk%5===1||m.rs&&m.tk%3===1)think(m);
-  if(o&&o.kk)setT(o,o.x+Math.cos(o.kk.a)*.9,o.z+Math.sin(o.kk.a)*.9);else if(o)setT(o,o.dr?o.dr.x:o.x+dirT(o.t)*(o.pos==='GK'?.4:m.jk&&m.jk.o===o.id?.03:2.5)/* somebody waits in front of him: he does not run into him */,o.dr?o.dr.z:o.z);
+  if(o&&o.kk)setT(o,o.x+Math.cos(o.kk.a)*.9,o.z+Math.sin(o.kk.a)*.9);else if(o){const q=o.pos!=='GK'&&!o.dr&&m.jk&&m.jk.o===o.id&&findA(m,1-o.t,m.jk.id),w=q&&dist(q,o)<5.5;/* somebody waits in front of him: he does not run into him, he takes the ball aside, to and fro */
+    if(w&&!(o.fst>m.simt)){o.fst=m.simt+.8+rnd()*.7;const s=o.z-q.z;o.fsd=o.fsd&&rnd()<.6?-o.fsd:Math.abs(s)>.6?Math.sign(s):rnd()<.5?1:-1;if(Math.abs(o.z)>HW-3)o.fsd=-Math.sign(o.z);}
+    setT(o,o.dr?o.dr.x:o.x+dirT(o.t)*(o.pos==='GK'?.4:w?.25:m.jk&&m.jk.o===o.id?.6:2.5),o.dr?o.dr.z:o.z+(w?o.fsd*.3:0));}
   for(const T of m.sides)for(const a of allA(T)){a.ox=a.x;a.oy=a.y;a.oz=a.z;moveA(m,a,a===o);}
   apart(m);
   if(m.wait>0){
@@ -3590,7 +3625,7 @@ async function endMatch(){
   const when=`${S.year}年目 ${dStr(S.hw)}`;
   keepMatch(m);
   m.played.forEach(id=>{const p=P(id);if(p&&(!T.pm||rnd()<.5))p.hp=Math.max(0,p.hp-1);});
-  const expN=matchExp(m,won,!T.pm);
+  const tell=watchUps(),expN=matchExp(m,won,!T.pm);tell(T.pm?'練習試合':T.n);
   const learned=learnSkills(m,won);if(learned.length)setTimeout(()=>sfx('learn'),900);
   S.rec[won?'w':dr?'d':'l']++;
   S.match=null;
@@ -3875,6 +3910,7 @@ function basePose(a,m,f,run){
   if(m.state==='play'&&!m.cel){const b=m.ball,own=b.own&&b.own[1]===a.id,d=Math.hypot(b.x-a.x,b.z-a.z);
     if(a.pos==='GK')B=own&&!a.ft?HOLD:m.att!==a.t&&d<34?GKR:STAND;
     else if(m.rs&&m.rs.k==='thr'&&m.rs.id===a.id&&m.rs.u>.6)B=THB;else if(!own&&m.att!==a.t&&d<18)B=READY;}
+  if(B===READY&&run<.9){const s=Math.sin(G.clk*9+a.num*1.9),k=(1-run)*(Math.hypot(m.ball.x-a.x,m.ball.z-a.z)<8?1:.45);B={...B,tL:B.tL-.2*k*Math.max(0,s),kL:B.kL+.42*k*Math.max(0,s),tR:B.tR-.2*k*Math.max(0,-s),kR:B.kR+.42*k*Math.max(0,-s),sL:B.sL+.1*k*s,sR:B.sR-.1*k*s,rl:(B.rl||0)+.035*k*s};}
   if(run>0.02){
     const s1=Math.sin(f.ph),r=run;
     const Rn=P_({lean:.12+.28*r*cl(f.fw??1,0,1),tL:-s1*.95*r,tR:s1*.95*r,kL:.25+(1+Math.cos(f.ph+.9))*.62*r,kR:.25+(1+Math.cos(f.ph+.9+Math.PI))*.62*r,sL:s1*.75*r-.1,sR:-s1*.75*r-.1,aL:.12,aR:.12,eL:-1.45,eR:-1.45,hp:-.1});
@@ -5855,7 +5891,7 @@ function auAgain(){auMark();AU.on=1;AU.ps=AU.res=0;auSave();TS.auo=0;S.tab='home
 /* back to the real game. Only when nothing is under way that would go on with S (auTick sees to that) */
 function auLeave(){
   if(!busy&&modalEl.hidden)auSave();
-  clearTimeout(auT);AU.on=AU.ps=AU.quit=AU.res=0;AU.q=null;document.getElementById('msgs')?.remove();modalEl.hidden=true;modalEl.innerHTML='';mcb=[];closePlayer();
+  clearTimeout(auT);AU.on=AU.ps=AU.quit=AU.res=0;AU.q=null;document.getElementById('msgs')?.remove();document.getElementById('flow')?.remove();modalEl.hidden=true;modalEl.innerHTML='';mcb=[];closePlayer();
   S=BK;BK=null;busy=false;MP=TSEL=MSEL=CSEL=null;kitUse();TS.auo=1;render();scrollTo(0,0);
 }
 /* the match may be watched from now on, or no longer */
