@@ -363,14 +363,14 @@ body.inmatch{overflow:hidden}
 .nwh{display:flex;align-items:center;gap:10px;background:#c4162a;padding:5px 12px;font-weight:800}.nwh b{font:italic 900 19px/1.2 "M PLUS 1p",sans-serif;background:#fff;color:#c4162a;padding:1px 9px;border-radius:3px}.nwh span{font-size:15px}.nwh em{margin-left:auto;font-style:normal;font-size:13px;color:#ffd23f}
 .nwb{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;padding:6px 14px 6px 0}
 .nwp{position:relative;display:grid;place-items:end center;background:#2f6db3;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);min-height:184px;animation:nwi .45s cubic-bezier(.2,1.2,.4,1) both}.nwp.me{background:#e4551c}.nwf .face{display:block;margin-right:14px}.nwp .fr{position:absolute;left:8px;top:8px;font-size:14px}
-.nwt{min-width:0;animation:nwj .45s .1s both}.box.nws h2{font-size:24px;margin:0 0 5px;color:#ffd23f;line-height:1.15}.nwn{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;}.nwn b{font-size:21px}.nwn span{font-size:14px;font-weight:700;opacity:.9}.box.nws .nwn,.box.nws .nwm{margin:0 0 5px}.nwm{font-size:13px;font-weight:700}
+.nwt{min-width:0;animation:nwj .45s .1s both}.box.nws h2{font-size:24px;margin:0 0 5px;color:#ffd23f;line-height:1.15}.nwn{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;}.nwn b{font-size:21px}.nwn span{font-size:14px;font-weight:700;opacity:.9}.box.nws .nwn{margin:0 0 6px}.nwn .nwm{font-size:13px;white-space:nowrap}
 .nws6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 6px}.nws6 span{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;background:#ffffff14;border-radius:3px;padding:2px 7px}.nws6 .on{background:#ffd23f33;box-shadow:inset 0 0 0 2.5px #ffd23f}
 .box.nws .nwc{margin:0;font-size:14px;line-height:1.45;font-weight:700}
 .nwk{display:flex;align-items:center;background:#fff;color:#14261c;font-size:13px;font-weight:800;white-space:nowrap}.nwk>b{background:#c4162a;color:#fff;padding:3px 10px;z-index:1}.nwk>div{overflow:hidden;flex:1}.nwk span{display:inline-block;padding-left:100%;animation:nwk 22s linear infinite}
-.box.nws .row{margin:0;padding:5px 12px 8px}/* the buttons always stay in sight: on a low screen the middle part gives way */.box.nws{display:flex;flex-direction:column}.box.nws>*{flex:none}.box.nws>.nwb{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+@media(orientation:landscape){.box.nws{max-height:calc(var(--vh) - 16px)}}.box.nws .row{margin:0;padding:5px 12px 8px}/* the buttons always stay in sight: on a low screen the middle part gives way */.box.nws{display:flex;flex-direction:column}.box.nws>*{flex:none}.box.nws>.nwb{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
 @keyframes nwi{from{transform:translateX(-100%)}}@keyframes nwj{from{opacity:0;transform:translateX(30px)}}@keyframes nwk{to{transform:translateX(-100%)}}
 @media(orientation:portrait){.nwb{grid-template-columns:minmax(0,1fr);padding:0 0 10px;gap:8px}.box.nws{max-width:calc(100vw - 32px);max-height:calc(var(--vh) - 24px)}.nwb{grid-auto-rows:max-content}.nwp{clip-path:none;min-height:0}.nwf .face{margin:6px 0 0;width:clamp(70px,var(--vh) - 440px,168px);height:clamp(70px,var(--vh) - 440px,168px)}.nwt{padding:0 14px}}
-@media(orientation:landscape) and (max-height:360px){.nwh{padding:3px 12px}.nwh b{font-size:16px}.nwb{padding:4px 14px 4px 0}.nwp{min-height:0;overflow:hidden}.nwf .face{width:140px;height:140px}.box.nws h2{font-size:20px;margin:0 0 3px}.nwn b{font-size:18px}.box.nws .nwn,.box.nws .nwm{margin:0 0 3px}.nws6{gap:3px;margin:0 0 4px}.nws6 span{padding:1px 7px}.box.nws .nwc{font-size:13px;line-height:1.35}.nwk{font-size:12px}.nwk>b{padding:1px 10px}.box.nws .row{padding:4px 12px 5px}.box.nws .row button{min-height:38px;padding-block:4px}}
+@media(orientation:landscape) and (max-height:360px){.nwh{padding:3px 12px}.nwh b{font-size:16px}.nwb{padding:4px 14px 4px 0}.nwp{min-height:0;overflow:hidden}.nwf .face{width:140px;height:140px}.box.nws h2{font-size:20px;margin:0 0 3px}.nwn b{font-size:18px}.box.nws .nwn{margin:0 0 4px}.nws6{gap:3px;margin:0 0 4px}.nws6 span{padding:1px 7px}.box.nws .nwc{font-size:13px;line-height:1.35}.nwk{font-size:12px}.nwk>b{padding:1px 10px}.box.nws .row{padding:4px 12px 5px}.box.nws .row button{min-height:38px;padding-block:4px}}
 @media(orientation:landscape) and (max-height:290px){.nwk{display:none}.nwf .face{width:110px;height:110px}.box.nws h2{font-size:17px}.nwn b{font-size:16px}.nwm,.nws6 span{font-size:11px!important}.box.nws .nwc{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.nwp,.nwt{animation:none}.nwk span{animation:none;padding-left:8px}}
 .box .row{margin-top:14px;justify-content:flex-end}
@@ -2109,7 +2109,7 @@ async function newsShow(){
       const x=L[i],p=x.p,last=i===L.length-1,best=i===L.length-2;
       const v=await ask(`<div class="nwh"><b>NEWS</b><span>${T.n}直前特集</span><em>${last?'自校のエース':best?'最注目選手':'注目選手'} ${i+1}/${L.length}</em></div>
 <div class="nwb"><div class="nwp${x.s?'':' me'}"><span class="nwf">${x.s?(k=>portrait(p.face,k.f,168,k.t))(kitsOf(x.sn)[0]):face(p,168)}</span><span class="fr ${p.pos}">${PL(p.pos)}</span></div>
-<div class="nwt"><h2>${x.h}</h2><p class="nwn"><b>${esc(p.name)}</b><span>${esc(x.sn)}</span></p><p class="nwm">${d.id==='wc'&&x.s?'':`${p.grade}年・`}${POS[p.pos]}・${p.h}cm${p.lh?'・左利き':''}　総合力 ${RK(ovr(p))}</p>
+<div class="nwt"><h2>${x.h}</h2><p class="nwn"><b>${esc(p.name)}</b><span>${esc(x.sn)}</span><span class="nwm">${d.id==='wc'&&x.s?'':`${p.grade}年・`}${POS[p.pos]}・${p.h}cm${p.lh?'・左利き':''}　総合力 ${RK(ovr(p))}</span></p>
 <div class="nws6">${STK.map(k=>`<span class="${k===x.k?'on':''}">${STN[k]}${RK(p[k])}</span>`).join('')}</div><p class="nwc">${esc(newsText(x,best,d.id))}</p></div></div>
 <div class="nwk"><b>速報</b><div><span>${esc(tick)}</span></div></div>`,[{t:last?'大会へ':'次の選手',v:1},{t:'スキップ',v:0,cls:'ghost'}],'nws');
       if(!v)break;
@@ -2913,6 +2913,11 @@ function decide(m,p){
   const t=p.t,D=dirT(t),T=m.sides[t],O=m.sides[1-t],tac=T.tac,gx=goalX(t),gd=Math.hypot(gx-p.x,p.z),dp=dep(t,p.x),l=laneOf(t,p.z);
   let press=99,ahead=12;for(const q of O.fld){const d=dist(q,p);if(d<press)press=d;const f=(q.x-p.x)*D;if(f>-.5&&f<9&&Math.abs(q.z-p.z)<3.2)ahead=Math.min(ahead,d);}
   p.cd=.22+rnd()*.28;p.pc=1;
+  /* room: metres to the first of them in his way forward; thr: nobody is left between him and the goal */
+  let room=20;for(const q of O.fld){const f=(q.x-p.x)*D;if(f>-.5&&Math.abs(q.z-p.z)<2.5+f*.25)room=Math.min(room,Math.max(0,f));}
+  /* last: only one or two of them are left to beat: he takes them on */
+  const last=dp>.5&&p.pos!=='CB'&&p.pos!=='GK'&&O.fld.filter(q=>(q.x-p.x)*D>.5).length<3;
+  const thr=dp>.5&&p.pos!=='GK'&&O.fld.every(q=>(q.x-p.x)*D<.5||segD(q,p,{x:gx,z:0})>3.4);
   const gn=need(m,t),tr=m.pt===t&&m.simt-(m.tr??-9)<TRT,goalie=T.gk,crowd=O.fld.filter(q=>dist(q,p)<11).length;/* crowd: how many are on this side */
   /* in front of the goal (nr) the ball is not passed round: m.np counts the passes there, and each makes a shot likelier */
   const nr=gd<20&&dp>.74;if(!m.np||m.np.t!==t||dp<.66)m.np={t,n:0};
@@ -2923,12 +2928,15 @@ function decide(m,p){
   /* shoot */
   if(gd<25&&dp>.6){
     const ang=Math.abs(Math.atan2(p.z,Math.abs(gx-p.x))),far=gd>14.5;
-    let c=(gd<7?.9:gd<10?.72:gd<14.5?.58:gd<19?.13:.03)*(ang>1.05?.25:ang>.8?.6:1)*(press<1.3?.65:press>3?1.35:1)*(tac.atk==='ctr'?1.12:1)*(far&&gn<0?.6:gn>0?1.12:1)*(isAce(m,p)?1.25:1)*(far&&hs(p,'mid')?SKB.midW:1)*(p.pos==='CB'?.6:1);
+    let c=(gd<7?.92:gd<10?.8:gd<14.5?.66:gd<19?.2:.05)*(ang>1.05?.25:ang>.8?.6:1)*(press<1.3?.65:press>3?1.35:1)*(tac.atk==='ctr'?1.12:1)*(far&&gn<0?.6:gn>0?1.12:1)*(isAce(m,p)?1.25:1)*(far&&hs(p,'mid')?SKB.midW:1)*(p.pos==='CB'?.6:1);
     if(nr&&ang<1.1)c=Math.max(c*1.15,m.np.n>1?.9:m.np.n?gd<16?.6:.35:0);
     if(p.one)c=Math.max(c,.75);p.one=0;
+    if(thr)c=far?c*.3:Math.max(c,ang<1?.85:0);
     if(rnd()<c)return wind(m,p,'sht',gx,0,{s:far?'mid':'sht'});
   }
   p.one=0;
+  /* clean through: straight at the goal, as fast as he can */
+  if(thr&&(gd>9||Math.abs(p.z)<GHW)){const k=Math.min(1,6/Math.max(6,Math.abs(gx-p.x)-4));p.dr={x:cl(p.x+D*6,-HL+1,HL-1),z:p.z*(1-k)};p.pc=1.12;p.cd=.2+rnd()*.15;p.hw=0;if(rnd()<.5)runs(m,t,dp);return;}
   /* cross */
   if(dp>.73&&Math.abs(l)>.42){
     const bx=T.fld.filter(q=>q!==p&&dep(t,q.x)>.77&&Math.abs(q.z)<11);
@@ -2943,11 +2951,13 @@ function decide(m,p){
     if(q===goalie){/* back to the keeper when there is no way on */
       if(d<6||d>27||press>4.5||O.fld.some(z=>laneD(z,p,q)<1.6||dist(z,q)<6))continue;const s=3.5+(press<2.2?1.2:0)-dp*4+(tac.atk==='poss'?.8:tac.atk==='ctr'?-1.5:0)+rnd()*1.7;if(s>bs){bs=s;best=q;}continue;}
     const pr=dep(t,q.x)-dp;let open=7,lane=5;for(const z of O.fld){open=Math.min(open,dist(z,q));lane=Math.min(lane,laneD(z,p,q));}
-    let s=(pr>0?Math.min(pr,.22):pr)*((tac.atk==='poss'?3.6:4.6)+(tr?tac.atk==='ctr'?5:3:0)+gn*1.5)*(dp>.6?1.4:1)+open*.46+lane*.62+(d<15?.4:0)-(d>20?(d-20)*.13:0)+rnd()*1.7;
+    let s=(pr>0?Math.min(pr,.22):pr)*((tac.atk==='poss'?3.6:4.6)+(tr?tac.atk==='ctr'?5:3:0)+gn*1.5)*(dp>.6?1.4:1)*(pr>0&&dp>.42?1.8:1)+open*.46+lane*.62+(d<15?.4:0)-(d>20?(d-20)*.13:0)+rnd()*1.7;
+    /* not back while there is room in front of him */
+    if(pr<-.02&&dp>.42)s-=(last?3.5:cl((room-3)*.4,0,4.2))*(gn<0?.5:1);
     /* too many here: over to the other side, where there is room */
     if(crowd>3&&Math.abs(q.z-p.z)>20&&open>5&&!nr)s+=2.2+(tac.atk==='side'?.6:0);
     /* with his back to the goal and somebody behind him: lay it off */
-    if(isF(p.pos)&&press<2.2&&!nr&&pr<0&&pr>-.2&&isM(q.pos))s+=1.5;
+    if(isF(p.pos)&&press<2.2&&!nr&&!last&&pr<0&&pr>-.2&&isM(q.pos))s+=1.5;
     if(lane<1.2)s-=4;else if(lane<1.8)s-=1;const of=offBy(m,q);if(of>.7)s-=9;else if(of>.25)s-=1.5;if(dp<.35&&pr<-.05)s-=1;if(m.lb&&m.lb.t===t&&pr<-.02)s-=m.lb.n*.8;/* not back again and again */if(tac.atk==='poss')s+=d<16?.5:-.5;
     if(Math.abs(laneOf(t,q.z))>.55&&dp>.42&&pr>0)s+=tac.atk==='side'?1.5:tac.atk==='mid'?0:.7;if(tac.atk==='mid'&&Math.abs(laneOf(t,q.z))<.4&&pr>0)s+=.7;
     if(isAce(m,q))s+=tac.atk==='ace'?ACE.ace:ACE.pass;
@@ -2956,8 +2966,8 @@ function decide(m,p){
     if(s>bs){bs=s;best=q;}
   }
   /* a runner to send away */
-  if(rnd()<.7){const r=T.fld.find(q=>q.run&&q!==p&&dist(q,p)<27&&dep(t,q.run.x)>dp);if(r&&offBy(m,r)<1.3)return wind(m,p,'pas',r.x+D*4,r.z,{q:r.id,thr:1});}
-  const ds=(ahead/12)*2.6*(1+(p.e.tec-50)/220)+(press>4?1.2:0)+(tac.atk==='mid'?.9:tac.atk==='poss'?-.7:0)+(hs(p,'drb')?.7:0)+rnd()*1.1-(p.pos==='CB'?1.6:0)+(dp>.75?.6:0)+(p.pos==='CB'?0:p.pos==='WG'?1.2:p.pos==='SH'?.95:.7);
+  if(rnd()<.85){const r=T.fld.find(q=>q.run&&q!==p&&dist(q,p)<29&&dep(t,q.run.x)>dp&&offBy(m,q)<.6);if(r)return wind(m,p,'pas',r.x+D*4,r.z,{q:r.id,thr:1});}
+  const ds=(ahead/12)*2.6*(1+(p.e.tec-50)/220)+(press>4?1.2:0)+(tac.atk==='mid'?.9:tac.atk==='poss'?-.7:0)+(hs(p,'drb')?.7:0)+rnd()*1.1-(p.pos==='CB'?1.6:0)+(dp>.75?.6:0)+(p.pos==='CB'?0:p.pos==='WG'?1.2:p.pos==='SH'?.95:.7)+(dp>.42&&p.pos!=='CB'?cl((room-6)*.2,0,2)*(gn<0?.5:1):0)+(last?1.3:0);
   if((p.pos==='CB'||p.pos==='SB')&&press<1.8&&(dp<.25&&bs<2||dp<.42&&Math.abs(p.z)>HW-8&&bs<3.2)){if(rnd()<.6)return wind(m,p,'lng',p.x+D*20,p.z);
     const s=p.z<0?-1:1;const x=p.x+D*(6+rnd()*10);kact(m,p,.5,{pw:1},x,s*(HW+3));return kick(m,p,'clr',{x,z:s*(HW+3)},1.1,{air:1,s:'hit',v:.5,f:{}});}
   if(best&&bs>ds+.6){if(nr)m.np.n++;m.lb=dep(t,best.x)<dp-.02?{t,n:m.lb&&m.lb.t===t?m.lb.n+1:1}:null;p.ot=!nr&&dp>.35&&dp<.84&&p.pos!=='CB'&&best!==goalie&&dist(best,p)<15&&dep(t,best.x)>dp-.03&&rnd()<.38;return wind(m,p,'pas',best.x,best.z,{q:best.id});}
@@ -2970,9 +2980,9 @@ function decide(m,p){
   if(dp>.66&&!wide)dz+=-p.z*.28;if(wide&&Math.abs(p.z)>HW-3)dz=-Math.sign(p.z)*1;if(dp>.88)dz=-Math.sign(p.z)*5;
   p.dr={x:cl(p.x+D*(dp>.9?.5:6),-HL+1,HL-1),z:cl(p.z+dz,-HW+1.2,HW-1.2)};p.cd=.45+rnd()*.45;
   /* with room he jogs along with his head up; somebody stands in front of him: he slows down, then goes past at full speed */
-  if(nz&&nd<3.6){const on=dp>.45&&(p.pos==='WG'||p.pos==='SH'||p.pos==='CF'||tac.atk==='mid'||hs(p,'drb'))&&rnd()<(p.pos==='WG'||p.pos==='SH'?.72:.48);p.pc=on?1.12:.5;if(on){p.dr.z=cl(p.z+(p.z>nz.z?1:-1)*3.4,-HW+1.2,HW-1.2);p.cd=.7;}else{p.dr.x=p.x+D*(nd<2.2?-.6:1.2);p.dr.z=cl(p.z+(p.z>nz.z?1:-1)*1.6,-HW+1.2,HW-1.2);p.cd=.35+rnd()*.3;}}
+  if(nz&&nd<3.6){const on=dp>.45&&(last||p.pos==='WG'||p.pos==='SH'||p.pos==='CF'||tac.atk==='mid'||hs(p,'drb'))&&rnd()<(last?.88:p.pos==='WG'||p.pos==='SH'?.72:.48);p.pc=on?1.12:.5;if(on){p.dr.z=cl(p.z+(p.z>nz.z?1:-1)*3.4,-HW+1.2,HW-1.2);p.cd=.7;}else{p.dr.x=p.x+D*(nd<2.2?-.6:1.2);p.dr.z=cl(p.z+(p.z>nz.z?1:-1)*1.6,-HW+1.2,HW-1.2);p.cd=.35+rnd()*.3;}}
   else p.pc=tr||ahead>9&&dp>.5?1:.72;
-  if(rnd()<.5)runs(m,t,dp);
+  if(rnd()<(dp>.45?.75:.5))runs(m,t,dp);
 }
 /* one or two start a run behind the last line */
 function runs(m,t,bd){
@@ -3025,7 +3035,7 @@ function crossB(m,p,bx,ck){
 
 /* ---------- shots: what comes of it is settled when the ball leaves the foot ---------- */
 /* SH.on: on target, .g: of those a goal, .blk: thrown in the way; each for equal abilities, k: per metre from the goal. Of the saves SH.hold are held, SH.ck go behind */
-const SH={on:.72,onk:.0125,ond:170,g:.68,gk:.0155,gd:74,blk:.3,blkd:170,hold:.52,ck:.7,head:-.08,pk:.76,pkd:240,fk:-.17};
+const SH={on:.72,onk:.0125,ond:170,g:.61,gk:.0155,gd:74,blk:.3,blkd:170,hold:.52,ck:.7,head:-.08,pk:.76,pkd:240,fk:-.17};
 function shoot(m,p,kind,o={}){
   const t=p.t,D=m.pks?1:dirT(t),T=m.sides[t],O=m.sides[1-t],g=O.gk,gx=D*HL,b=m.ball,gd=Math.hypot(gx-b.x,b.z),l=laneOf(t,p.z),pk=kind==='pk';
   const v=atkV(p,kind,m,l),gv=gkV(g,kind,m),hd=kind==='hed',fk=kind==='fk';
@@ -3344,7 +3354,7 @@ function stepIn(m){
     if(a&&dist(a,b)<1.7&&a.stun<=0){if(f.of&&f.of.includes(a.id))return offside(m,a);
       /* somebody close behind him gets a foot in */
       const q=nearest(m.sides[1-f.t].fld.filter(z=>z.stun<=0),b);if(q&&dist(q,b)<1.7&&rnd()<duel(PAS.in+pkd(m,1-f.t),defV(q,'pas',m)-atkV(a,'pas',m),82,.04,.66)){q.st.t++;const A=rnd()*6.28,V=3+rnd()*5;freeB(m,vx*.25+Math.cos(A)*V,vz*.25+Math.sin(A)*V+(Math.abs(b.z)>HW-7?Math.sign(b.z)*8:0),1);b.last=rnd()<.6?q.t:a.t;fx('bump',{v:.4,x:b.x,z:b.z});return;}
-      near2(a,b.x,b.z,.4);give(m,a);if(a.pos==='GK')a.ft=1;const T=m.sides[f.t];a.safe=m.simt+.15;if(rnd()<.55)runs(m,f.t,dep(f.t,a.x));if(isF(a.pos)&&dep(f.t,a.x)>.78)a.one=1;return;}}
+      near2(a,b.x,b.z,.4);give(m,a);if(a.pos==='GK')a.ft=1;const T=m.sides[f.t];a.safe=m.simt+.15;if(rnd()<(dep(f.t,a.x)>.45?.8:.55))runs(m,f.t,dep(f.t,a.x));if(isF(a.pos)&&dep(f.t,a.x)>.78)a.one=1;return;}}
   freeB(m,vx*(f.air?.4:.5),vz*(f.air?.4:.5),f.air?1.6:0);
 }
 /* those who are to meet the ball where it comes down get there with it: the keeper with a shot (f.gm), who throws himself in its way (f.bk),
@@ -5711,12 +5721,12 @@ const scrAt=()=>TS.mto?['test','']:TS.auo?['auto',AU.res||0]:!S?['title',TS.look
    and then cannot be scrolled at all. What does not fit even so scrolls, up and down only */
 function fit(e){
   if(!e)return;const st=e.style,box=e.classList.contains('box'),set=(z,w,h)=>{st.zoom=z;if(box){st.width=st.maxWidth=w;st.maxHeight=h;}};set('','','');st.overflow='';if(innerHeight>600||innerWidth<innerHeight)return;
-  const W=e.offsetWidth,H=e.offsetHeight,over=()=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1;
+  const W=e.offsetWidth,H=e.offsetHeight,over=()=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1&&!e.classList.contains('nwb')/* the news slides in from the side */;
   for(let z=.96;over();z-=.04){if(z<.7){set('','','');return;}set(z.toFixed(2),W/z+'px',H/z+'px');}/* a dialog keeps its size on the screen */
   st.overflow='hidden';
 }
 const fitAll=()=>{const l=app.querySelector('.tlist');if(l){l.style.zoom='';l.classList.toggle('nar',l.offsetWidth<410);}app.querySelectorAll('.tview>.panel,.sview>.panel,.vfull:not(.dbg),.rview>.rco').forEach(fit);};
-addEventListener('resize',()=>{fitAll();document.querySelectorAll('.fpick,.pbox').forEach(fit);});
+addEventListener('resize',()=>{fitAll();document.querySelectorAll('.fpick,.pbox,.nwb').forEach(fit);});
 function render(){const back=keepScroll(app,scrAt);drawAll();fitAll();back();}
 function drawAll(){auBar();
   if(TS.mto){document.body.classList.remove('inmatch','hasnav');app.innerHTML=testView();return;}
@@ -5742,7 +5752,7 @@ function drawAll(){auBar();
 function showModal(html,btns,cls){
   mcb=btns;
   modalEl.innerHTML=`<div class="box ${cls||''}" role="dialog" aria-modal="true">${html}<div class="row">${btns.map((b,i)=>`<button class="${b.cls||(i===0&&btns.length<4?'big':'ghost')}" data-act="mb" data-i="${i}">${b.t}</button>`).join('')}</div></div>`;
-  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);
+  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));
   modalEl.querySelector('button')?.focus({preventScroll:true});
 }
 /* ---------- the whole game by itself (自動プレイ): a year to watch ----------
