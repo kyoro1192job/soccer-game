@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -23,7 +23,7 @@
 /* the pitch: mown in broad stripes, only just to be seen, with the line and the arc of a corner */
 body{margin:0;background:radial-gradient(circle at 100% 100%,transparent 118px,#fff 119px 127px,transparent 128px),linear-gradient(105deg,transparent 71%,#fff 71% calc(71% + 8px),transparent 0),repeating-linear-gradient(105deg,#ffffff0d 0 120px,#0000 120px 240px),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 body.inmatch{padding-bottom:16px}
-button,input{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{cursor:pointer;border:0;border-radius:4px;min-height:44px;padding:8px 14px;font-weight:800}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:4px solid var(--sel);outline-offset:2px}
@@ -6207,7 +6207,20 @@ document.addEventListener('click',e=>{
     else if(a==='mend'){endMatch();scrollTo(0,0);}
   }
 });
-document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault();});
+/* an iPhone zooms the page at two quick taps, whatever touch-action says, and a card is played with just that: the second tap of a pair
+   is taken from the browser here and handed on as the click it would have become */
+{
+  let at=0,st=null;const o={capture:true,passive:false};
+  document.addEventListener('touchstart',e=>{const p=e.touches[0];st=e.touches.length===1?{x:p.clientX,y:p.clientY,t:e.timeStamp}:null;},{capture:true,passive:true});
+  document.addEventListener('touchend',e=>{
+    const p=e.changedTouches[0],q=st,near=e.timeStamp-at<500;st=null;
+    if(!q||e.touches.length||Math.hypot(p.clientX-q.x,p.clientY-q.y)>10){at=0;return;}
+    at=e.timeStamp;const el=e.target;if(!near||!e.cancelable||el.closest('input,textarea'))return;
+    e.preventDefault();const f=document.activeElement;if(f&&f.matches('input,textarea'))f.blur();
+    if(e.timeStamp-q.t<700&&!el.closest(':disabled'))el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:p.clientX,clientY:p.clientY}));
+  },o);
+  document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault();});
+}
 document.addEventListener('input',e=>{if(e.target.id==='lkn'&&LK)LK.nm=e.target.value;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pdlgEl.hidden){closePlayer();return;}if(e.key==='Escape'&&!modalEl.hidden&&mcb.length===1){modalEl.hidden=true;const f=mcb[0].f;mcb=[];f&&f();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(glCheck,3000);if(document.hidden&&S&&!(S.au&&busy)){save();cloudSave(true);}});
