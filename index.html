@@ -455,19 +455,13 @@ body.inmatch .top{display:none}
 .gymsee .main.home>*{visibility:hidden}.gymsee .main.home::after{content:'タップで戻る';align-self:end;justify-self:center;grid-row:2;grid-column:1;margin-bottom:8px;background:#0d3324d9;color:#fff;border-radius:4px;padding:3px 14px;font-size:13px;font-weight:800}.gymsee .main.home>:last-child{grid-row:2;grid-column:1}
 /* a plain band behind the cards, across the whole screen */
 .gymon .deckp{border-image:linear-gradient(#0e3f2bd9,#0e3f2bd9) fill 0/0/0 100vw 48px}
-/* the messages after a turn */
+/* the messages after a card or an event */
 #msgs{position:fixed;inset:0;z-index:19;display:grid;align-items:end;justify-items:center;padding:0 12px max(12px,env(safe-area-inset-bottom));background:none;border:0;border-radius:0;box-shadow:none;transform:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;/* else a phone darkens the whole screen at every tap */-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .mw{position:relative;display:block;width:min(620px,100%);padding:12px 40px 12px 20px;background:#0d3324;border-radius:4px;color:#fff;text-align:left;font-size:17px;font-weight:800;line-height:26px}
 .mw>span{display:block;height:182px;overflow:hidden}.mw>span>span{display:block}.dnw{color:#c0202a}.upw{color:#1b5fb8}.mw>i{position:absolute;right:14px;bottom:8px;font-style:normal;font-size:14px;animation:mwa .9s ease-in-out infinite}
 @media(orientation:landscape) and (max-height:600px){#msgs{padding-left:84px}}
 /* the lines on the dark box need lighter colours than those on white */
 .mw .dnw{color:#ff9a94}.mw .upw{color:#8fd0ff}
-/* what an ability rose by, running past above the cards (flow) */
-#flow{position:fixed;z-index:12;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;overflow:hidden;pointer-events:none}
-#flow[hidden]{display:none}
-#flow>span{flex:none;display:flex;gap:0 10px;align-items:center;height:24px;margin-top:2px;padding:0 12px;background:#0d3324e6;border-radius:3px;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;animation:flwi .16s ease-out,flwo .3s ease-in 2.7s forwards}
-#flow>.h{background:var(--yl);color:var(--ink)}#flow em{font-style:normal;color:var(--yl)}
-@keyframes flwi{from{height:0;margin-top:0;opacity:0}}@keyframes flwo{to{opacity:0}}
 @keyframes mwa{50%{transform:translateY(4px)}}
 .sched{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 0 #123d2240}
 .sd{border-left:2px solid var(--line);padding:4px 1px;text-align:center;color:var(--ink);line-height:1.15;font-size:13px;white-space:nowrap;overflow:hidden}
@@ -2178,7 +2172,7 @@ function ensureTurn(){
   if(S.turn||S.match||S.pend)return;const d=today();if(d.t==='m')return;
   const camp=d.t==='c';
   const em=(camp?4:3)+(has('whistle')?1:0);
-  S.turn={en:em,max:em,mul:1,rep:0,ld:0,tr:0,pl:0,up:{},hp0:Object.fromEntries(S.players.map(p=>[p.id,p.hp])),mo0:Object.fromEntries(S.players.map(p=>[p.id,motOf(p)])),camp};
+  S.turn={en:em,max:em,mul:1,rep:0,ld:0,tr:0,camp};
   drawN(handSize());
   if(scSeason()&&!camp&&rnd()<SCT.handP){const u=addCard('sct');S.hand.push(u);}
   if(S.pmAdd){const u=S.pmAdd;S.pmAdd=null;['draw','disc'].forEach(n=>S[n]=S[n].filter(x=>x!==u));if(!S.hand.includes(u))S.hand.push(u);}
@@ -2225,12 +2219,16 @@ async function playCard(i){
   if(c.ex&&!c.keep){S.deck=S.deck.filter(x=>x.u!==u);}else S.disc.push(u);
   const reps=c.t==='tr'&&T.rep?2:1;if(c.t==='tr')T.rep=0;
   const nxNow=c.t==='tr'&&T.nx?T.nx:1;if(c.t==='tr')T.nx=0;
-  const tell=watchUps(),a0=(T.apu||[]).length;
+  /* what this card changed is told at once. T.up, T.apu: the levels and aptitudes it brought; T.lv: all the levels of the turn */
+  const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),hp0=by(p=>p.hp),mo0=by(motOf);T.up={};T.apu=[];
   for(let r=0;r<reps;r++)cardEffect(c,pid,T,nxNow);
+  const ms=chgMsgs({up:T.up,apu:T.apu,hp0,mo0});T.lv=(T.lv||0)+upSum(T.up);
   if(c.rep)T.rep=1;
   if(c.nx)T.nx=c.nx;
-  fxCard();save();render();tell(c.n,(T.apu||[]).slice(a0).filter(Array.isArray));
+  fxCard();save();render();
+  if(ms.length){busy=true;try{await showMsgs(ms);}finally{busy=false;}}
 }
+const upSum=up=>Object.values(up||{}).reduce((s,u)=>s+Object.values(u).reduce((a,b)=>a+b,0),0);
 function cardEffect(c,pid,T,nx){
   const tg=c.wa?[P(S.ace),P(pid)].filter(Boolean):pid!=null?[P(pid)]:c.kohai?S.players.filter(p=>p.grade<3):[...S.players];
   const m=T.mul*(T.camp?2+(has('tent')?.5:0):1)*(nx||1);
@@ -2269,7 +2267,6 @@ function cardEffect(c,pid,T,nx){
     });
   }
   if(c.t==='tr')T.tr++;
-  T.pl=1;
 }
 function fxCard(){if(S.mute)return;try{ac();sfx('set',.6);}catch(e){}}
 
@@ -2313,38 +2310,12 @@ function locOptions(){
   const pl=shuffle([...S.players]),mg=shuffle([...S.mgrs]);
   return ks.map(k=>{const ty=pick(LOCS[k].w.split('')),who=ty==='p'?pl.splice(0,rnd()<.5?1:2):ty==='m'?mg.splice(0,1):[];return {k,ty:'pm'.includes(ty)&&!who.length?'e':ty,who};});
 }
-/* remembers the abilities and the experience as they are now. Calling the result with a name (a card, a place, a match) tells what changed since (flow): a line
-   for each player who got better, or that there was only experience; nothing if there was none. ap: position aptitudes that rose, [player id, text] */
+/* remembers the club as it is now. Calling the result after an event tells what changed, if any ability went up */
 function watchUps(){
-  const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),st0=by(p=>STK.map(k=>p[k])),ex0=by(p=>STK.map(k=>p.ex[k]));
-  return (name,ap=[])=>{
-    const l7=XI(),out=[];let got=ap.length>0;
-    S.players.filter(p=>st0[p.id]).sort((a,b)=>(l7.includes(b.id)-l7.includes(a.id))||b.grade-a.grade).forEach(p=>{
-      if(STK.some((k,i)=>p.ex[k]>ex0[p.id][i]))got=true;
-      const u=STK.map((k,i)=>[k,p[k]-st0[p.id][i]]).filter(x=>x[1]>0);
-      if(u.length)out.push(`<b>${esc(shortNm(p))}</b>${u.map(([k,v])=>`<span>${STN[k]}<em>+${v}</em></span>`).join('')}`);
-      ap.filter(a=>a[0]===p.id).forEach(a=>out.push(esc(shortNm(p)+a[1])));});
-    if(got)flow(name,out.length?out:['経験値が貯まった（能力アップはなし）']);};
-}
-/* the lines run past by themselves on the practice screen, between the calendar and the cards, and nothing waits for them. They stop while something else is
-   on the screen and go on after it. The more there are to come, the faster (FLT: ms for one line at most and at least, ms for all of them, ms a line stays) */
-const FLT=[320,110,3600,3000],FL={q:[],tm:0,s:null};
-function flow(name,L){
-  if(AU.on&&AU.c.s===3)return;/* too fast to be read */
-  if(FL.s!==S){FL.s=S;FL.q=[];}
-  FL.q.push(`h${esc(name)}`,...L.map(x=>'l'+x));if(!FL.tm)FL.tm=setTimeout(flowNext,120);
-}
-function flowNext(){
-  FL.tm=0;let el=document.getElementById('flow');
-  if(FL.s!==S){FL.q=[];if(el)el.remove();return;}
-  const box=S.tab==='home'&&!S.match&&!TS.auo&&!TS.mto&&modalEl.hidden&&pdlgEl.hidden&&!GY.see&&!document.getElementById('msgs')&&document.querySelector('.main.home>:last-child');
-  if(!box){if(el)el.remove();if(FL.q.length)FL.tm=setTimeout(flowNext,250);return;}
-  if(!el){el=document.createElement('div');el.id='flow';el.setAttribute('role','status');document.body.append(el);}
-  const a=box.getBoundingClientRect(),s=document.querySelector('.sched'),top=s?s.getBoundingClientRect().bottom+4:60;
-  el.style.left=a.left+8+'px';el.style.maxWidth=a.width-16+'px';el.style.top=top+'px';el.style.height=Math.max(52,a.top-6-top)+'px';
-  if(!FL.q.length){if(el.childElementCount)FL.tm=setTimeout(flowNext,250);else el.remove();return;}
-  const x=FL.q.shift(),e=document.createElement('span');if(x[0]==='h')e.className='h';e.innerHTML=x.slice(1);el.append(e);setTimeout(()=>e.remove(),FLT[3]);sfx('text',.7);
-  FL.tm=setTimeout(flowNext,cl(FLT[2]/(FL.q.length+1),FLT[1],FLT[0]));
+  const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),hp0=by(p=>p.hp),mo0=by(motOf),st0=by(p=>STK.map(k=>p[k]));
+  return async()=>{
+    const up=by(p=>Object.fromEntries(STK.map((k,i)=>[k,p[k]-(st0[p.id]?st0[p.id][i]:p[k])])));
+    if(Object.values(up).some(u=>STK.some(k=>u[k]>0)))await showMsgs(chgMsgs({up,hp0,mo0}));};
 }
 async function goOut(){
   const ops=locOptions();
@@ -2370,21 +2341,21 @@ async function goOut(){
   if(async_)await fn();
   addLog(`${L}：${txt}`);
   save();render();
-  tell(L);
+  await tell();
 }
 /* the family name, or the whole name if somebody else in the club has the same one */
 const shortNm=p=>{const s=p.name.split(' ')[0];return [...S.players,...S.mgrs].some(q=>q!==p&&q.name.split(' ')[0]===s)?p.name:s;};
-/* what else the turn brought (the abilities were told after each card: watchUps), as lines [text, 1 bad (red) / 2 good (light blue)]: whose motivation changed, then the stamina of the club */
-function turnMsgs(T){
-  const l7=XI(),nm=shortNm,out=[],hp0=T.hp0||{};
+/* what a card or an event changed, as lines [text, 1 bad (red) / 2 good (light blue)]: those of each player who got better or whose motivation changed, then the stamina of the club */
+function chgMsgs(T){
+  const l7=XI(),nm=shortNm,out=[],hp0=T.hp0||{},ap=(T.apu||[]).filter(Array.isArray);
   [...S.players].sort((a,b)=>(l7.includes(b.id)-l7.includes(a.id))||b.grade-a.grade).forEach(p=>{
-    const mo=motOf(p)-((T.mo0||{})[p.id]??motOf(p));
-    if(mo)out.push([`${nm(p)}のモチベーションが${mo>0?'上':'下'}がった。`,mo<0?1:2]);});
-  if(!out.length&&!T.tr)out.push([T.pl?'今日は練習をせず、体のケアに充てた。':'今日は何もせずに終えた。']);
+    const u=(T.up||{})[p.id]||{},L=[...STK.filter(k=>u[k]).map(k=>[`${nm(p)}の${STN[k]}が${u[k]}上がった。`]),...ap.filter(a=>a[0]===p.id).map(a=>[nm(p)+a[1]])],mo=motOf(p)-((T.mo0||{})[p.id]??motOf(p));
+    if(mo)L.push([`${nm(p)}のモチベーションが${mo>0?'上':'下'}がった。`,mo<0?1:2]);
+    out.push(...L);});
   const by=f=>S.players.filter(p=>p.id in hp0&&f(p.hp-hp0[p.id])),dn=by(d=>d<0),hu=by(d=>d>0),who=L=>L.length>1?'複数人':nm(L[0]);
   if(hu.length)out.push([`${who(hu)}の体力が回復した。`,2]);
   if(dn.length)out.push([`${who(dn)}の体力が下がった。`,1]);
-  if(S.players.some(p=>p.hp<2))out.push(['体力が残り少ない部員がいるようだ、、、',1]);
+  if(dn.some(p=>p.hp<2))out.push(['体力が残り少ない部員がいるようだ、、、',1]);
   return out;
 }
 /* shows them at the bottom of the screen: a tap adds the next line below the others (the oldest move out at the top), holding runs through them. Holding stops at the last line, so that one tap closes it.
@@ -2420,10 +2391,8 @@ async function endTurn(){
     await wait(320+left*40);
   }
   S.disc.push(...S.hand);S.hand=[];
-  const ms=turnMsgs(T);
-  if(T.tr)addLog(`${dStr(S.hw)}：練習（レベル合計+${Object.values(T.up||{}).reduce((s,u)=>s+Object.values(u).reduce((a,b)=>a+b,0),0)}）`);
+  if(T.tr)addLog(`${dStr(S.hw)}：練習（レベル合計+${T.lv||0}）`);
   S.turn=null;S.pend='adv';save();render();
-  if(ms.length)await showMsgs(ms);
   await goOut();
   if(rnd()<RNDEV)await runEvent();
   const n2=[];advanceHalf(n2);S.pend=null;
@@ -2458,7 +2427,7 @@ async function runEvent(){
   for(const f of shuffle([...EVS])){t=await f();if(t!=null)break;}
   save();render();
   if(t){addLog(t);await ask(notesHTML('イベント',[t]),[{t:'OK'}]);}
-  tell('イベント');
+  await tell();
 }
 /* ================= football match engine =================
    The pitch is a little smaller than a real one (HL, HW: half its length and width in m), so that the 22 figures can be seen.
@@ -3625,7 +3594,7 @@ async function endMatch(){
   const when=`${S.year}年目 ${dStr(S.hw)}`;
   keepMatch(m);
   m.played.forEach(id=>{const p=P(id);if(p&&(!T.pm||rnd()<.5))p.hp=Math.max(0,p.hp-1);});
-  const tell=watchUps(),expN=matchExp(m,won,!T.pm);tell(T.pm?'練習試合':T.n);
+  const expN=matchExp(m,won,!T.pm);
   const learned=learnSkills(m,won);if(learned.length)setTimeout(()=>sfx('learn'),900);
   S.rec[won?'w':dr?'d':'l']++;
   S.match=null;
@@ -5891,7 +5860,7 @@ function auAgain(){auMark();AU.on=1;AU.ps=AU.res=0;auSave();TS.auo=0;S.tab='home
 /* back to the real game. Only when nothing is under way that would go on with S (auTick sees to that) */
 function auLeave(){
   if(!busy&&modalEl.hidden)auSave();
-  clearTimeout(auT);AU.on=AU.ps=AU.quit=AU.res=0;AU.q=null;document.getElementById('msgs')?.remove();document.getElementById('flow')?.remove();modalEl.hidden=true;modalEl.innerHTML='';mcb=[];closePlayer();
+  clearTimeout(auT);AU.on=AU.ps=AU.quit=AU.res=0;AU.q=null;document.getElementById('msgs')?.remove();modalEl.hidden=true;modalEl.innerHTML='';mcb=[];closePlayer();
   S=BK;BK=null;busy=false;MP=TSEL=MSEL=CSEL=null;kitUse();TS.auo=1;render();scrollTo(0,0);
 }
 /* the match may be watched from now on, or no longer */
@@ -5917,7 +5886,7 @@ function auStep(mo,ms){
   if(AU.q){const {sel,n}=AU.q,e=document.querySelector(sel);AU.q=null;
     if(e&&!e.disabled){e.classList.remove('aup');e.click();if(n>1)auWant(sel,'',n-1);AU.er=0;return .7;}
     return .1;}
-  if(ms){AU.say='練習の結果';for(let i=AU.c.s===3?6:1;i--&&ms.isConnected;)ms.click();return .4;}
+  if(ms){AU.say='カードの結果';for(let i=AU.c.s===3?6:1;i--&&ms.isConnected;)ms.click();return .4;}
   if(mo){
     if(AU.md!==mcb){AU.md=mcb;const q=c=>modalEl.querySelector(c);AU.say=q('.nws')?'大会のニュース':q('.mres')?'試合の結果':'できごと';return q('.nws')?2:1;}/* time to read it */
     const i=auPick();auWant(`#modal [data-act="mb"][data-i="${i}"]`,'',mcb[i]&&mcb[i].two?2:1);return .7;}
