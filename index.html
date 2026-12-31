@@ -764,6 +764,9 @@ html,body{overscroll-behavior:none}html,body,*{scrollbar-width:none}*::-webkit-s
 nav.bn button{font-size:12px;padding:2px}
 .home .deckp{padding-block:2px}.box{max-height:calc(var(--vh) - 12px);overflow:hidden auto;overscroll-behavior:contain}.home .deckp .cc{zoom:.7}.home .sched{zoom:.9}.home.main{gap:3px;padding-block:4px}
 }
+.alh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.alh .pgr{margin:0;gap:4px}.alh .pgr button{width:32px;height:28px;min-height:0;line-height:1}.alh b{white-space:nowrap}.alh small{color:var(--mut);white-space:nowrap}
+.ptg.alg.alg{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.alg .rbg{z-index:3}.alg.alg .ptile{padding:5px 2px 3px;gap:3px}.alg.alg .fp,.alg.alg .fp .face{display:block;width:42px;height:42px}.alg.alg .ptile b{font-size:12px;line-height:1.25}.alg.alg .fp .rbg{left:-9px;bottom:-3px}.alg.alg .fp .ra+.rcp{left:-9px;bottom:13px}.alg.alg .tgn{top:-3px}.alg small{min-height:9px;line-height:1}
+.rls>.alb{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
 .rview{display:grid;gap:10px}
 @media(min-width:700px),(orientation:landscape){.rview{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.rls{order:0}}
 @media(orientation:landscape) and (max-height:600px){.rview{height:100%;gap:8px}.rview>.panel{min-height:0;overflow:hidden auto;overscroll-behavior:contain}.rls.rls{display:flex;flex-direction:column;overflow:hidden}.mrl li{gap:8px;padding:5px 8px;font-size:13px}.mrl li small{font-size:11px;line-height:1.35}.rls .vtabs button{padding:2px 10px;font-size:13px}.rls>.hist{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;align-content:start}.rco .kpis{grid-template-columns:1fr 1fr;gap:4px}.rco .kpis>div{padding:3px 0;font-size:11.5px}.rco .kpis b{font-size:19px}}
@@ -1817,6 +1820,14 @@ const RETIRE=['hk','ktn','hkn','wc'],stay3=()=>RETIRE.some(id=>TOURS[id].nt&&nat
    only when they apply: k special abilities, g genius, l left-handed, c captain, e ace */
 function keepAlu(g,y){(S.alu=S.alu||[]).push(...g.map(p=>({y,i:p.id,n:p.name,p:p.pos,h:p.h,r:p.per,f:p.face,s:STK.map(k=>p[k]),a:APTO.map(k=>apt(p,k)),
   ...((p.sk||[]).length?{k:p.sk}:{}),...(p.gen?{g:1}:{}),...(p.lh?{l:1}:{}),...(S.capt===p.id?{c:1}:{}),...(S.ace===p.id?{e:1}:{})})));}
+/* one of S.alu as a player again, to be drawn like the others */
+const aluP=a=>({id:a.i,name:a.n,grade:3,pos:a.p,h:a.h,per:a.r,face:a.f,gen:!!a.g,lh:a.l?1:0,sk:a.k||[],apt:Object.fromEntries(APTO.map((k,i)=>[k,a.a[i]])),...Object.fromEntries(STK.map((k,i)=>[k,a.s[i]]))});
+/* 記録 → 卒業生: a page for each year (S.aly: the one shown, else the last), the best first */
+function aluHTML(){
+  const ys=[...new Set((S.alu||[]).map(a=>a.y))];if(!ys.length)return '<p class="hint">これから引退・卒業する部員が、ここに残ります。</p>';
+  const i=ys.includes(S.aly)?ys.indexOf(S.aly):ys.length-1,y=ys[i],L=S.alu.filter(a=>a.y===y).map(a=>[a,aluP(a)]).sort((a,b)=>ovr(b[1])-ovr(a[1])),b=(j,t,n)=>`<button data-act="aly" data-v="${ys[j]||''}" ${j<0||j>=ys.length?'disabled':''} aria-label="${n}">${t}</button>`;
+  return `<div class="alh"><div class="pgr">${b(i-1,'◀','前の年')}<b>${y}年目の3年生</b>${b(i+1,'▶','次の年')}</div><small>${L.length}人／全${S.alu.length}人</small></div><div class="alb"><div class="ptg alg">${L.map(([a,p])=>{const o=ovr(p);return `<button class="ptile" data-act="alo" data-v="${a.i}" aria-label="${esc(p.name)} ${POS[p.pos]} 総合${rank(o)}"><span class="fp">${face(p,38)}<span class="fr ${p.pos}">${PL(p.pos)}</span><span class="rk r${rank(o)}">${rank(o)}</span>${p.gen?'<i class="tgn" title="天才">天</i>':''}${roleB(p.id,a.e?p.id:-1,a.c?p.id:-1)}</span><b>${esc(p.name.split(' ')[0])}</b><small><span class="tsk">${p.sk.map(k=>`<i style="--sc:${SKL[k].c}" title="${SKL[k].n}"></i>`).join('')}</span></small></button>`;}).join('')}</div></div>`;
+}
 function retire3(notes){
   const g=S.players.filter(p=>p.grade>=3);if(!g.length)return;
   keepAlu(g,S.year);
@@ -5044,13 +5055,14 @@ const VHELP={
 const helpBtn=k=>`<button class="qbtn" data-act="help" data-k="${k}" aria-label="説明">？</button>`;
 /* one player's details: used by the team screen (with controls) and by the pop-up player card (read only) */
 const foName=p=>p.fo?STN[p.fo]:p.fap?`${PL(p.fap)}適性`:'おまかせ';
-function playerDetail(p,ctl){
-  const o=ovr(p),sl=slotOf(p);
-  return `<div class="tdet"><div class="ph"><span class="fw">${face(p,52)}</span><span class="pn"><b>${esc(p.name)}</b><small>${p.grade}年・${XI().includes(p.id)?`${sl.s} 先発`:sl.l}</small></span><span class="ov r${rank(o)}"><small>総合</small><b>${rank(o)} ${o}</b></span></div>
-   <div class="meta">${motTag(p)}<span>体力 ${hpBar(p)} ${p.hp}/${HPMAX}</span><span>指示 <b class="bon">${foName(p)}</b></span></div>
-   ${statRows(p,1)}${aptRow(p,p.fap||p.pos)}
+/* al: he has left the club (S.alu), as he was then */
+function playerDetail(p,ctl,al){
+  const o=ovr(p),sl=al?null:slotOf(p);
+  return `<div class="tdet"><div class="ph"><span class="fw">${face(p,52)}</span><span class="pn"><b>${esc(p.name)}</b><small>${al?`${al.y}年目の3年生・${POS[p.pos]}`:`${p.grade}年・${XI().includes(p.id)?`${sl.s} 先発`:sl.l}`}</small></span><span class="ov r${rank(o)}"><small>総合</small><b>${rank(o)} ${o}</b></span></div>
+   ${al?al.c||al.e?`<div class="meta">${al.c?'<span><b>キャプテン</b></span>':''}${al.e?'<span><b>エース</b></span>':''}</div>`:'':`<div class="meta">${motTag(p)}<span>体力 ${hpBar(p)} ${p.hp}/${HPMAX}</span><span>指示 <b class="bon">${foName(p)}</b></span></div>`}
+   ${statRows(p,al?0:1)}${aptRow(p,p.fap||p.pos)}
    <div class="skr">${p.gen?'<span class="skc gen" title="全能力の経験値+50%">天才</span>':''}${p.lh?'<span class="lhd">左利き</span>':''}${(p.sk||[]).map(skillChip).join('')||'<small>特殊能力なし</small>'}</div>
-   <div class="meta"><span>${p.h}cm</span><span title="性格">${PERS[p.per].n}（${STN[PERS[p.per].k]}+20%）</span>${ctl?`<button class="ghost lkb" data-act="lko" data-id="${p.id}" aria-label="見た目を変える">見た目</button>`:''}</div></div>`;
+   <div class="meta"><span>${p.h}cm</span><span title="性格">${PERS[p.per].n}${al?'':`（${STN[PERS[p.per].k]}+20%）`}</span>${ctl?`<button class="ghost lkb" data-act="lko" data-id="${p.id}" aria-label="見た目を変える">見た目</button>`:''}</div></div>`;
 }
 /* ---------- the look editor: hair, eyebrows and eyes of one of our players or of the manager (m), with the 3D figure of the match next to it.
    LK: {p whose looks, m, k the colour of the shirt, f the face being edited, f0 as it was, tab, yaw/ty the figure's turn} */
@@ -5287,7 +5299,7 @@ function drawLook(dt){
   V.cam.position.set(0,1.28,(w<h?4.8:4.35)+V.u*.62);V.cam.lookAt(0,.93+V.u*.115,0);G.uL.value=1;G.upx.value=2*Math.tan(V.cam.fov*Math.PI/360)/h*.5;G.r.render(V.sc,V.cam);
 }
 /* pop-up player card, drawn above any open modal */
-function showPlayer(id){const p=P(id);if(!p)return;pdlgEl.innerHTML=`<div class="box pbox" role="dialog" aria-modal="true" aria-label="${esc(p.name)}の詳細">${playerDetail(p,0)}<div class="row"><button class="big" data-act="pdx">閉じる</button></div></div>`;pdlgEl.hidden=false;fit(pdlgEl.firstChild);pdlgEl.querySelector('button').focus({preventScroll:true});}
+function showPlayer(id,al){const p=al?aluP(al):P(id);if(!p)return;pdlgEl.innerHTML=`<div class="box pbox" role="dialog" aria-modal="true" aria-label="${esc(p.name)}の詳細">${playerDetail(p,0,al)}<div class="row"><button class="big" data-act="pdx">閉じる</button></div></div>`;pdlgEl.hidden=false;fit(pdlgEl.firstChild);pdlgEl.querySelector('button').focus({preventScroll:true});}
 const closePlayer=()=>{pdlgEl.hidden=true;pdlgEl.innerHTML='';if(LK){LK=null;if(G)G.w=0;}};
 function teamView(){
   const ps=[...S.players].sort((a,b)=>b.grade-a.grade||POSO.indexOf(a.pos)-POSO.indexOf(b.pos));
@@ -5441,7 +5453,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>「編成」で陣形（4-4-2・4-3-3・3-5-2・4-5-1・3-4-3）とポジションを決め、試合は3Dで観戦しながら作戦と交代で流れを変えます。試合の前には両チームの編成が並んで表示され、相手を見てから自分の編成と基本作戦を変えられます（変えた編成は試合のあとも残ります）。試合中の「編成」で選手ごとの体力を確かめて交代でき、「相手」で相手校の並びと体力も見られます。プレー中に選んだ交代は、ボールが外に出るなどプレーが切れたときに行われます。陣形を変えられるのは試合前とハーフタイムです。</li>
 <li>「作戦」はいつでも変えられ、すぐに切り替わります。開いている間は試合が止まるので、落ち着いて選べます。作戦は攻撃と守備の相性で決まります。攻撃も守備も5つずつで、どれも勝てる相手が1つずつあります（攻撃：サイド攻撃▶中央封鎖、カウンター▶ハイプレス、ポゼッション▶エース警戒、中央突破▶サイド封鎖、エース頼み▶引いて守る。守備：サイド封鎖▶サイド攻撃、引いて守る▶カウンター、ハイプレス▶ポゼッション、中央封鎖▶中央突破、エース警戒▶エース頼み）。相性のボーナスが入るのは自分のチームだけで、相性で負けても損はありません。相手校がよく選ぶ作戦は、試合前の画面と作戦カードの下に表示されます。それに勝てる作戦を選べば、格上にも勝つチャンスがあります。相手校には得意な攻撃と守備の組み合わせの型（25通り）があり、試合はその作戦で始めます。失点したときやハーフタイムに作戦を選び直しますが、こちらの作戦を読んでくることはなく、得意な攻撃・守備をそれぞれ4割の確率で選びます。</li>
 <li>「檄を飛ばす」は前半と後半に1回ずつ、延長戦でも1回使えます。試合時間で10分間、ピッチと控えの全員の能力が上がり、調子も一段階良くなります（絶好調の選手はそのまま）。</li>
-<li>「記録」画面の「試合の記録」で、最近の60試合の相手・スコア・得点した選手を見られます。</li>
+<li>「記録」画面の「試合の記録」で、最近の60試合の相手・スコア・得点した選手を見られます。「卒業生」では、引退・卒業した部員を年ごとに見られます（押すと能力などの詳細）。</li>
 <li>監督とマネージャーは、「部員」画面の上にある名前を押すと見た目を変えられます。監督は名前も変えられます。</li>
 <li>試合の1プレーごとの成否は、当たった2人の能力を比べて決まります（左が攻める側、右が止める側）。シュート：パワー+テクニック VS 体で止める守備が守備+スピリット、キーパーが守備+スピード。ヘディング：パワー+スピリット（と身長） VS 守備+パワー（と身長）。パス：テクニック+スピリット VS スピード+スピリット。ドリブル：スピード+テクニック VS 守備+スピード。クロス：テクニック+スピードで精度が決まる。フリーキック：テクニック+パワー、PK：テクニック+スピリットが、キーパーと勝負します。実力差がどれだけ大きくても、試合で効く差には上限があるので、格下に負けることも、最強校に勝つこともあります。</li>
 <li>左利きの選手（およそ10人に1人）は、左サイドからのクロスとシュートが少し強く（+5）、右サイドからは少し弱くなります（−3）。エースにはボールが集まりやすく、シュートが+4されます。キャプテンがピッチにいると、味方全員の能力が+2されます。</li>
@@ -5450,7 +5462,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>3年生は新春全国大会予選で負けると引退します。新春全国大会予選で優勝したときは新春全国大会が、新春全国大会でも優勝したときは世界大会が終わるまで残ります。県リーグで優勝した年は、新春全国大会予選で負けても12月の冬の全国大会まで残ります。そのあとは1・2年生の新チームになります。相手校も、2月の新人戦と、新春全国大会予選が終わったあとの練習試合は1・2年生だけで出場し、新人戦の相手はいつもの大会より少し弱くなります。3月が終わると新入部員が入ります。スカウトしていない新入生は、チームで適性（B以上）を持つ選手が足りないポジションの適性を持って入ってきます（学校ランクG・F・Eで7人、D・C・Bで8人、A・Sで9人。部員は全部で26人まで）。監督生活に年数の終わりはなく、何年でも続けられます。データはこのブラウザに自動保存されます。</li></ul></details>`;
 function recView(){
   const ys=[...S.hist].reverse(),rt=S.rtab||'hist';
-  return `<main class="wrap main fit"><div class="rview"><section class="panel rls"><div class="vtabs rtb">${[['hist','あゆみ'],['lg','県リーグ'],['match','試合の記録']].map(([k,n])=>`<button class="${rt===k?'on':''}" data-act="rtab" data-v="${k}" aria-pressed="${rt===k}">${n}</button>`).join('')}</div>${rt==='match'?mrecHTML():rt==='lg'?`<h3 class="lgh3">${TOURS.lg.n}（${S.year}年目・${getLg().g.length} / ${LGW.length}節）</h3>${lgHTML(S.lg)}`:`<ul class="hist">${ys.map(h=>`<li class="${h.big?'big':''}">${h.y}年目　${esc(h.t)}</li>`).join('')}</ul>`}</section>
+  return `<main class="wrap main fit"><div class="rview"><section class="panel rls"><div class="vtabs rtb">${[['hist','あゆみ'],['lg','県リーグ'],['match','試合の記録'],['alu','卒業生']].map(([k,n])=>`<button class="${rt===k?'on':''}" data-act="rtab" data-v="${k}" aria-pressed="${rt===k}">${n}</button>`).join('')}</div>${rt==='alu'?aluHTML():rt==='match'?mrecHTML():rt==='lg'?`<h3 class="lgh3">${TOURS.lg.n}（${S.year}年目・${getLg().g.length} / ${LGW.length}節）</h3>${lgHTML(S.lg)}`:`<ul class="hist">${ys.map(h=>`<li class="${h.big?'big':''}">${h.y}年目　${esc(h.t)}</li>`).join('')}</ul>`}</section>
   <section class="panel rco"><div class="vhd cvh"><span class="fw">${coachPic(44)}</span><h2>監督 ${esc(S.coach.name)}</h2><button class="ghost" data-act="lko" data-id="coach" aria-label="監督の名前・見た目を変える">編集</button></div><div class="kpis"><div>監督年数<b>${S.year}年目</b></div><div>通算成績<b>${S.rec.w}勝${S.rec.d}分${S.rec.l}敗</b></div><div>優勝回数<b>${S.rec.t}</b></div><div>学校ランク<b>${RANKS[S.rk]}</b></div></div>${HELP}<div class="row" style="margin-top:12px"><button class="ghost" data-act="totitle">タイトルに戻る</button><button class="ghost" data-act="tab" data-t="dbg">デバッグ</button></div></section></div></main>`;
 }
 /* the lineup during a match, drawn like the 編成 screen: the places of the formation, the keeper, the bench and
@@ -5776,7 +5788,7 @@ function keepScroll(root,where){
     if(same&&window.scrollY!==y)scrollTo(0,y);
   };
 }
-const scrAt=()=>TS.mto?['test','']:TS.auo?['auto',AU.res||0]:!S?['title',TS.look?['look',TS.dfg,TS.eyk||0,TS.lm||0].join():'']:S.match?['match',[S.match.state,MP].join()]:[S.tab||'home',[S.stab,S.rtab,S.dtab,S.dpg,TS.dfg,TS.eyk||0,TS.lm||0].join()];
+const scrAt=()=>TS.mto?['test','']:TS.auo?['auto',AU.res||0]:!S?['title',TS.look?['look',TS.dfg,TS.eyk||0,TS.lm||0].join():'']:S.match?['match',[S.match.state,MP].join()]:[S.tab||'home',[S.stab,S.rtab,S.aly||0,S.dtab,S.dpg,TS.dfg,TS.eyk||0,TS.lm||0].join()];
 /* one screen without scrolling: on a low (landscape) screen a panel a little too big for its place is drawn smaller until it fits (to .7),
    and then cannot be scrolled at all. What does not fit even so scrolls, up and down only */
 function fit(e){
@@ -6246,7 +6258,9 @@ document.addEventListener('click',e=>{
   else if(a==='otab'){OT=b.dataset.v;if(OT==='t')S.sel=null;render();}
   else if(a==='tsel'){S.tsel=+b.dataset.v;render();}
   else if(a==='stab'){S.stab=b.dataset.v;render();}
-  else if(a==='rtab'){S.rtab=b.dataset.v;render();}
+  else if(a==='rtab'){S.rtab=b.dataset.v;delete S.aly;render();}
+  else if(a==='aly'){S.aly=+b.dataset.v;render();}
+  else if(a==='alo')showPlayer(0,S.alu.find(x=>x.i===+b.dataset.v));
   else if(a==='dtab'){S.dtab=b.dataset.v;S.dpg=0;render();}
   else if(a==='dpg'){S.dpg=(S.dpg||0)+(+b.dataset.v);render();}
   else if(a==='help'){showModal(VHELP[b.dataset.k]||'',[{t:'閉じる'}]);}
