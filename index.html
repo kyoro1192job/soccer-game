@@ -536,12 +536,18 @@ body.inmatch .top{display:none}
 .per{color:var(--ink)}.lhd{background:#1f7a5c;color:#fff;border-radius:3px;padding:0 4px;font-weight:800;font-size:.92em;display:inline!important}.gen{background:var(--yl);color:#14261c;border-radius:3px;padding:0 6px;font-weight:800}
 .box.pick,.box.wide,.box.plist2{max-width:min(760px,96vw)}
 .box.fresh{max-width:min(900px,98vw);padding:12px 14px;align-self:start;display:grid;grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr);overflow:hidden}.box.fresh .row{grid-row:3;margin:4px 0}.box.fresh .frg{grid-row:4;overflow:hidden auto;overscroll-behavior:contain;align-content:start}/* the buttons above the cards, always in the same place */.frg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.frt{background:var(--soft);border-radius:4px;padding:5px 6px;display:grid;gap:3px;min-width:0}.frh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;align-items:center}.frh b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frh .rk small{display:block;font-size:10px;line-height:1}.frh small,.frt>small{display:block;font-size:11px;color:var(--mut);line-height:1.25}
-.scl{display:grid;grid-template-columns:1fr 1fr;gap:3px 4px}.scr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:3px;align-items:center;background:var(--soft);border-radius:8px;padding:1px 5px}.scr .fw .face{width:26px;height:26px;display:block}.sci{display:grid;min-width:0}.sci>span{display:flex;gap:1px;align-items:center;white-space:nowrap;overflow:hidden;font-size:9px;line-height:1.35}.sci>span>*{flex:none}.sci b{font-size:12px;margin-right:2px}.sci small .gen{font-size:9px;margin:0;padding:0 2px}.sci small{font-size:9px;color:var(--mut);margin-right:1px;letter-spacing:-.8px}.sci .rk{font-size:9px;padding:0 2px;min-width:0}.sci .fr{font-size:8px;padding:0;letter-spacing:-.5px}.scr>.rk{font-size:12px;padding:0 4px}.scr .scb{min-height:0;padding:3px 6px;font-size:12px}
-@media(orientation:landscape) and (max-height:600px){.box.fresh{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px;padding:8px 10px}.box.fresh h2{font-size:17px;margin:0}.box.fresh .hint{margin:2px 0}.box.fresh .row{grid-area:1/2/3/3;margin:0;flex-wrap:nowrap}.box.fresh .row button{padding-block:6px}.box.fresh .frg{grid-area:3/1/4/3;grid-template-columns:repeat(5,minmax(0,1fr));margin:6px 0 0}.frt .fw .face{width:32px;height:32px}.s2r{display:grid;grid-template-columns:1fr 1fr;gap:6px}.s2r .sitem{min-width:0}.s2r .sitem .big{padding:4px 10px;font-size:14px}.scq .row .hide{display:none}.prq .row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.prq .row button{min-height:0;height:28px;line-height:1;margin:0}.prq .pfb{padding:0 2px;font-size:13px;background:#e4ebe0;border-radius:3px;white-space:nowrap}.prq .pfx{grid-column:-4/-1}.pvis{display:inline-block;font-style:normal;background:var(--tl);color:#fff;border-radius:50%;width:15px;height:15px;line-height:15px;font-size:10px;text-align:center;margin-left:2px;vertical-align:1px}.pok{font-style:normal;color:var(--or2);font-size:11px;margin-left:2px}.scq h2{margin:0}.scq .hint{margin:2px 0 4px}.scq .row{margin-top:4px}.scq .row .ghost{padding:3px 12px}.scok{font-style:normal;color:var(--yl);border-radius:3px;padding:800}.frt .scd{color:var(--yl)!important;font-weight:800}.frt .apts{margin:0;gap:2px 3px;font-size:10px}.frt .apts>span{display:none}.frt .apts .ap{padding:0;gap:1px}.frt .apts .fr{font-size:9px;padding:0 2px}.frt .apts .rk{font-size:10px;min-width:0;padding:0 3px}}
+
+@media(orientation:landscape) and (max-height:600px){.box.fresh{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px;padding:8px 10px}.box.fresh h2{font-size:17px;margin:0}.box.fresh .hint{margin:2px 0}.box.fresh .row{grid-area:1/2/3/3;margin:0;flex-wrap:nowrap}.box.fresh .row button{padding-block:6px}.box.fresh .frg{grid-area:3/1/4/3;grid-template-columns:repeat(5,minmax(0,1fr));margin:6px 0 0}.frt .fw .face{width:32px;height:32px}.s2r{display:grid;grid-template-columns:1fr 1fr;gap:6px}.s2r .sitem{min-width:0}.s2r .sitem .big{padding:4px 10px;font-size:14px}.scq .row .hide{display:none}.prq .row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.prq .row button{min-height:0;height:28px;line-height:1;margin:0}.prq .pfb{padding:0 2px;font-size:13px;background:#e4ebe0;border-radius:3px;white-space:nowrap}.prq .pfx{grid-column:-4/-1}.pvis{display:inline-block;font-style:normal;background:var(--tl);color:#fff;border-radius:50%;width:15px;height:15px;line-height:15px;font-size:10px;text-align:center;margin-left:2px;vertical-align:1px}.pok{font-style:normal;color:var(--or2);font-size:11px;margin-left:2px}.scq h2{margin:0}.scq .hint{margin:2px 0 4px}.scq .row{margin-top:4px}.scq .row .ghost{padding:3px 12px}.frt .scd{color:var(--yl)!important;font-weight:800}.frt .apts{margin:0;gap:2px 3px;font-size:10px}.frt .apts>span{display:none}.frt .apts .ap{padding:0;gap:1px}.frt .apts .fr{font-size:9px;padding:0 2px}.frt .apts .rk{font-size:10px;min-width:0;padding:0 3px}}
 @media(orientation:portrait){.box.fresh{max-height:calc(var(--vh) - 32px)}.box.fresh h2{font-size:20px;margin:0}.box.fresh .hint{font-size:13px;margin:2px 0}}
 .box.fresh .frh small{white-space:nowrap;font-size:10px;letter-spacing:-.6px}.box.fresh .frh .lhd{font-size:9px;padding:0 3px}.box.fresh .frt>small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media(orientation:landscape) and (max-height:600px) and (max-width:780px){.box.fresh .hint{font-size:12px}.box.fresh .frh{gap:3px}.box.fresh .frh .fw .face{width:26px;height:26px}.box.fresh .frh b{font-size:12px;letter-spacing:-.05em}.box.fresh .frh .rk{min-width:0;padding:0 4px;font-size:13px}.box.fresh .row button{padding-inline:10px;font-size:14px}.box.fresh .frt{padding:4px}}
 .box.pick .row{justify-content:center;flex-wrap:wrap;gap:12px}
+.box.fmpk{max-width:min(660px,96vw);padding:12px 14px}.box.fmpk h2{margin:0 0 8px;font-size:17px;line-height:30px;padding-bottom:4px}.fmpk .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0}.fmpk{position:relative}.fmpk .row .ghost{position:absolute;top:8px;right:14px;min-height:0;height:30px;padding:0 14px;font-size:14px}.fmpk .row .ghost:not(:last-child){right:100px}.fmb{display:grid;justify-items:center;gap:1px;padding:4px;min-height:0;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:3px;box-shadow:none}.fmb svg{display:block;width:100%;height:min(56px,calc((var(--vh) - 180px)/3))}.fmb b{font-size:13.5px;line-height:1.25}.fmb.on{border-color:var(--or);background:#fff4e6}
+@media(orientation:portrait){.fmpk .row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.scl{display:grid;gap:5px;align-content:start;min-height:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y}.scr{display:grid;grid-template-columns:54px minmax(0,1fr) 104px;gap:4px 10px;align-items:center;background:var(--soft);border-radius:3px;padding:6px 10px 6px 6px}.scf{display:grid;justify-items:center;gap:2px}.scf .face{width:46px;height:46px;display:block}.scf>.fr{font-size:13px;padding:0 8px;line-height:1.45}.sci{display:grid;gap:4px}.scn{display:flex;align-items:center;gap:7px;white-space:nowrap}.scn>b:first-child{font-size:16px;line-height:1.3}.scn>*{flex:none}.scq .row .hide{display:none}.scn small{font-size:12px;color:var(--mut)}.sco{margin-left:auto;font-size:12px;font-weight:800;display:flex;align-items:center;gap:4px}.scs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px 6px}.scs>span{display:grid;justify-items:center;background:#fff;border-radius:3px;padding:2px 1px}.scs small{font-size:10.5px;line-height:1.3;font-weight:800;white-space:nowrap;letter-spacing:-.04em}.scs .nv{font-size:13px;line-height:1.3}.scs .nv .rk,.sco .nv .rk{background:#8b918c!important;color:#fff!important}.scs .nv em,.sco .nv em{color:#6a706b}.sca{display:flex;flex-wrap:wrap;gap:2px 9px}.sca>span{display:flex;gap:2px;align-items:center}.sca .fr{font-size:10.5px;padding:0 4px}.sca .rk{font-size:11.5px;padding:0 4px;min-width:0}.scr .scb{min-height:46px;padding:4px 4px;font-size:14px;line-height:1.25}.scb small{display:block;font-size:11px}.scok{font-style:normal;font-weight:800;font-size:13px;color:#b3261e;text-align:center}.box.scq.scq{max-width:min(860px,98vw);display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;max-height:calc(var(--vh) - 8px);padding:10px 12px}
+@media(orientation:landscape) and (max-height:600px){.box.scq.scq{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px}.scq .scl{grid-area:3/1/4/3}.scq .row{grid-area:1/2/3/3}}
+@media(max-width:740px) and (orientation:landscape){.scr{grid-template-columns:50px minmax(0,1fr) 84px;gap:4px 7px}.scs{gap:3px}.scs small{font-size:10px;letter-spacing:-.08em}.scr .scb{font-size:13px}.sca{gap:2px 6px}}
+@media(orientation:portrait){.scn{flex-wrap:wrap;gap:1px 6px}.sco{margin-left:0}.scr{grid-template-columns:50px minmax(0,1fr) auto}.sci{grid-column:2/4}.scr .scb,.scok{grid-column:2/4;min-height:38px}.scb small{display:inline;margin-left:8px}.scs{grid-template-columns:repeat(3,minmax(0,1fr))}.sca{gap:3px 7px}}
 .box.fpick{max-width:min(860px,96vw)}.box.fpick h2{margin:0}.box.fpick .hint{margin:2px 0 8px}.box.fpick .row{flex-wrap:wrap;gap:8px}
 .fpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 8px}
 .fpr{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:4px;padding:2px 6px 2px 2px;min-width:0}
@@ -648,7 +654,7 @@ html,body{overscroll-behavior:none}html,body,*{scrollbar-width:none}*::-webkit-s
 /* formation: one sheet with the pitch on the left and one thing at a time on the right (tabs: bench / outside it / tactics) */
 .ord{display:grid;gap:8px;grid-template:"title" auto "court" auto "side" auto/minmax(0,1fr);background:#fff;border-radius:4px;padding:8px;color:var(--ink)}
 .otitle{grid-area:title;display:flex;align-items:center;gap:10px;color:var(--tl);padding:0 4px;font-weight:900;font-size:18px;line-height:1.3;min-width:0}.otitle>b{min-width:0;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.otitle small{font-size:13px;color:var(--mut)}.otitle button,.otitle small{flex:none;white-space:nowrap}.osp{flex:1}.otitle .swm{color:#c8102e}.otitle .ghost.obk{background:#fff;color:var(--ink)}.otitle .qbtn{margin:0}
-.rotbar{display:flex;align-items:center;gap:4px;color:var(--ink);flex:none}.rotbar b{font-size:16px;min-width:50px;text-align:center}.rotbar button{min-height:0;background:var(--tl);color:#fff;border-radius:3px;width:36px;height:30px;padding:0;font-size:13px}
+.rotbar{display:flex;align-items:center;gap:4px;color:var(--ink);flex:none}.rotbar .rfn.rfn{font-size:16px;font-weight:900;width:92px;background:#fff;color:var(--ink);border:1px solid var(--line);white-space:nowrap}.rotbar button{min-height:0;background:var(--tl);color:#fff;border-radius:3px;width:36px;height:30px;padding:0;font-size:13px}
 .ocourt{grid-area:court;min-width:0;min-height:0}.oside{grid-area:side;min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}.oside h3{margin:0;font-size:14px;color:var(--mut)}
 .oside .vtabs{align-self:stretch}.oside .vtabs button{flex:1;padding:3px 4px;min-height:32px;font-size:14px}
 .ord .fcourt{box-shadow:none;border-radius:2px;margin:0;width:100%;max-width:none}
@@ -671,7 +677,7 @@ html,body{overscroll-behavior:none}html,body,*{scrollbar-width:none}*::-webkit-s
 @media(orientation:landscape) and (max-height:479px){.ord:not(.prv) .sbt .fp .face{width:25px;height:25px}.ord:not(.prv) .sbt>b{font-size:11px}.ord:not(.prv) .fc .fp .face{width:30px;height:30px}.ord:not(.prv) .fc>b{line-height:1.08}.ord .oside{gap:5px}.ord .oside .vtabs button{min-height:28px;padding-block:0}.ord .pd2{padding:4px 7px;gap:3px}.ord .otitle :is(.rotbar button,.obk){height:28px;padding-block:0}.ord .otitle{gap:9px}.ord .pd2:has(.skc:nth-child(4)){zoom:.88}}
 @media(orientation:landscape) and (min-height:480px){.ord:not(.prv) .fc{width:76px}.ord:not(.prv) .fc .fp .face{width:44px;height:44px}.ord:not(.prv) .fc>b{font-size:14px}.ord:not(.prv) .fc .fp :is(.fr,.rk){font-size:12px;line-height:16px}}
 @media(orientation:landscape) and (max-width:740px) and (min-height:341px){.ord:not(.prv){grid-template-columns:minmax(0,1fr) 262px;column-gap:8px}.ord:not(.prv) .fc{width:48px}.ord:not(.prv) .fc .fp .face{width:28px;height:28px}.ord:not(.prv) .fc>b{font-size:11px}.ord .pd2 .srs{column-gap:8px}.ord .pd2:has(.skc:nth-child(4)){zoom:.84}.otac .seg button{font-size:12px}.otitle{font-size:16px;gap:7px}}
-@media(orientation:portrait){.ord:not(.prv) .fc{width:52px}.ord:not(.prv) .fc .fp .face{width:28px;height:28px}.ord:not(.prv) .fc>b{font-size:11px}.ord:not(.prv) .fcourt{aspect-ratio:100/80}.ord:not(.prv) .otitle{font-size:14.5px;gap:5px;letter-spacing:-.03em}.otitle .obk{padding:3px 9px}.rotbar button{width:30px}.rotbar b{min-width:44px;font-size:14px}}
+@media(orientation:portrait){.ord:not(.prv) .fc{width:52px}.ord:not(.prv) .fc .fp .face{width:28px;height:28px}.ord:not(.prv) .fc>b{font-size:11px}.ord:not(.prv) .fcourt{aspect-ratio:100/80}.ord:not(.prv) .otitle{font-size:14.5px;gap:5px;letter-spacing:-.03em}.otitle .obk{padding:3px 9px}.rotbar button{width:30px}.rotbar .rfn.rfn{width:78px;font-size:13.5px;letter-spacing:-.02em}}
 
 /* one-screen views: team / deck / shop */
 .vhd{display:flex;align-items:center;gap:8px;margin-bottom:6px}.vhd h2{margin:0!important}
@@ -762,7 +768,7 @@ html,body{overscroll-behavior:none}html,body,*{scrollbar-width:none}*::-webkit-s
 
 /* short landscape screens (browser toolbars visible) */
 @media(orientation:landscape) and (max-height:600px){
-.box>h2:first-child{font-size:19px;padding-bottom:4px;margin-bottom:6px}.sci .sic{margin:0 0 0 5px}.sci .fr{padding:0 1px;letter-spacing:-.05em}
+.box>h2:first-child{font-size:19px;padding-bottom:4px;margin-bottom:6px}
 .hd{flex-wrap:nowrap}.hd>div:first-child{flex:1 1 0;flex-wrap:nowrap;white-space:nowrap;min-width:0}.sch{overflow:hidden;text-overflow:ellipsis}.dt{flex:none}.hs{flex:none;flex-wrap:nowrap;white-space:nowrap}
 }
 @media(orientation:landscape) and (max-height:600px) and (max-width:960px){.sch small{display:none}}
@@ -794,7 +800,7 @@ body.au #modal,body.au #pdlg,body.au #msgs,body.au .mfull,body.au nav.bn{bottom:
 body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.au #toast{bottom:calc(var(--au) + 74px)}}@media(orientation:landscape) and (max-height:600px){body.au .sview{zoom:.91}}
 .auset .hint{margin:0 0 6px}.auset .aucn>span{flex:1 0 210px;min-width:0}.auset .aucn .big{margin-left:auto}.aucn span>b,.aucn small{display:block}.aucn small{color:var(--mut)}.aucn .big{min-height:0;padding:7px 14px;font-size:14px}.aur{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}.aur>section{overflow:hidden auto;overscroll-behavior:contain;min-height:0}.aur h3{margin:6px 0 3px}.aur .hist li{padding:4px 8px;font-size:12px;line-height:1.35}.aun{display:grid;grid-template-columns:1fr 1fr;gap:4px}.aun span{background:var(--soft);border-radius:3px;padding:4px 8px;font-size:11px}.aun b{display:block;font-size:16px}.aue{justify-content:flex-end;margin:6px 0 0}
 .gymon .main.alone{width:100%}.vfull.auset{width:100%;max-width:none;display:flex;flex-direction:column}
-@media(orientation:portrait){.scl{grid-template-columns:1fr}.scr{padding:4px 6px}.sci .frs{grid-template-columns:repeat(3,minmax(0,1fr))!important}.aur{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#aub em,#aub u{display:none}#aub [data-act=apm] span{min-width:0}#aub button{padding:0 6px;font-size:11px}#aub .aut{font-size:11px;padding:0 5px}}
+@media(orientation:portrait){.aur{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#aub em,#aub u{display:none}#aub [data-act=apm] span{min-width:0}#aub button{padding:0 6px;font-size:11px}#aub .aut{font-size:11px;padding:0 5px}}
 /* ---------- a player's numbers: the same rows everywhere (statRows) ---------- */
 .srs{display:grid;gap:3px}
 .sr{display:grid;grid-template-columns:5em minmax(0,1fr) 20px 1.9em;gap:0 6px;align-items:center;font-size:12px;line-height:1.35;border-radius:6px;padding:0 4px}
@@ -820,9 +826,9 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 
 /* a freshman's six numbers: the name above, rank and number in one colour */
 .frs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.frs i{display:block;font-style:normal;text-align:center;min-width:0}.frs i>small{display:block;font-size:9.5px;line-height:1.2;color:var(--mut);white-space:nowrap;letter-spacing:-.06em}.frs .rk{display:block;min-width:0;padding:0;font-size:12px;line-height:1.35;border-radius:5px}.frs .rk em{font-style:normal;margin-left:4px;font-size:13px}
-.sci .frs>i>small{font-size:8.5px;line-height:1;margin:0;color:var(--ink)}.sci .frs>i>small .sic{width:10px;height:10px;margin:0;display:block;margin-inline:auto}.sci .frs .rk{font-size:10.5px;line-height:1.25;margin:0}.sci .frs .rk em{font-size:11px;margin-left:2px}.sci .frs{display:grid;gap:2px;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}.frh .rk{padding:1px 7px}.frh .rk small{color:inherit;opacity:1;margin:0;font-size:12px}
+.frh .rk{padding:1px 7px}.frh .rk small{color:inherit;opacity:1;margin:0;font-size:12px}
 .frt .apts{margin:1px 0;gap:1px}.frt .apts .fr,.frt .apts .rk{font-size:9.5px;line-height:1.2}
-@media(orientation:landscape) and (max-height:600px){.tdet .ph .fw,.tdet .ph .fw .face{width:38px;height:38px}.tdet .meta{margin:3px 0}.tdet .apts{margin:4px 0}.tdet .srs{gap:1px;margin-top:3px}.ord .pd2 .srs{gap:0}.ord .pd2 .sr{font-size:11px;line-height:1.3;gap:0 5px;padding:0 2px}.ord .pd2 .sr em{font-size:12px}.ord .pd2 .sr .rk{font-size:11px;line-height:1.25}.pbox .row{margin-top:-30px}.box.scq{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px;max-height:calc(var(--vh) - 8px)}.scq h2{font-size:17px;margin:0}.scq .hint{margin:1px 0 5px;font-size:12px}.scq .row{grid-area:1/2/3/3;margin:0}.scq .row button{padding-block:6px;font-size:14px}.scq .scl{grid-area:3/1/4/3}.box.fresh{max-height:calc(var(--vh) - 8px)}.box.fresh .frt{padding:3px 6px;gap:2px}.box.fresh .frs{gap:1px 3px}.box.fresh .frs .rk{line-height:1.2}.ord .pd2 .apts{margin:3px 0}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}body.au .tdet{zoom:.9}}
+@media(orientation:landscape) and (max-height:600px){.tdet .ph .fw,.tdet .ph .fw .face{width:38px;height:38px}.tdet .meta{margin:3px 0}.tdet .apts{margin:4px 0}.tdet .srs{gap:1px;margin-top:3px}.ord .pd2 .srs{gap:0}.ord .pd2 .sr{font-size:11px;line-height:1.3;gap:0 5px;padding:0 2px}.ord .pd2 .sr em{font-size:12px}.ord .pd2 .sr .rk{font-size:11px;line-height:1.25}.pbox .row{margin-top:-30px}.box.scq{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px;max-height:calc(var(--vh) - 8px)}.scq h2{font-size:17px;margin:0}.scq .hint{margin:1px 0 5px;font-size:12px}.scq .row{grid-area:1/2/3/3;margin:0}.scq .row button{padding-block:6px;font-size:14px}.scq .box.fresh{max-height:calc(var(--vh) - 8px)}.box.fresh .frt{padding:3px 6px;gap:2px}.box.fresh .frs{gap:1px 3px}.box.fresh .frs .rk{line-height:1.2}.ord .pd2 .apts{margin:3px 0}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}body.au .tdet{zoom:.9}}
 /* thicker outlines take room from the text inside */
 .prq .row .pfx{padding-block:0;line-height:1}
 /* the choice of the prefecture the school moves to */
@@ -909,11 +915,24 @@ const W={GK:{blk:.45,tec:.25,spd:.15,pow:.1,sta:.05},CB:{blk:.4,pow:.25,spd:.2,s
 const KEYST={GK:['blk','tec'],CB:['blk','pow'],SB:['spd','sta'],MF:['tec','sta'],SH:['sta','spd'],WG:['spd','spi'],CF:['spi','pow']};
 /* the formations: the ten field players as [position, x across the pitch (0 left to 1 right), y up the pitch (0 our goal to 1 theirs)]. S.form: ours; place 10 is the keeper */
 const FB4=[['SB',.12,.22],['CB',.37,.17],['CB',.63,.17],['SB',.88,.22]],FB3=[['CB',.25,.18],['CB',.5,.15],['CB',.75,.18]];
-const FORMS={'4-4-2':[...FB4,['SH',.12,.46],['MF',.38,.41],['MF',.62,.41],['SH',.88,.46],['CF',.38,.66],['CF',.62,.66]],
- '4-3-3':[...FB4,['MF',.28,.43],['MF',.5,.37],['MF',.72,.43],['WG',.16,.64],['CF',.5,.69],['WG',.84,.64]],
- '3-5-2':[...FB3,['SB',.1,.43],['MF',.32,.42],['MF',.5,.36],['MF',.68,.42],['SB',.9,.43],['CF',.38,.66],['CF',.62,.66]],
- '4-5-1':[...FB4,['SH',.12,.47],['MF',.33,.38],['MF',.5,.5],['MF',.67,.38],['SH',.88,.47],['CF',.5,.69]],
- '3-4-3':[...FB3,['SB',.1,.44],['MF',.37,.4],['MF',.63,.4],['SB',.9,.44],['WG',.18,.64],['CF',.5,.69],['WG',.82,.64]]},FORMK=Object.keys(FORMS);
+const FB5=[['SB',.08,.24],['CB',.28,.17],['CB',.5,.15],['CB',.72,.17],['SB',.92,.24]],CF2=[['CF',.38,.67],['CF',.62,.67]],CF1=[['CF',.5,.69]],WCW=[['WG',.16,.64],...CF1,['WG',.84,.64]];
+const FORMS={'4-4-2':[...FB4,['SH',.12,.46],['MF',.38,.41],['MF',.62,.41],['SH',.88,.46],...CF2],
+ '4-3-3':[...FB4,['MF',.28,.43],['MF',.5,.37],['MF',.72,.43],...WCW],
+ '4-2-3-1':[...FB4,['MF',.37,.36],['MF',.63,.36],['SH',.14,.52],['MF',.5,.52],['SH',.86,.52],...CF1],
+ '4-5-1':[...FB4,['SH',.1,.48],['MF',.31,.43],['MF',.5,.34],['MF',.69,.43],['SH',.9,.48],...CF1],
+ '4-1-3-2':[...FB4,['MF',.5,.33],['SH',.18,.48],['MF',.5,.5],['SH',.82,.48],...CF2],
+ '4-1-2-1-2':[...FB4,['MF',.5,.32],['MF',.26,.42],['MF',.74,.42],['MF',.5,.52],...CF2],
+ '4-3-2-1':[...FB4,['MF',.24,.4],['MF',.5,.34],['MF',.76,.4],['MF',.36,.55],['MF',.64,.55],...CF1],
+ '4-2-4':[...FB4,['MF',.36,.4],['MF',.64,.4],['WG',.14,.62],...CF2,['WG',.86,.62]],
+ '3-5-2':[...FB3,['SB',.1,.43],['MF',.32,.42],['MF',.5,.36],['MF',.68,.42],['SB',.9,.43],...CF2],
+ '3-4-3':[...FB3,['SB',.1,.44],['MF',.37,.4],['MF',.63,.4],['SB',.9,.44],...WCW],
+ '3-2-4-1':[...FB3,['MF',.37,.34],['MF',.63,.34],['SH',.11,.51],['MF',.36,.52],['MF',.64,.52],['SH',.89,.51],...CF1],
+ '5-3-2':[...FB5,['MF',.27,.42],['MF',.5,.37],['MF',.73,.42],...CF2],
+ '5-4-1':[...FB5,['SH',.12,.46],['MF',.37,.4],['MF',.63,.4],['SH',.88,.46],...CF1],
+ 'WM':[...FB3,['MF',.36,.35],['MF',.64,.35],['MF',.34,.51],['MF',.66,.51],...WCW],
+ '2-3-2-3':[['CB',.34,.16],['CB',.66,.16],['SB',.12,.32],['MF',.5,.33],['SB',.88,.32],['MF',.34,.5],['MF',.66,.5],...WCW]},FORMK=Object.keys(FORMS);
+/* what the other schools play: the usual ones more often */
+const OPFM=['4-4-2','4-2-3-1','4-3-3','4-4-2','4-2-3-1','4-3-3','4-4-2','4-2-3-1','4-3-3','4-4-2','4-2-3-1','3-5-2','3-4-3','3-5-2','3-4-3',...FORMK.filter(f=>!['4-4-2','4-2-3-1','4-3-3','3-5-2','3-4-3'].includes(f))];
 const roleAt=i=>i===10?'GK':FORMS[S.form][i][0];
 const PL=k=>k;
 const MOOD=['<path d="M4.500 5.500l3.500 2M15.500 5.500l-3.500 2M6 15.500q4-5 8 0"/>','<path d="M6.500 7v1.500M13.500 7v1.500M6.500 14.500q3.500-3 7 0"/>','<path d="M6.500 6.500v2M13.500 6.500v2M6.500 13.500h7"/>','<path d="M6.500 6v2M13.500 6v2M6 12q4 4 8 0"/>','<path d="M4.500 7.500q2-3 4 0M11.500 7.500q2-3 4 0"/><path d="M5.500 11.500h9q-1 5-4.500 5t-4.500-5z" fill="currentColor"/>'].map(d=>`<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`);
@@ -1707,9 +1726,9 @@ function oppCoach(n){
   if(!q)q=[n,genFace(2)];
   L.push(q);if(L.length>60)L.shift();return q[1];
 }
-function newPlayer(lv,grade,pos,id,ap){
+function newPlayer(lv,grade,pos,id,ap,gen=.03){
   pos=pos||pick(['GK','CB','CB','SB','SB','MF','MF','MF','SH','WG','CF']);
-  const p={id:id??S.nid++,name:pick(SUR)+' '+pick(GM),grade,pos,h:Math.round(172+(rnd()+rnd()+rnd()-1.5)*7+({GK:9,CB:8,CF:4,SB:-1,SH:-1,WG:-2}[pos]||0)),per:pick(PERK),gen:rnd()<.03,gt:gtAt(rnd()),lh:rnd()<HAND.rate?1:0,cond:0,mot:1,hp:HPMAX,face:genFace(),ex:{}};
+  const p={id:id??S.nid++,name:pick(SUR)+' '+pick(GM),grade,pos,h:Math.round(172+(rnd()+rnd()+rnd()-1.5)*7+({GK:9,CB:8,CF:4,SB:-1,SH:-1,WG:-2}[pos]||0)),per:pick(PERK),gen:rnd()<gen,gt:gtAt(rnd()),lh:rnd()<HAND.rate?1:0,cond:0,mot:1,hp:HPMAX,face:genFace(),ex:{}};
   STK.forEach(k=>setLv(p,k,lv+R(-8,8)+(KEYST[pos].includes(k)?8:0)));
   genApt(p,ap??aptPts(grade));
   p.sk=[];SKSTART.forEach(c=>{if(rnd()<c+(p.gen?.2:0))addSkill(p,rollSkill(p));});
@@ -1868,17 +1887,19 @@ function retire3(notes){
    A scouting right (the card 「スカウト」, SCT.handP a practice turn, or bought in the shop for SCT.cost) is spent on
    choosing a prefecture; there one prospect may be asked, succeeding with SCT.rate[school rank]. A failed one can be
    asked again on a later visit, each time with SCT.again more (p.ask: how often he has turned the school down). In April the promised ones join; more than the intake → drawn by lot. */
-const SCT={per:10,rate:[.1,.2,.3,.4,.5,.6,.7,.8],again:.1,handP:.2,cost:20000};
+const SCT={gen:.01/* a genius among the prospects */,err:5/* what is shown of them is an estimate: each ability settles within this much when they join */,per:10,rate:[.1,.2,.3,.4,.5,.6,.7,.8],again:.1,handP:.2,cost:20000};
 const PREF='北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split(' ');
 const scSeason=()=>{const m=SCH[S.hw].m;return m>=10||m<=2;};
 const scRate=p=>Math.min(1,SCT.rate[S.rk]+(p&&p.st==='ng'?(p.ask||1)*SCT.again:0));
 const scPrice=()=>shopPrice(SCT.cost);
 function scPool(){if(!S.scp||S.scp.y!==S.year)S.scp={y:S.year,rk:S.rk,pf:{}};return S.scp;}
-function scPref(i){const sp=scPool();if(!sp.pf[i])sp.pf[i]=Array.from({length:SCT.per},()=>{const p=newPlayer(20,1);freshStats(p,sp.rk);return p;});return sp.pf[i];}
+function scPref(i){const sp=scPool();if(!sp.pf[i])sp.pf[i]=Array.from({length:SCT.per},()=>{const p=newPlayer(20,1,undefined,undefined,undefined,SCT.gen);freshStats(p,sp.rk);return p;});return sp.pf[i];}
 const scOk=(y=S.year)=>S.scp&&S.scp.y===y?Object.values(S.scp.pf).flat().filter(p=>p.st==='ok'):[];
 const aRK=v=>`<b class="rk r${aptR(v)}">${aptR(v)}</b>`;
-/* a prospect, one box: face, name, height, overall, stats, aptitudes, then the ask button or the result so far */
-const scRow=(p,i)=>{const o=ovr(p);return `<div class="scr"><span class="fw">${face(p,28)}</span><span class="sci"><span><b>${esc(p.name)}</b><small>${p.lh?'<b class="lhd" title="左利き">左</b>':''}${p.gen?'<b class="gen">天才</b>':''}${p.h}cm・${PERS[p.per].n}</small></span><span class="frs">${STK.map(k=>`<i><small role="img" aria-label="${STN[k]}" title="${STN[k]}">${SICO[k]}</small>${RKN(p[k])}</i>`).join('')}</span><span>${APTO.map(k=>`<span class="fr ${k}">${PL(k)}</span>${aRK(apt(p,k))}`).join('')}</span></span><span class="rk r${rank(o)}">${rank(o)}</span>${p.st==='ok'?'<em class="scok">入部の約束</em>':`<button class="big scb" data-act="mb" data-i="${i}">${p.st==='ng'?'再挑戦':'声かけ'}<small style="display:block;font-size:10px;line-height:1.1">${Math.round(scRate(p)*100)}%</small></button>`}</div>`;};
+/* a prospect, one row of the list (the list scrolls): face, name, stats, aptitudes, overall, then the ask button or the result so far */
+const scRow=(p,i)=>`<div class="scr"><span class="scf"><span class="fr ${p.pos}">${PL(p.pos)}</span><span class="fw">${face(p,46)}</span></span><div class="sci"><div class="scn"><b>${esc(p.name)}</b>${p.gen?'<b class="gen">天才</b>':''}${p.lh?'<b class="lhd">左利き</b>':''}<small>${p.h}cm・${PERS[p.per].n}</small><span class="sco">総合 ${NV(ovr(p))}</span></div><div class="scs">${STK.map(k=>`<span><small>${STN[k]}</small>${NV(p[k])}</span>`).join('')}</div><div class="sca">${APTO.map(k=>`<span><span class="fr ${k}">${PL(k)}</span>${aRK(apt(p,k))}</span>`).join('')}</div></div>${p.st==='ok'?'<em class="scok">入部の約束</em>':`<button class="big scb" data-act="mb" data-i="${i}">${p.st==='ng'?'再挑戦':'声をかける'}<small>成功率 ${Math.round(scRate(p)*100)}%</small></button>`}</div>`;
+/* by home position, the better one first */
+const scSort=ps=>ps.map((p,i)=>[p,i]).sort(([a],[b])=>POSO.indexOf(a.pos)-POSO.indexOf(b.pos)||ovr(b)-ovr(a));
 /* returns null when no prefecture was chosen (the right is kept), else true/false/'' (asked and won / lost / asked no one) */
 async function scoutTrip(src){
   const sp=scPool(),vis=Object.keys(sp.pf).map(Number),okN=i=>(sp.pf[i]||[]).filter(p=>p.st==='ok').length;
@@ -1887,7 +1908,7 @@ async function scoutTrip(src){
     [...PREF.map((n,i)=>({t:`${n}${vis.includes(i)?'<i class="pvis" title="調査済み">✓</i>':''}${okN(i)?`<i class="pok">★${okN(i)}</i>`:''}`,v:i,cls:'pfb'})),{t:'やめる',v:-1,cls:'ghost pfx'}],'wide prq');
   if(pi<0){busy=false;return null;}
   const ps=scPref(pi);save();
-  const v=await ask(`<h2>${PREF[pi]}の中学生 ${ps.length}人</h2><p class="hint">声をかけるのは1人だけ。断られても、また来て声をかけるたびに成功率が10%上がります。</p><div class="scl">${ps.map(scRow).join('')}</div>`,
+  const v=await ask(`<h2>${PREF[pi]}の中学生 ${ps.length}人</h2><p class="hint">声をかけるのは1人だけ。断られるたび成功率+10%。能力は目安で、入学時に±5の範囲で決まる。</p><div class="scl">${scSort(ps).map(([p,i])=>scRow(p,i)).join('')}</div>`,
     [...ps.map((p,i)=>({t:'',v:i,cls:'hide'})),{t:'今回は声をかけない',v:-1,cls:'ghost'}],'wide scq');
   busy=false;
   if(v<0){addLog(`${PREF[pi]}を調査した`);return '';}
@@ -1917,7 +1938,7 @@ function newYear(notes){
   const cap=Math.min(FRN[S.rk],26-S.players.length),okp=scOk(S.year-1);S.scp=null;
   const sc=okp.length>cap?shuffle(okp).slice(0,cap):okp;
   if(okp.length>cap)notes.push(`入部を約束した${okp.length}人は定員${cap}人を超えたので、抽選で${cap}人が入部した`);
-  sc.forEach(p=>{delete p.st;delete p.ask;p.grade=1;S.players.push(p);});
+  sc.forEach(p=>{delete p.st;delete p.ask;p.grade=1;STK.forEach(k=>setLv(p,k,p[k]+R(-SCT.err,SCT.err)));S.players.push(p);});
   const n=cap-sc.length,fr=[...sc],need=aptNeed(n);
   for(let i=0;i<n;i++){const p=newPlayer(20,1,need[i]);freshStats(p,S.rk);S.players.push(p);fr.push(p);}
   S.frNew=fr.map(p=>p.id);S.scN=sc.map(p=>p.id);S.rkTop=S.rk;
@@ -2745,7 +2766,7 @@ const gkV=(a,kind,m)=>mv(a,kind,'d',m)-(MUD[kind]||0)+a.e.reach*.35+(hs(a,'sav')
    (MB.read) counted in, at MB.hi ahead. Small gaps stay as they are; who is good at what inside a team never changes */
 const soft3=(v,c)=>v/Math.cbrt(1+(Math.abs(v)/c)**3);
 /* what makes the ways to play about equally good against an average opponent, in points of the comparison */
-const TACB={ace:2,wide:3,park:4.8,poss:5,ctr:2,mid:-1,press:-4},tacB=T=>(TACB[T.tac.atk]||0)+(TACB[T.tac.def]||0);
+const TACB={ace:2,wide:3,park:4.8,poss:5,ctr:2,mid:-1,press:-4},/* the same for the formations */FORB={'4-2-3-1':1.6,'4-1-2-1-2':.6,'4-3-2-1':.9,'4-3-3':.6,'5-4-1':.4,'3-2-4-1':-.3},tacB=T=>(TACB[T.tac.atk]||0)+(TACB[T.tac.def]||0)+(FORB[T.form]||0);
 function limitEdge(m){
   m.ex=0;const [A,B]=m.sides,av=(q,f)=>q.length?avg(q.map(f)):0;
   const pw=T=>{const f=T.fld,s=f.filter(p=>isF(p.pos)||isM(p.pos)),d=f.filter(p=>!isF(p.pos));
@@ -2835,7 +2856,7 @@ const ODN=.05,OBN=9;
 /* id: the tournament the match belongs to, not the one of the day: a practice match (card) can fall in the weeks of the 新春全国大会 */
 const opp3Out=id=>S.hw>HKEND&&!['ktn','hkn','wc'].includes(id);
 /* a school always plays the same formation (from its name), or 4-4-2 when it is short of players for it */
-const oppForm=(o,L)=>{if(o.form)return o.form;const n=(o.sc&&o.sc.name||o.name),f=FORMK[([...n].reduce((s,c)=>s*7+c.charCodeAt(0),3)>>>0)%FORMK.length],c={};L.forEach(q=>{c[q.p]=(c[q.p]||0)+1;});
+const oppForm=(o,L)=>{if(o.form)return o.form;const n=(o.sc&&o.sc.name||o.name),f=OPFM[([...n].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,7)>>>0)%OPFM.length],c={};L.forEach(q=>{c[q.p]=(c[q.p]||0)+1;});
   const w={};FORMS[f].forEach(([r])=>{w[r]=(w[r]||0)+1;});return Object.keys(w).every(r=>(c[r]||0)>=w[r])?f:FORMK[0];};
 function oppTeam(o,id){
   const s=o.sc||{rk:o.rk},rk=o.rk||0,v=q=>q.t+(OGR[0]+OGR[1]*rk)*(q.g-2),top=q=>yrTop(q.g)-3,/* the overall is about 3 above the level */
@@ -3693,18 +3714,17 @@ function skipTo(mode,ms){
   save();render();return true;
 }
 /* our formation, on the 編成 screen (and before the match): the same eleven, each put where he fits best */
-function formL(d){
-  const i=FORMK.indexOf(S.form);S.form=FORMK[(i+d+FORMK.length)%FORMK.length];S.sel=null;fitForm();
-}
+const formN=(f,d)=>FORMK[(FORMK.indexOf(f)+d+FORMK.length)%FORMK.length];
+function formL(f){S.form=f;S.sel=null;fitForm();}
 function fitForm(){
   const ps=S.lineup.map(P).filter(Boolean),out=Array(10).fill(null),c=[];
   ps.forEach(p=>out.forEach((_,i)=>c.push([effAs(p,roleAt(i))+apt(p,roleAt(i))*2+sideFit(p,i),p,i])));c.sort((a,b)=>b[0]-a[0]);
   const u=new Set();c.forEach(([,p,i])=>{if(out[i]==null&&!u.has(p.id)){out[i]=p.id;u.add(p.id);}});S.lineup=out;
 }
 /* the other formation in a match, only at half time: each takes the place where he fits best */
-function formA(m,d){
-  if(m.state==='pre'){formL(d);return;}if(m.state!=='break')return;
-  const A=m.sides[0],i=FORMK.indexOf(A.form);A.form=FORMK[(i+d+FORMK.length)%FORMK.length];
+function formA(m,f){
+  if(m.state!=='break')return;
+  const A=m.sides[0];A.form=f;
   const c=[],out=Array(10).fill(null),u=new Set(),F=FORMS[A.form];A.fld.forEach(a=>{const p=P(a.id);F.forEach((f,j)=>c.push([effAs(p,f[0])+apt(p,f[0])*2,a,j]));});
   c.sort((x,y)=>y[0]-x[0]);c.forEach(([,a,j])=>{if(!out[j]&&!u.has(a)){out[j]=a;u.add(a);}});A.fld=out;A.fld.forEach((a,j)=>rePos(A,a,F[j][0]));setForm(A);limitEdge(m);MSEL=null;
 }
@@ -5306,7 +5326,7 @@ function statRows(p,x){return `<div class="srs${x?' x':''}">${STK.map(k=>{const 
 const VHELP={
  team:'<h2>部員について</h2><p>能力の下のバーは能力の数値（最大100）、×の数字は経験値の伸び率です。黄色の部分は練習指示の能力。一覧で上に緑の線がある部員は先発、下の点は特殊能力です。</p><p>能力は練習カードで得た経験値でレベルが上がります（レベルが高いほど次に必要な経験値が増加）。</p><p>毎月のはじめに決める「練習指示」で伸ばしたい能力を1つ選ぶと、その能力の伸び率が+50%になり、代わりに適性を上げたいポジションを選ぶと練習するたびにその適性が少しずつ上がり、練習カードに参加するたびにその能力にも経験値が入ります。</p><p>能力の横棒は0〜100の高さで、色はランク（G〜S）と同じです。右の「×」は経験値の伸び率で、性格に合った能力は+20%、練習指示した能力は+50%、天才は全能力+50%、調子で±10〜20%、体力が2未満だと半分になります。</p><p>特殊能力は1人5つまで。試合で活躍するとまれに覚え、ショップの秘伝書でも覚えさせられます。名前にカーソルを合わせると効果が出ます。</p><p>「適性」はポジションごとの向き不向き（G〜S）。入部したときのポジションの適性は必ずS。適性が低いポジションで出ると、試合での全能力が下がります（A -3%、B -6%、C -10%、D -15%、E -20%、F -25%、G -30%）。</p>',
  deck:'<h2>デッキについて</h2><p>練習日は毎ターン山札から手札を引き（学校ランクが上がるほど枚数が増えます）、エネルギー3を使ってカードを出します。使ったカードと残った手札は捨札へ。山札が尽きたら捨札を混ぜて山札に戻します。</p><p>カードは試合の勝利・毎月の選択・イベント・ショップで手に入ります。レリックは持っているだけで効果が続きます。</p>',
- order:'<h2>編成について</h2><p>選手をタップすると適性と能力が出ます。「入れ替え」を押すか、同じ選手をもう一度タップしてから、相手をタップすると入れ替わります（ピッチどうしは位置の交換）。控えとベンチ外も、入れ替えの途中で「控え」「ベンチ外」のタブを切り替えれば入れ替えられます。「おまかせ」を押すか年度が替わると、控えは総合値の高い9人に戻ります。赤枠は適性D以下です。</p><p>選手名の横の★でエース（ボールが集まる・シュート+4）、Cでキャプテン（ピッチにいると味方全員の能力+2）に指名できます。◀▶で陣形を変えられます。矢印のしるしは、モチベーションがふつうでない選手にだけ付きます。</p>',
+ order:'<h2>編成について</h2><p>選手をタップすると適性と能力が出ます。「入れ替え」を押すか、同じ選手をもう一度タップしてから、相手をタップすると入れ替わります（ピッチどうしは位置の交換）。控えとベンチ外も、入れ替えの途中で「控え」「ベンチ外」のタブを切り替えれば入れ替えられます。「おまかせ」を押すか年度が替わると、控えは総合値の高い9人に戻ります。赤枠は適性D以下です。</p><p>選手名の横の★でエース（ボールが集まる・シュート+4）、Cでキャプテン（ピッチにいると味方全員の能力+2）に指名できます。◀▶か、真ん中の陣形名を押して出る一覧で、陣形を変えられます。矢印のしるしは、モチベーションがふつうでない選手にだけ付きます。</p>',
  shop:'<h2>ショップについて</h2><p>カード・レリック・秘伝書の品ぞろえは毎月入れ替わります。秘伝書は買ったときに覚えさせる部員を選びます。「メニュー整理」ではデッキからカードを1枚外せます（1回 ¥50,000）。</p>'};
 const helpBtn=k=>`<button class="qbtn" data-act="help" data-k="${k}" aria-label="説明">？</button>`;
 /* one player's details: used by the team screen (with controls) and by the pop-up player card (read only) */
@@ -5592,7 +5612,10 @@ const ordT=(n,x)=>x&&x.sw?'<b class="swm">入れ替える選手をタップ</b>'
 /* the right side of the 編成 screen shows one thing at a time (OT): b the bench, o the players outside it, t the tactics */
 let OT='b';
 const swB=(act,x)=>`<button class="swb${x.sw?' on':''}" data-act="${act}" data-k="${x.k}" data-v="${x.v}" aria-pressed="${!!x.sw}">${x.sw?'やめる':'入れ替え'}</button>`;
-const rotBar=(l,r,n)=>`<div class="rotbar"><button data-act="${l}" data-v="-1" aria-label="前の陣形">◀</button><b>${n}</b><button data-act="${r}" data-v="1" aria-label="次の陣形">▶</button></div>`;
+const rotBar=(l,r,n)=>`<div class="rotbar"><button data-act="${l}" data-v="-1" aria-label="前の陣形">◀</button><button class="rfn" data-act="frm" aria-label="陣形 ${n}。一覧から選ぶ">${n}</button><button data-act="${r}" data-v="1" aria-label="次の陣形">▶</button></div>`;
+/* all the formations at once, each drawn small (our goal on the left, as on the big pitch) */
+const formPic=f=>`<svg viewBox="0 0 100 64" aria-hidden="true"><path d="M0 0h100v64H0z" fill="#3f8f4f"/><path d="M1.500 1.500h97v61h-97zM50 1.500v61M1.500 18h13v28h-13zM98.500 18h-13v28h13z" fill="none" stroke="#ffffff90" stroke-width="1.200"/>${[...FORMS[f].map(q=>q[0]),'GK'].map((q,i)=>{const [x,y]=slotXY(f,i);return `<circle cx="${(x*.94).toFixed(1)}" cy="${(y*.64).toFixed(1)}" r="4.300" fill="${q==='GK'?'#f0b400':q==='CB'||q==='SB'?'#1f6fd0':isF(q)?'#d8232f':'#fff'}" stroke="#14261c" stroke-width=".8"/>`;}).join('')}</svg>`;
+const formPick=(cur,any)=>ask('<h2>陣形</h2>',[...FORMK.map(f=>({t:`${formPic(f)}<b>${f}</b>`,v:f,cls:'fmb'+(f===cur?' on':'')})),...(any?[{t:'おまかせ',v:'any',cls:'ghost'}]:[]),{t:'閉じる',v:'',cls:'ghost'}],'fmpk');
 /* on the pitch only a mood that is not the usual one is worth a mark */
 const moodX=p=>(S.match?p.cond===0:motOf(p)===1)?'':mood(p);
 function orderHTML(pre){
@@ -5710,7 +5733,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>8月と3月の合宿はエネルギー4・経験値2倍。</li>
 <li>県大会のライバル15校の強さは、ゲーム開始時に選んだ都道府県で変わります（難易度★1〜5）。★が多いほどランクの高い学校が増え、予選を勝ち抜くのが難しくなります。</li><li>3年ごと（4年目・7年目・10年目…）の4月に、学校を別の都道府県へ移転できます。部員・カード・部費・学校ランク・記録はそのままで、ライバル15校が移転先の難易度の新しい学校に変わります。移転しないこともできます。</li><li>1年の流れ：4月〜10月に県リーグ（8校、全7節）、5月末〜6月に夏の全国大会予選、7月末〜8月に夏の全国大会、10月末〜11月に新春全国大会予選、12月に冬の全国大会（県リーグの優勝校が出場）、年末年始に新春全国大会、1月後半に世界大会、2月に新人戦（1・2年生の県大会）。8月・2月・3月には練習試合があります。勝つと試合ボーナス（練習試合は半額）。</li><li>県リーグは8校の総当たりで、負けても7試合すべて戦います。勝点は勝ち3・引き分け1で、順位は「記録」画面でも見られます。ほかの県の大会は16校のトーナメントです。</li><li>県リーグ・夏の全国大会予選・新春全国大会予選で優勝すると、それぞれ冬の全国大会・夏の全国大会・新春全国大会に出場できます（全国の16校のトーナメントで、相手は中堅〜名門の学校）。新春全国大会で優勝すると世界大会に出場できます（世界16か国のU-18代表のトーナメントで、相手は名門ばかりで、新春全国大会より手ごわい）。全国大会と世界大会は賞金とランクポイントが大きく、出場しない年は練習の日になります。</li>
 <li>公式戦（練習試合以外）の結果で学校ランク（弱小・中堅・強豪・名門）のポイントが増減します。格上に勝つほど多く増え、格下に負けるほど多く減り、ポイントが尽きるとランクが下がります。ポイントがたまってランクが上がると毎月の部費と練習の手札が増えます。ショップの価格はランクが上がっても変わりません。</li>
-<li>「編成」で陣形（4-4-2・4-3-3・3-5-2・4-5-1・3-4-3）とポジションを決め、試合は3Dで観戦しながら作戦と交代で流れを変えます。試合の前には両チームの編成が並んで表示され、相手を見てから自分の編成と基本作戦を変えられます（変えた編成は試合のあとも残ります）。試合中の「編成」で選手ごとの体力を確かめて交代でき、「相手」で相手校の並びと体力も見られます。プレー中に選んだ交代は、ボールが外に出るなどプレーが切れたときに行われます。陣形を変えられるのは試合前とハーフタイムです。</li>
+<li>「編成」で陣形（4-4-2、4-2-3-1、3-5-2など15種類）とポジションを決め、試合は3Dで観戦しながら作戦と交代で流れを変えます。試合の前には両チームの編成が並んで表示され、相手を見てから自分の編成と基本作戦を変えられます（変えた編成は試合のあとも残ります）。試合中の「編成」で選手ごとの体力を確かめて交代でき、「相手」で相手校の並びと体力も見られます。プレー中に選んだ交代は、ボールが外に出るなどプレーが切れたときに行われます。陣形を変えられるのは試合前とハーフタイムです。</li>
 <li>「作戦」はいつでも変えられ、すぐに切り替わります。開いている間は試合が止まるので、落ち着いて選べます。作戦は攻撃と守備の相性で決まります。攻撃も守備も5つずつで、どれも勝てる相手が1つずつあります（攻撃：サイド攻撃▶中央封鎖、カウンター▶ハイプレス、ポゼッション▶エース警戒、中央突破▶サイド封鎖、エース頼み▶引いて守る。守備：サイド封鎖▶サイド攻撃、引いて守る▶カウンター、ハイプレス▶ポゼッション、中央封鎖▶中央突破、エース警戒▶エース頼み）。相性のボーナスが入るのは自分のチームだけで、相性で負けても損はありません。相手校がよく選ぶ作戦は、試合前の画面と作戦カードの下に表示されます。それに勝てる作戦を選べば、格上にも勝つチャンスがあります。相手校には得意な攻撃と守備の組み合わせの型（25通り）があり、試合はその作戦で始めます。失点したときやハーフタイムに作戦を選び直しますが、こちらの作戦を読んでくることはなく、得意な攻撃・守備をそれぞれ4割の確率で選びます。</li>
 <li>「檄を飛ばす」は前半と後半に1回ずつ、延長戦でも1回使えます。試合時間で10分間、ピッチと控えの全員の能力が上がり、調子も一段階良くなります（絶好調の選手はそのまま）。</li>
 <li>「記録」画面の「試合の記録」で、最近の60試合の相手・スコア・得点した選手を見られます。「卒業生」では、引退・卒業した部員を年ごとに見られます（押すと能力などの詳細）。</li>
@@ -5827,6 +5850,7 @@ function testClick(a,b){
   const v=b.dataset.v,c=TS.mt;
   if(a==='mto'){if(!S||!S.mt)testOpen();}
   else if(a==='mtx'){TS.mto=0;render();}
+  else if(a==='mtf'){const k=b.dataset.k;formPick(c[k],k==='g').then(f=>{if(f){c[k]=f==='any'?'':f;render();}});}
   else if(a==='mts'){const k=b.dataset.k;c[k]=k==='r'||k==='q'||k==='t'||k==='sv'?+v:v;if(k==='sv'&&c.sv){const q=tstReal();c.f=q.form;c.a=q.tac.atk;c.d=q.tac.def;}render();}
   else if(a==='mtgo')testStart();
   else if(a==='mtb')testLeave();
@@ -5838,10 +5862,10 @@ function testClick(a,b){
 const TVEN=[['pm','学校'],['lg','リーグ'],['ih','県予選'],['hkn','全国'],['wc','世界']];
 function testView(){
   const c=TS.mt,q=tstReal(),row=(l,k,L)=>`<div class="drow"><b>${l}</b>${L.map(([v,n])=>`<button class="${c[k]===v?'on':''}" data-act="mts" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${n}</button>`).join('')}</div>`,
-    rk=RKS.map(i=>[i,rkN(i)]),fm=FORMK.map(f=>[f,f]),at=Object.entries(ATKN),df=Object.entries(DEFN),au=[['','おまかせ']];
+    rk=RKS.map(i=>[i,rkN(i)]),fm=k=>`<div class="drow"><b>陣形</b><button data-act="mtf" data-k="${k}">${c[k]||'おまかせ'}　▾</button></div>`,at=Object.entries(ATKN),df=Object.entries(DEFN),au=[['','おまかせ']];
   return `<main class="wrap main fit alone"><section class="panel vfull dbg mtset"><div class="vhd"><h2>試合テスト</h2><span class="dnote">結果や能力はセーブに残りません</span><button class="ghost dclose" data-act="mtx">閉じる</button></div><div class="dbody">
-  <div class="tst2"><section><h3>自分のチーム</h3>${q?row('部員','sv',[[0,'テスト用'],[1,'セーブの部員']]):''}${c.sv&&q?'':row('強さ','r',rk)}${row('陣形','f',fm)}${row('攻撃','a',at)}${row('守備','d',df)}</section>
-  <section><h3>相手のチーム</h3>${row('強さ','q',rk)}${row('陣形','g',[...au,...fm])}${row('攻撃','b',[...au,...at])}${row('守備','e',[...au,...df])}</section></div>
+  <div class="tst2"><section><h3>自分のチーム</h3>${q?row('部員','sv',[[0,'テスト用'],[1,'セーブの部員']]):''}${c.sv&&q?'':row('強さ','r',rk)}${fm('f')}${row('攻撃','a',at)}${row('守備','d',df)}</section>
+  <section><h3>相手のチーム</h3>${row('強さ','q',rk)}${fm('g')}${row('攻撃','b',[...au,...at])}${row('守備','e',[...au,...df])}</section></div>
   ${row('始まる場面','s',TSCN)}<div class="tstf">${row('攻める側','t',[[0,'自分'],[1,'相手']])}${row('会場','vn',TVEN)}<button class="big" data-act="mtgo">試合を始める</button></div>
   </div></section></main>`;
 }
@@ -6554,7 +6578,8 @@ document.addEventListener('click',e=>{
   else if(a==='dtab'){S.dtab=b.dataset.v;S.dpg=0;render();}
   else if(a==='dpg'){S.dpg=(S.dpg||0)+(+b.dataset.v);render();}
   else if(a==='help'){showModal(VHELP[b.dataset.k]||'',[{t:'閉じる'}]);}
-  else if(a==='rot'||a==='rotb'){formL(a==='rot'?1:-1);save();render();}
+  else if(a==='rot'||a==='rotb'){formL(formN(S.form,a==='rot'?1:-1));save();render();}
+  else if(a==='frm'){const m=S.match,hb=m&&m.state==='break';formPick(hb?m.sides[0].form:S.form).then(f=>{if(!f||!S)return;if(hb){if(S.match===m)formA(m,f);}else formL(f);save();render();});}
   else if(a==='auto'){autoLineup();save();render();}
   else if(a==='srole'){const k=b.dataset.k,id=+b.dataset.v;S[k]=S[k]===id?null:id;if(S[k])toast(`${P(id).name}を${k==='ace'?'エース':'キャプテン'}にした`);save();render();}
   else if(a==='fsel'){fsel(b.dataset.k,+b.dataset.v);save();render();}
@@ -6569,7 +6594,7 @@ document.addEventListener('click',e=>{
     else if(a==='spdc'){const cur=m.speed||m.lspd||2,nx={1:2,2:4,4:8,8:1}[cur]||2;m.speed=nx;m.lspd=nx;if(S.au)AU.c.p=nx;render();}
     else if(a==='snd'){sndCycle();}
     else if(a==='camc'){const o=['tv','top','end'];S.cam=o[(o.indexOf(S.cam||'tv')+1)%3];if(G)G.snap=1;save();render();}
-    else if(a==='mrot'){formA(m,+b.dataset.v);save();render();}
+    else if(a==='mrot'){formA(m,formN(m.sides[0].form,+b.dataset.v));save();render();}
     else if(a==='mp'){const was=MP;MP=b.dataset.v&&MP!==b.dataset.v?b.dataset.v:null;TSEL=null;
       const lv=x=>x==='ord'||x==='opp'||x==='tac';if(lv(MP)&&!lv(was)){m.opz=m.speed;m.speed=0;}else if(lv(was)&&!lv(MP)&&m.opz){m.speed=m.opz;m.opz=0;}
       MSEL=null;S.sel=null;render();}
