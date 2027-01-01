@@ -4305,7 +4305,7 @@ const setEmo=(f,e)=>{const i=EMO[e]||0;if(f.emo===i)return;f.emo=i;f.fm.uniforms
 /* a phone may take the graphics chip away from the page (memory, another app). It is given back, or else everything is made anew */
 function glBack(){
   if(!G)return;
-  [...G.figs.flat(),G.ref,...(G.co||[]),G.po&&G.po.fig,G.pv&&G.pv.fig].forEach(f=>{const t=f&&f.fcv;if(t&&t.ff){const k=t.fkey;t.fkey=null;faceTex(t,t.ff,k);}});
+  [...G.figs.flat(),...(G.co||[]),G.po&&G.po.fig,G.pv&&G.pv.fig].forEach(f=>{const t=f&&f.fcv;if(t&&t.ff){const k=t.fkey;t.fkey=null;faceTex(t,t.ff,k);}});
   G.w=0;if(FPQ.size&&!fpOn){fpOn=true;fpRun();}
 }
 function glCheck(){
@@ -4657,7 +4657,6 @@ function init3D(){
     }
     const figs=[[],[]];
     for(let t=0;t<2;t++)for(let i=0;i<11;i++)figs[t].push(mkFig(t));
-    const ref=mkFig(0);figLook(ref,{sk:2,hc:0,hf:18,hb:0,ey:2,br:1,mo:0,ec:0,no:0,x:0},['#2b3140','#ffffff','#20232a','#20232a']);setEmo(ref,'n');
     const bt=txCanvas(512,256,(g,w,h)=>{/* a football: the twelve black patches of an icosahedron, their seams */
       const P=[[0,1],[0,-1]];for(let i=0;i<5;i++){P.push([i/5,.4472],[(i+.5)/5,-.4472]);}
       const V=P.map(([u,y])=>{const r=Math.sqrt(1-y*y),a=u*Math.PI*2;return [r*Math.cos(a),y,r*Math.sin(a)];}),im=g.createImageData(w,h),D=im.data;
@@ -4676,7 +4675,7 @@ function init3D(){
     {const ix=[];for(let i=0;i<TRN-1;i++){const q=i*2;ix.push(q,q+1,q+2,q+1,q+3,q+2);}tg_.setIndex(ix);}
     const trail=add(tg_,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,fog:false}),0,0,0);trail.frustumCulled=false;trail.H=[];
     const glow=mkPts(320);sc.add(glow.o);
-    G={BG,mkFig,uL,upx,hemi,sun,fill,trail,glow,shk:0,mood:0,r,sc,cam,figs,ref,goals,ball,bsh,ring,rings,sparks,ven:null,sbt:null,sbk:'',pos:new T.Vector3(0,9,18),look:new T.Vector3(),v:new T.Vector3(),fov:38,w:0,h:0,snap:1,shot:'',clk:0};
+    G={BG,mkFig,uL,upx,hemi,sun,fill,trail,glow,shk:0,mood:0,r,sc,cam,figs,goals,ball,bsh,ring,rings,sparks,ven:null,sbt:null,sbk:'',pos:new T.Vector3(0,9,18),look:new T.Vector3(),v:new T.Vector3(),fov:38,w:0,h:0,snap:1,shot:'',clk:0};
     return G;
   }catch(e){console.error(e);G=null;return null;}
 }
@@ -4870,12 +4869,6 @@ function coachMatch(m,s,bx,bz,d){
   else{const w=m.cel?m.cel.t:m.state==='over'?m.winner:-1;if(w===s){const q=.16*Math.sin(c*19)*bnc;P={...MGC,aL:-.02+q,aR:-.02+q};o.emo='joy';}else if(w>=0){P=SAD;o.emo='sad';}}
   drawCoach(s,s?m.sides[1].co:S.coach.face,x,z,yaw,P,o,d);
 }
-function drawRef(m,bx,bz,dt){
-  const f=G.ref,tx=cl(bx*.86-3.5,-HL+4,HL-4),tz=cl(bz*.7+7,-HW+3,HW-3);if(f.x==null||m.cut){f.x=tx;f.z=tz;}
-  const dx=tx-f.x,dz=tz-f.z,d=Math.hypot(dx,dz),v=Math.min(6.2,Math.max(0,d-1.2)*1.5);if(d>.01&&dt>0){f.x+=dx/d*Math.min(d,v*dt);f.z+=dz/d*Math.min(d,v*dt);}
-  f.sp+=(v-f.sp)*Math.min(1,dt*8);f.wk=sst((f.sp-.25)/.6);f.ph+=dt*(5+f.sp*2.1);const P=basePose({pos:'',id:-1,x:99,z:99,t:9},{state:'',ball:{}},f,f.wk*cl(.3+f.sp*.15,0,1));for(const k of PK)f.P[k]+=(P[k]-f.P[k])*Math.min(1,dt*20);
-  poseFig(f,f.P);f.g.visible=f.fcv.on===f.fcv.fkey;f.g.scale.setScalar(FSC);f.g.position.set(f.x,0,f.z);f.root.position.y=legH(f.P)+.035;f.yaw+=angD(f.sp>1.5?Math.atan2(dx,dz):Math.atan2(bx-f.x,bz-f.z),f.yaw)*Math.min(1,dt*8);f.g.rotation.y=f.yaw;
-}
 /* a change of scene: the picture as it stands is laid over the next one and fades (G.ds: 1 to 0) */
 function melt(m){
   const d=document.getElementById('dis'),c=G.r.domElement;if(!d||RMQ.matches||m.speed>4||!c.width)return;
@@ -4888,7 +4881,7 @@ function draw3D(m,rdt,sdt){
   glUse('match');if(G.w!==w||G.h!==h){G.w=w;G.h=h;G.r.setSize(w,h,false);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();}
   if(m.cut&&!G.snap)melt(m);
   else if(G.ds>0){const d=document.getElementById('dis');G.ds-=rdt/(m.speed>1?.4:.75);if(d){d.style.opacity=cl(G.ds,0,1)**1.5;d.hidden=G.ds<=0;}}
-  venue(m);G.ref.g.visible=true;
+  venue(m);
   const al=m.state==='play'?Math.min(1,Math.max(0,acc/DT)):1,ip=(o,c)=>o===undefined||o===null?c:o+(c-o)*al;
   const b=m.ball,bx=ip(b.ox,b.x),by=ip(b.oy,b.y),bz=ip(b.oz,b.z),snap=m.cut;
   /* after the match the winners go on celebrating */
@@ -4932,7 +4925,7 @@ function draw3D(m,rdt,sdt){
       f.sh.scale.setScalar(1/(1+(ay+fly)*.6));f.sh.position.y=.02;
     });
   });
-  [0,1].forEach(s=>coachMatch(m,s,bx,bz,ldt));drawRef(m,bx,bz,m.state==='play'?sdt:0);
+  [0,1].forEach(s=>coachMatch(m,s,bx,bz,ldt));
   const byy=by+BR*(VBS-1);G.ball.visible=G.bsh.visible=true;G.ball.position.set(bx,byy,bz);G.bsh.position.set(bx,.025,bz);G.bsh.scale.setScalar(1/(1+by*.25));
   if(G.bpx!==undefined&&sdt>0&&!snap){G.ball.rotation.z-=(bx-G.bpx)*4;G.ball.rotation.x+=(bz-G.bpz)*4;}G.bpx=bx;G.bpz=bz;
   const ow=owner(m),ta=ow||(m.rs?findA(m,m.rs.t,m.rs.id):m.touch?findA(m,m.touch[0],m.touch[1]):null),live=m.state==='play'&&!m.cel&&!m.pks&&!m.stp&&!(m.rs&&m.rs.o>0);
@@ -4981,7 +4974,7 @@ function draw3D(m,rdt,sdt){
   /* what stands between the camera and the pitch is left out */
   {const V=G.ven,c=G.cam.position;V.sd[0].visible=c.x>-HL-2;V.sd[1].visible=c.x<HL+2;V.front.visible=c.z<HW+2.5;V.roof.visible=c.y<V.roofY;}
   /* nor somebody right in front of it, when it is close to the one who scored */
-  if(shot==='close'){const c=G.cam.position,h=findA(m,m.cel.t,m.cel.id);[...G.figs.flat().filter(f=>f.who!==h.t+':'+h.id+':'+h.pos),G.ref].forEach(f=>{if(Math.hypot(f.g.position.x-c.x,f.g.position.z-c.z)<5)f.g.visible=false;});}
+  if(shot==='close'){const c=G.cam.position,h=findA(m,m.cel.t,m.cel.id);G.figs.flat().filter(f=>f.who!==h.t+':'+h.id+':'+h.pos).forEach(f=>{if(Math.hypot(f.g.position.x-c.x,f.g.position.z-c.z)<5)f.g.visible=false;});}
   G.glow.px.value=h*G.r.getPixelRatio()/(2*Math.tan(G.cam.fov*Math.PI/360));
   G.upx.value=2*Math.tan(G.cam.fov*Math.PI/360)/h*.5;
   G.r.render(G.sc,G.cam);
@@ -5205,7 +5198,7 @@ const GYP=2.8,GYF=1/31,GY={t:20,acc:0,el:null,on:false,see:0,z:0};
 /* who has the renderer now: the match, the look editor (look) or the practice (gym) */
 function glUse(k){
   if(G.use===k)return;const gy=k==='gym',o=!gy;G.use=k;G.w=0;G.sbk='';G.snap=1;
-  G.ref.g.visible=G.trail.visible=G.glow.o.visible=o;if(!G.gyg)G.gyg=gyProps();G.gyg.visible=gy;G.goals.forEach(g=>{g.sw=0;g.net.scale.set(1,1,1);});G.ring.visible=false;[...G.rings,...G.sparks].forEach(q=>{q.life=0;q.material.opacity=0;});
+  G.trail.visible=G.glow.o.visible=o;if(!G.gyg)G.gyg=gyProps();G.gyg.visible=gy;G.goals.forEach(g=>{g.sw=0;g.net.scale.set(1,1,1);});G.ring.visible=false;[...G.rings,...G.sparks].forEach(q=>{q.life=0;q.material.opacity=0;});
   if(gy&&G.co&&G.co[1])G.co[1].g.visible=false;G.gyb=G.gyb||[...Array(GYB+6)].map(()=>[G.ball,G.bsh].map(q=>{const c=q.clone();c.scale.setScalar(GYV/VBS);G.sc.add(c);return c;}));G.gyb.forEach(q=>q.forEach(c=>{c.visible=false;}));G.ball.visible=G.bsh.visible=o;
 }
 /* the place at time t on a way of [t, x, z] */
