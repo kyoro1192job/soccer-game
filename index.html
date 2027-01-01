@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="サッカー部監督">
-<script>window.GVER='1/2 01:27';(()=>{
-const V='0d846b1701';let touched=false,found='',ready='',at=0,bar=null,later='';
+<script>window.GVER='1/2 03:43';(()=>{
+const V='8a10bff87c';let touched=false,found='',ready='',at=0,bar=null,later='';
 addEventListener('pointerdown',()=>{touched=true;},true);addEventListener('keydown',()=>{touched=true;},true);
 const mem=(k,v)=>{try{if(v!==undefined)sessionStorage.setItem(k,v);return sessionStorage.getItem(k);}catch(e){return null;}};
 /* the new page goes into the browser's store first, so the reload shows it; a server that still hands out the old one is asked again later */
@@ -144,7 +144,6 @@ nav.bn button.on{background:var(--yl);color:var(--ink)}
 .gr{background:var(--tl);color:#fff;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800}
 .pos{font-size:13px;color:var(--mut);font-weight:700}
 .ph .rk{margin-left:auto}
-.meta{font-size:13px;color:var(--mut);margin:6px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .bar{display:inline-block;width:60px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle}
 .bar i{display:block;height:100%;background:#43aa8b}
 
@@ -849,23 +848,24 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 /* ---------- a player's numbers: the same rows everywhere (statRows) ---------- */
 .srs{display:grid;gap:3px}
 .sr{display:grid;grid-template-columns:5em minmax(0,1fr) 20px 1.9em;gap:0 6px;align-items:center;font-size:12px;line-height:1.35;border-radius:6px;padding:0 4px}
-.srs.x .sr{grid-template-columns:5em minmax(0,1fr) 20px 1.9em 2.9em}
 .sr>span{white-space:nowrap;font-weight:700}.sr .rk,.nv .rk{min-width:20px;padding:0 3px;font-size:12px;line-height:1.35;border-radius:5px}
 .sr em{font-style:normal;font-weight:800;font-size:14px;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums}
 .sr>small{font-size:11px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}.sr>small.bon{color:var(--or2);font-weight:800}
 .sbr{display:block;height:9px;border-radius:5px;background:var(--line);overflow:hidden}.sbr>i{display:block;height:100%;border-radius:5px}
-.sr.fo{background:color-mix(in srgb,var(--or) 26%,transparent)}
 .nv{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.nv em{font-style:normal;font-weight:800}
 /* aptitudes: seven cells in a row, the position above its rank */
 .apts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:5px 0;text-align:center}
 .apts .ap{display:grid;font-style:normal;border-radius:6px;overflow:hidden}.apts .ap.hl{outline:2px solid var(--yl);outline-offset:1px}
 .apts .fr{font-size:10px;line-height:1.35;padding:0;border-radius:0}.apts .rk{display:block;min-width:0;padding:0;font-size:12px;line-height:1.35;border-radius:0}
 /* the details of one player */
-.tdet .ph{flex-wrap:nowrap;gap:8px}.tdet .ph .pn{flex:1;min-width:0}.tdet .pn b{display:block;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdet .pn small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.skc.gen{background:var(--yl);color:#231a00}
-.tdet .ph .ov{display:grid;justify-items:center;line-height:1.1;border-radius:10px;padding:3px 10px;margin:0}.ov small{font-size:10px;font-weight:700}.ov b{font-size:19px!important}
-.tdet .meta{margin:5px 0;font-size:12px;gap:3px 9px}.tdet .srs{margin-top:5px}
-.tdet .skr{margin:0;min-height:17px}.tdet .skc,.pd2 .skc{font-size:11px;line-height:1.45;padding:0 6px}
-.lkb{min-height:0;padding:2px 8px;font-size:11px;flex:none;margin:0 0 0 auto}.tside .hpb{width:32px}.tside .meta{gap:3px 6px}.tside .meta>span{white-space:nowrap}
+.skc.gen{background:var(--yl);color:#231a00}
+.tdet{display:grid;gap:7px}.tdet .ph{flex-wrap:nowrap;gap:8px}.phn{flex:1;min-width:0;display:grid;gap:4px;line-height:1.1}.phn>b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phn>small{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}.phn :is(.fr,.lhd,.gen){font-size:11px;padding:0 4px;line-height:1.4}
+.ova{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 5px;border-radius:3px;padding:3px 8px;line-height:1;text-align:center}.ova small{grid-column:1/-1;font-size:10px;font-weight:700}.ova b{font-size:20px}.ova em{font-style:normal;font-weight:800;font-size:15px}
+.dsm{display:grid;grid-template-columns:repeat(4,auto);gap:4px;border-block:2px solid var(--line);padding:4px 0}.dsm.al{grid-template-columns:repeat(3,1fr)}.dsm>span{padding:1px 3px;display:grid;gap:2px;justify-items:center;align-content:space-between;line-height:1.15;white-space:nowrap}.dsm small{font-size:10px;color:var(--mut)}.dsm b{font-size:12px}.dsm .hpb{margin-bottom:3px}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}.sta{display:grid;grid-template-columns:minmax(0,1fr) 20px 31px;align-items:center;gap:3px 3px;line-height:1;padding:2px 4px;border-radius:3px}.sta.fo{background:#fff0b3}.sta>span{font-size:12px;letter-spacing:-.03em;font-weight:700;white-space:nowrap}.sta .rk{min-width:0;padding:0;font-size:13px;line-height:17px;border-radius:3px}.sta em{font-style:normal;font-weight:800;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}.sta .sbr{grid-column:1/3}.sta small{font-size:10px;text-align:right;color:var(--mut)}.sta small.bon{color:var(--or2);font-weight:800}.sta .sbr:last-child{grid-column:1/-1}
+.tdet .apts{margin:0}.dl2{display:grid;grid-template-columns:1fr auto;gap:2px;align-items:center}.dl2>small{font-size:11px;font-weight:700;color:var(--mut)}.dsk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px 4px}.dsk i{font-style:normal;font-size:12px;color:var(--mut)}
+.tdet .skc,.pd2 .skc{font-size:11px;line-height:1.45;padding:0 6px}
+.lkb{min-height:0;padding:2px 8px;font-size:11px;white-space:nowrap}
 .pdo{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:12px;margin:3px 0}
 .pd2 .skr{margin:0}
 
@@ -873,7 +873,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 .frs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.frs i{display:block;font-style:normal;text-align:center;min-width:0}.frs i>small{display:block;font-size:9.5px;line-height:1.2;color:var(--mut);white-space:nowrap;letter-spacing:-.06em}.frs .rk{display:block;min-width:0;padding:0;font-size:12px;line-height:1.35;border-radius:5px}.frs .rk em{font-style:normal;margin-left:4px;font-size:13px}
 
 
-@media(orientation:landscape) and (max-height:600px){.tdet .ph .fw,.tdet .ph .fw .face{width:38px;height:38px}.tdet .meta{margin:3px 0}.tdet .apts{margin:4px 0}.tdet .srs{gap:1px;margin-top:3px}.ord .pd2 .srs{gap:0}.ord .pd2 .sr{font-size:11px;line-height:1.3;gap:0 5px;padding:0 2px}.ord .pd2 .sr em{font-size:12px}.ord .pd2 .sr .rk{font-size:11px;line-height:1.25}.pbox .row{margin-top:-30px}.box.scq{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px;max-height:calc(var(--vh) - 8px)}.scq h2{font-size:17px;margin:0}.scq .hint{margin:1px 0 5px;font-size:12px}.scq .row{grid-area:1/2/3/3;margin:0}.scq .row button{padding-block:6px;font-size:14px}.box.fresh{max-height:calc(var(--vh) - 8px)}.ord .pd2 .apts{margin:3px 0}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}body.au .tdet{zoom:.9}}
+@media(orientation:landscape) and (max-height:600px){.tdet .ph .fw,.tdet .ph .fw .face{width:38px;height:38px}.tdet{gap:5px}.phn{gap:2px}.tdet .skc{font-size:10px;line-height:1.4}.ord .pd2 .srs{gap:0}.ord .pd2 .sr{font-size:11px;line-height:1.3;gap:0 5px;padding:0 2px}.ord .pd2 .sr em{font-size:12px}.ord .pd2 .sr .rk{font-size:11px;line-height:1.25}.pbox .row{margin-top:4px}.pbox .row .big{min-height:0;padding:5px 20px;font-size:15px}.box.scq{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px;max-height:calc(var(--vh) - 8px)}.scq h2{font-size:17px;margin:0}.scq .hint{margin:1px 0 5px;font-size:12px}.scq .row{grid-area:1/2/3/3;margin:0}.scq .row button{padding-block:6px;font-size:14px}.box.fresh{max-height:calc(var(--vh) - 8px)}.ord .pd2 .apts{margin:3px 0}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}body.au .tdet{zoom:.9}}
 /* thicker outlines take room from the text inside */
 .prq .row .pfx{padding-block:0;line-height:1}
 /* the choice of the prefecture the school moves to */
@@ -883,7 +883,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:portrait){.box.mvq{padding:12px}.mvq .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}.mvq .row button{min-height:40px;margin:0;padding:2px 0;font-size:14px;line-height:1.15}.mvq .pfb{background:#e4ebe0;border-radius:3px}.mvq .pfb small{display:block;margin:0}.mvq .row .pfx{grid-column:-4/-1}}
 @media(orientation:landscape) and (max-height:600px){.tf2 input,.tf2 .pkb{padding:0 6px}}
 /* soccer: the whole squad on one screen, names of the abilities in full */
-.sr{grid-template-columns:7.6em minmax(0,1fr) 20px 1.9em;border-radius:3px}.srs.x .sr{grid-template-columns:7.6em minmax(0,1fr) 20px 1.9em 2.9em}.sr .rk,.nv .rk,.frs .rk{border-radius:3px}.sbr,.sbr>i{border-radius:3px}.sr.fo{background:#fff0b3}
+.sr{grid-template-columns:7.6em minmax(0,1fr) 20px 1.9em;border-radius:3px}.sr .rk,.nv .rk,.frs .rk{border-radius:3px}.sbr,.sbr>i{border-radius:3px}
 .pd2 .sr{grid-template-columns:6.1em minmax(0,1fr) 20px 1.9em}.pd2 .sr .sic{display:none}
 .ptile.on{border-color:var(--ink);background:#fff0b3;box-shadow:none}
 @media(orientation:landscape){.ptg{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 5px;padding-inline:4px}.ptg:has(.ptile:nth-child(25)){grid-template-columns:repeat(7,minmax(0,1fr))}.ptile .fp .md{left:-15px}}
@@ -929,6 +929,10 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:portrait){.frt{padding:5px 5px}.frg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tfin{position:relative}.gver{position:absolute;right:0;top:0;color:var(--mut);font-size:11px;line-height:24px;pointer-events:none}
 .pkg button.rc{position:relative;box-shadow:inset 0 0 0 2px var(--or)}.pkg em{position:absolute;right:4px;top:-8px;background:var(--or);color:#fff;font-style:normal;font-weight:800;font-size:10px;line-height:1;padding:3px 4px;border-radius:3px}.pkh button{white-space:nowrap;flex:none}@media(orientation:portrait){.pkh h2{font-size:17px}.pk3{gap:8px 4px}.fpn{display:grid}.fpr .pkb{width:8.6em}}@media(orientation:landscape) and (max-width:740px){.fpr .pkb{letter-spacing:-.08em;padding-right:15px!important}.fpr .pkb::after{right:3px}}
+.scr.on{background:#fff0b3}.scs .sic{margin-right:1px}
+@media(orientation:landscape){.tside .sta{grid-template-columns:minmax(0,1fr) 18px 27px;gap:3px 2px;padding:2px}.tside .sta>span{font-size:11.5px;letter-spacing:-.07em}.tside .sta .sic{margin-right:1px}.tside .sta em{font-size:15px;letter-spacing:-.04em}.tside .sta small{font-size:9.5px;letter-spacing:-.05em}}
+@media(orientation:landscape) and (max-width:740px){.scs .sic{width:1em;height:1em;margin:0}.scs small{letter-spacing:-.13em!important}}
+@media(orientation:landscape) and (max-height:340px){.tdet{gap:3px}.tdet .ph .fw,.tdet .ph .fw .face{width:28px;height:28px}.phn{gap:0}.phn>b{font-size:15px}.ova small{display:none}.dsm{padding:2px 0}.dsm>span{gap:0}.sta{padding:1px 4px;gap:1px 3px}.stg{gap:1px 4px}.sta .rk{line-height:15px}.sta em{font-size:14px}.sta .sbr{height:4px}.dl2{gap:1px}.tdet .lkb{padding:1px 8px}}
 </style>
 </head>
 <body>
@@ -1026,7 +1030,6 @@ const motUp=(p,n=1)=>{const o=motOf(p);p.mot=cl(o+n,0,3);return p.mot!==o;};
 const motDn=(p,n=1)=>{const o=motOf(p);if(o<=0||has('amulet')&&rnd()<.5)return false;p.mot=cl(o-n,0,3);return p.mot!==o;};
 /* the line under a name where one player is picked to raise his motivation */
 const motLine=p=>`${slotOf(p).s} ${mood(p)} モチベ <b>${MOTN[motOf(p)]}</b>`;
-const motTag=p=>`<span class="mot m${motOf(p)}">モチベ ${MOTN[motOf(p)]}</span>`;
 const ARW=['↓','↘','→','↗','↑'];
 const ovrAs=(p,pos)=>p?Math.round(STK.reduce((t,k)=>t+p[k]*(W[pos][k]||0),0)):0;
 const ovr=p=>ovrAs(p,p.pos);
@@ -1952,7 +1955,7 @@ function scPref(i){const sp=scPool();if(!sp.pf[i])sp.pf[i]=Array.from({length:SC
 const scOk=(y=S.year)=>S.scp&&S.scp.y===y?Object.values(S.scp.pf).flat().filter(p=>p.st==='ok'):[];
 const aRK=v=>`<b class="rk r${aptR(v)}">${aptR(v)}</b>`;
 /* a prospect, one row of the list (the list scrolls): face, name, stats, aptitudes, overall, then the ask button or the result so far */
-const scRow=(p,i)=>`<div class="scr"><span class="scf"><span class="fr ${p.pos}">${PL(p.pos)}</span><span class="fw">${face(p,46)}</span></span><div class="sci"><div class="scn"><b>${esc(p.name)}</b>${p.gen?'<b class="gen">天才</b>':''}${p.lh?'<b class="lhd">左利き</b>':''}<small>${p.h}cm・${PERS[p.per].n}</small><span class="sco">総合 ${NV(ovr(p))}</span></div><div class="scs">${STK.map(k=>`<span><small>${STN[k]}</small>${NV(p[k])}</span>`).join('')}</div><div class="sca">${APTO.map(k=>`<span><span class="fr ${k}">${PL(k)}</span>${aRK(apt(p,k))}</span>`).join('')}</div></div>${p.st==='ok'?'<em class="scok">入部の約束</em>':`<button class="big scb" data-act="mb" data-i="${i}">${p.st==='ng'?'再挑戦':'声をかける'}<small>成功率 ${Math.round(scRate(p)*100)}%</small></button>`}</div>`;
+const scRow=(p,i)=>`<div class="scr${p.st==='ok'?' on':''}"><span class="scf"><span class="fr ${p.pos}">${PL(p.pos)}</span><span class="fw">${face(p,46)}</span></span><div class="sci"><div class="scn"><b>${esc(p.name)}</b>${p.gen?'<b class="gen">天才</b>':''}${p.lh?'<b class="lhd">左利き</b>':''}<small>${p.h}cm・${PERS[p.per].n}</small><span class="sco">総合 ${NV(ovr(p))}</span></div><div class="scs">${STK.map(k=>`<span><small>${SICO[k]}${STN[k]}</small>${NV(p[k])}</span>`).join('')}</div><div class="sca">${APTO.map(k=>`<span><span class="fr ${k}">${PL(k)}</span>${aRK(apt(p,k))}</span>`).join('')}</div></div>${p.st==='ok'?'<em class="scok">入部の約束</em>':`<button class="big scb" data-act="mb" data-i="${i}">${p.st==='ng'?'再挑戦':'声をかける'}<small>成功率 ${Math.round(scRate(p)*100)}%</small></button>`}</div>`;
 /* by home position, the better one first */
 const scSort=ps=>ps.map((p,i)=>[p,i]).sort(([a],[b])=>POSO.indexOf(a.pos)-POSO.indexOf(b.pos)||ovr(b)-ovr(a));
 /* returns null when no prefecture was chosen (the right is kept), else true/false/'' (asked and won / lost / asked no one) */
@@ -5395,7 +5398,7 @@ function homeView(){
   return `<main class="wrap main home">${schedView()}${d.t==='m'?matchPanel():deckPanel()}</main>`;
 }
 /* the six abilities as rows: name, bar (0 to 100, in the colour of the rank), rank, number. x: also how fast it grows (our team screen) */
-function statRows(p,x){return `<div class="srs${x?' x':''}">${STK.map(k=>{const v=p[k],r=rank(v),rt=x?rateOf(p,k):0;return `<div class="sr${x&&p.fo===k?' fo':''}"><span>${SICO[k]}${STN[k]}</span><i class="sbr"><i class="r${r}" style="width:${v}%"></i></i><b class="rk r${r}">${r}</b><em>${v}</em>${x?`<small class="${PERS[p.per].k===k||p.fo===k?'bon':''}">×${rt.toFixed(2)}</small>`:''}</div>`;}).join('')}</div>`;}
+function statRows(p){return `<div class="srs">${STK.map(k=>{const v=p[k],r=rank(v);return `<div class="sr"><span>${SICO[k]}${STN[k]}</span><i class="sbr"><i class="r${r}" style="width:${v}%"></i></i><b class="rk r${r}">${r}</b><em>${v}</em></div>`;}).join('')}</div>`;}
 const VHELP={
  team:'<h2>部員について</h2><p>能力の下のバーは能力の数値（最大100）、×の数字は経験値の伸び率です。黄色の部分は練習指示の能力。一覧で上に緑の線がある部員は先発、下の点は特殊能力です。</p><p>能力は練習カードで得た経験値でレベルが上がります（レベルが高いほど次に必要な経験値が増加）。</p><p>毎月のはじめに決める「練習指示」で伸ばしたい能力を1つ選ぶと、その能力の伸び率が+50%になり、代わりに適性を上げたいポジションを選ぶと練習するたびにその適性が少しずつ上がり、練習カードに参加するたびにその能力にも経験値が入ります。「おすすめ」は、今のポジション（控えは得意ポジション）で総合値がいちばん上がりやすいものです。</p><p>能力の横棒は0〜100の高さで、色はランク（G〜S）と同じです。右の「×」は経験値の伸び率で、性格に合った能力は+20%、練習指示した能力は+50%、天才は全能力+50%、調子で±10〜20%、体力が2未満だと半分になります。</p><p>特殊能力は1人5つまで。試合で活躍するとまれに覚え、ショップの秘伝書でも覚えさせられます。名前にカーソルを合わせると効果が出ます。</p><p>「適性」はポジションごとの向き不向き（G〜S）。入部したときのポジションの適性は必ずS。適性が低いポジションで出ると、試合での全能力が下がります（A -3%、B -6%、C -10%、D -15%、E -20%、F -25%、G -30%）。</p>',
  deck:'<h2>デッキについて</h2><p>練習日は毎ターン山札から手札を引き（学校ランクが上がるほど枚数が増えます）、エネルギー3を使ってカードを出します。使ったカードと残った手札は捨札へ。山札が尽きたら捨札を混ぜて山札に戻します。</p><p>カードは試合の勝利・毎月の選択・イベント・ショップで手に入ります。レリックは持っているだけで効果が続きます。</p>',
@@ -5406,12 +5409,12 @@ const helpBtn=k=>`<button class="qbtn" data-act="help" data-k="${k}" aria-label=
 const foName=p=>p.fo?STN[p.fo]:p.fap?`${PL(p.fap)}適性`:'おまかせ';
 /* al: he has left the club (S.alu), as he was then */
 function playerDetail(p,ctl,al){
-  const o=ovr(p),sl=al?null:slotOf(p);
-  return `<div class="tdet"><div class="ph"><span class="fw">${face(p,52)}</span><span class="pn"><b>${esc(p.name)}</b><small>${al?`${al.y}年目の3年生・${POS[p.pos]}`:`${p.grade}年・${XI().includes(p.id)?`${sl.s} 先発`:sl.l}`}</small></span><span class="ov r${rank(o)}"><small>総合</small><b>${rank(o)} ${o}</b></span></div>
-   ${al?al.c||al.e?`<div class="meta">${al.c?'<span><b>キャプテン</b></span>':''}${al.e?'<span><b>エース</b></span>':''}</div>`:'':`<div class="meta">${motTag(p)}<span>体力 ${hpBar(p)} ${p.hp}/${HPMAX}</span><span>指示 <b class="bon">${foName(p)}</b></span></div>`}
-   ${statRows(p,al?0:1)}${aptRow(p,p.fap||p.pos)}
-   <div class="skr">${p.gen?'<span class="skc gen" title="全能力の経験値+50%">天才</span>':''}${p.lh?'<span class="lhd">左利き</span>':''}${(p.sk||[]).map(skillChip).join('')||'<small>特殊能力なし</small>'}</div>
-   <div class="meta"><span>${p.h}cm</span><span title="性格">${PERS[p.per].n}${al?'':`（${STN[PERS[p.per].k]}+20%）`}</span>${ctl?`<button class="ghost lkb" data-act="lko" data-id="${p.id}" aria-label="見た目を変える">見た目</button>`:''}</div></div>`;
+  const o=ovr(p),sl=al?{k:p.pos,s:PL(p.pos)}:slotOf(p),sk=p.sk||[],it=(h,b,c='')=>`<span><small>${h}</small><b${c}>${b}</b></span>`;
+  return `<div class="tdet"><div class="ph"><span class="fw">${face(p,52)}</span><div class="phn"><b>${esc(p.name)}</b><small><span class="fr ${sl.k}">${sl.s}</span>${al?'':`${p.grade}年・`}${p.h}cm${p.lh?'<span class="lhd">左利き</span>':''}${p.gen?'<span class="gen" title="全能力の経験値+50%">天才</span>':''}</small></div><span class="ova r${rank(o)}"><small>総合</small><b>${rank(o)}</b><em>${o}</em></span></div>
+   <div class="dsm${al?' al':''}">${al?it('3年生の年',`${al.y}年目`)+it('役割',[al.c&&'キャプテン',al.e&&'エース'].filter(Boolean).join('・')||'なし')+it('性格',PERS[p.per].n):it('モチベ',MOTN[motOf(p)],` class="mot m${motOf(p)}"`)+`<span><small>体力 ${p.hp}/${HPMAX}</small>${hpBar(p)}</span>`+it('練習指示',foName(p))+it(`性格 ${PERS[p.per].n}`,`${STN[PERS[p.per].k]}+20%`)}</div>
+   <div class="stg">${STK.map(k=>{const v=p[k],g=rank(v);return `<div class="sta${!al&&p.fo===k?' fo':''}"><span>${SICO[k]}${STN[k]}</span><b class="rk r${g}">${g}</b><em>${v}</em><i class="sbr"><i class="r${g}" style="width:${v}%"></i></i>${al?'':`<small class="${PERS[p.per].k===k||p.fo===k?'bon':''}">×${rateOf(p,k).toFixed(2)}</small>`}</div>`;}).join('')}</div>
+   ${aptRow(p,p.fap||p.pos)}
+   <div class="dl2"><small>特殊能力 ${sk.length}/${SKMAX}</small>${ctl?`<button class="ghost lkb" data-act="lko" data-id="${p.id}">見た目を変える</button>`:''}<div class="dsk">${sk.map(skillChip).join('')||'<i>特殊能力なし</i>'}</div></div></div>`;
 }
 /* ---------- the look editor: hair, eyebrows and eyes of one of our players or of the manager (m), with the 3D figure of the match next to it.
    LK: {p whose looks, m, k the colour of the shirt, f the face being edited, f0 as it was, tab, yaw/ty the figure's turn} */
@@ -5830,8 +5833,8 @@ function recView(){
 function matchOrder(m,t=0){
   const A=m.sides[t],opp=t===1,Q=opp?[]:(A.q||[]),pOf=a=>opp?a.pl:P(a.id),L=allA(A),bar=a=>a.hm?`<i class="fhp"><i style="width:${hpPct(a)}%;background:${hpCol(hpPct(a))}"></i></i>`:'';
   const chips=L.map((a,i)=>{const p=pOf(a),r=a.pos,ov=p?effAs(p,r):0,[x,y]=slotXY(A.form,i);
-    return `<button class="fc${MSEL&&MSEL.k==='c'&&MSEL.v===i?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.i===i)?' qd':''}" style="left:${x}%;top:${y}%" data-act="msel" data-k="c" data-v="${i}" aria-label="${POS[r]} ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,34,a.t,r)}${roleB(a.id,A.ace,A.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;}).join('');
-  const tiles=A.bench.map(a=>{const p=pOf(a),ov=p?ovr(p):0;return `<button class="sbt${MSEL&&MSEL.k==='b'&&MSEL.v===a.id?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.id===a.id)?' qd':''}" data-act="msel" data-k="b" data-v="${a.id}" aria-label="控え ${esc(a.sn)}"><span class="fp">${face(a,40,a.t,a.pos)}${roleB(a.id,A.ace,A.capt)}<span class="fr ${a.pos}">${PL(a.pos)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;}).join('');
+    return `<button class="fc${MSEL&&MSEL.k==='c'&&MSEL.v===i?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.i===i)?' qd':''}" style="left:${x}%;top:${y}%" data-act="msel" data-k="c" data-v="${i}" aria-label="${POS[r]} ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,34,a.t,r)}${p?moodX(p):''}${roleB(a.id,A.ace,A.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;}).join('');
+  const tiles=A.bench.map(a=>{const p=pOf(a),ov=p?ovr(p):0;return `<button class="sbt${MSEL&&MSEL.k==='b'&&MSEL.v===a.id?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.id===a.id)?' qd':''}" data-act="msel" data-k="b" data-v="${a.id}" aria-label="控え ${esc(a.sn)}"><span class="fp">${face(a,40,a.t,a.pos)}${p?moodX(p):''}${roleB(a.id,A.ace,A.capt)}<span class="fr ${a.pos}">${PL(a.pos)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;}).join('');
   const pre=m.state==='pre',brk=m.state==='break',left=pre?'':`交代 あと${A.subs-Q.length}回`,
     wt=Q.map(q=>`${esc((L[q.i]||{}).sn||'')}→${esc((A.bench.find(b=>b.id===q.id)||{}).sn||'')}`).join('、');
   const sa=MSEL?(MSEL.k==='c'?L[MSEL.v]:A.bench.find(a=>a.id===MSEL.v)):null,sp=sa&&pOf(sa);
