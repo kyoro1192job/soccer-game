@@ -3305,6 +3305,8 @@ function crossB(m,p,bx,ck){
 /* ---------- shots: what comes of it is settled when the ball leaves the foot ---------- */
 /* SH.on: on target, .g: of those a goal, .blk: thrown in the way; each for equal abilities, k: per metre from the goal. Of the saves SH.hold are held, SH.ck go behind */
 const SH={on:.72,onk:.0125,ond:170,g:.61,gk:.0155,gd:74,blk:.3,blkd:170,hold:.52,ck:.7,head:-.08,pk:.76,pkd:240,fk:-.17};
+/* a miss: metres past the post or over the bar. At least min (the ball is drawn big), then on average a + b per metre from the goal, max at most */
+const MISS={min:.62,a:.3,b:.035,max:3.2};
 function shoot(m,p,kind,o={}){
   const t=p.t,D=m.pks?1:dirT(t),T=m.sides[t],O=m.sides[1-t],g=O.gk,gx=D*HL,b=m.ball,gd=Math.hypot(gx-b.x,b.z),l=laneOf(t,p.z),pk=kind==='pk';
   const hd=kind==='hed',fk=kind==='fk',
@@ -3320,12 +3322,15 @@ function shoot(m,p,kind,o={}){
   const sd=rnd()<.5?-1:1,sp=hd?14:pk?19:fk?16.5:19+cl(p.e.pow,0,100)*.07,fr=cl(Math.abs(g.x-b.x)/Math.max(1,Math.abs(gx-b.x)),.2,1);let to;/* fr: how far on the way to the goal the keeper stands; the further out, the less he has to go aside */
   if(res==='goal'){const s=g.z>.35?-1:g.z<-.35?1:sd;to={x:gx+D*.25,y:.25+rnd()*2.6,z:s*GHW*(.48+rnd()*.42)};}
   else if(res==='save')to={x:gx-D*cl(Math.abs(gx-g.x)+.3,.6,Math.max(.7,gd*.6)),y:.3+rnd()*2.1,z:cl(g.z+sd*rnd()*3.1*fr,-GHW*.8,GHW*.8)};
-  else if(res==='wide')to=gd>13&&rnd()<.55?{x:gx+D*.3,y:GHH+.8+rnd()*2,z:(rnd()*2-1)*GHW}:{x:gx+D*.3,y:.3+rnd()*2.6,z:sd*(GHW+.9+rnd()*3.4)};
+  else if(res==='wide'){/* he aims inside the posts and is a little off: mostly a near miss, further off from far out. From an angle more often past the far post */
+    const of=MISS.min+Math.min(MISS.max,-Math.log(1-rnd())*(MISS.a+gd*MISS.b)),s=Math.abs(b.z)>3?(rnd()<.62?-1:1)*Math.sign(b.z):sd;
+    to=gd>(hd?4:7)&&rnd()<cl(.12+gd*.022,.25,.55)?{x:gx+D*.3,y:GHH+of,z:s*GHW*rnd()*.85}:{x:gx+D*.3,y:.3+rnd()*2.6,z:s*(GHW+of)};}
   else to={x:bk.x,y:.7,z:bk.z};
   const d=Math.hypot(to.x-b.x,to.z-b.z);if(to.y<GHH)to.y=Math.min(to.y,Math.max(.3,b.y)+d*.3);/* no steep shots from close in */
   const big=res==='goal'||res==='save'&&gd<17;
-  if(!hd)kact(m,p,.7,{pw:1,sh:1},to.x,to.z);
-  kick(m,p,'shot',to,d/sp,{air:1,s:'hit',v:hd?.6:1,f:{res,kind,gd,v,gv,cv:hd?0:(rnd()<.5?-1:1)*cl((gd-8)*.07,.1,fk?1.6:1.1)*(.5+rnd()*.5),bk:bk&&res==='block'?bk.id:null,slow:big&&!SKIP?1:0,pk:pk?1:0}});
+  const ms=res==='wide',az=ms?cl(to.z,-GHW*.8,GHW*.8):to.z;/* az: where he means to put it */
+  if(!hd)kact(m,p,.7,{pw:1,sh:1},to.x,az);
+  kick(m,p,'shot',to,d/sp,{air:1,s:'hit',v:hd?.6:1,f:{res,kind,gd,v,gv,cv:hd?0:ms?(to.z>0?-D:D)*Math.min(Math.abs(to.z-az)/4,gd*.045):(rnd()<.5?-1:1)*cl((gd-8)*.07,.1,fk?1.6:1.1)*(.5+rnd()*.5),bk:bk&&res==='block'?bk.id:null,slow:big&&!SKIP?1:0,pk:pk?1:0}});
   if(!pk)clearW(m,b.fl,p,Math.min(1.7,gd*.07),b.fl.cv);
   /* the keeper throws himself: where the ball goes, or on a penalty now and then to the wrong side */
   if(res!=='block'){const wr=pk&&res==='goal'&&rnd()<.6?-1:1,zg=res==='goal'&&!pk?b.z+(to.z-b.z)*fr:to.z*wr,z=cl(zg,-GHW*.86,GHW*.86)-(res==='goal'?Math.sign(pk?zg:zg-g.z||1)*1.3:0),T=b.fl.T,dz=z-g.z;
@@ -3349,7 +3354,7 @@ function shotEnd(m,f){
   }
   if(f.res==='block'){const q=findA(m,1-t,f.bk);if(q){q.st.t++;act(q,'block',m,.5,{c:0});say(m,1-t,`${q.sn}がシュートブロック！`,{});}
     b.last=1-t;fx('bump',{v:.8,x:b.x,y:b.y,z:b.z});fx('cr',{c:'oo',t:1-t,v:.5});if(rnd()<.22&&f.gd<16){const s=Math.sign(b.z)||1;freeB(m,D*9,s*5,3);}else freeB(m,-D*(2+rnd()*5),(rnd()*2-1)*7,2.5);return;}
-  if(f.res==='wide'){say(m,t,f.b.y>GHH?'シュートはクロスバーの上…':'シュートは枠の外…');if(Math.abs(f.b.z)<GHW+1.6&&f.b.y<GHH+1.3)fx('cr',{c:'oo',t,v:.8});b.vx*=.75;b.vz*=.75;return restart(m,'gk',1-t,-goalX(1-t)*1+dirT(1-t)*4.5,(f.b.z<0?-1:1)*3.2);}
+  if(f.res==='wide'){say(m,t,f.b.y>GHH?'シュートはクロスバーの上…':'シュートは枠の外…');if(Math.abs(f.b.z)<GHW+.85&&f.b.y<GHH+.85)fx('cr',{c:'oo',t,v:.8});{const X=f.b.x-f.a.x,Z=f.b.z-f.a.z,k=4*(f.cv||0)/(Math.hypot(X,Z)||1);b.vx=(X+Z*k)/f.T*.95;b.vz=(Z-X*k)/f.T*.95;}/* on along the bend */return restart(m,'gk',1-t,-goalX(1-t)*1+dirT(1-t)*4.5,(f.b.z<0?-1:1)*3.2);}
   /* saved */
   g.st.v++;b.last=1-t;fx('bump',{v:.9,...(f.slow&&m.speed<=4?{s:'hsB'}:{}),x:b.x,y:b.y,z:b.z});fx('cr',{c:'oo',t,v:f.slow?1.1:.7});if(f.slow)fx('cr',{c:'clap',t:1-t,v:.7,d:1.2,at:.5});
   if(rnd()<SH.hold){say(m,1-t,`${g.sn}ががっちりキャッチ！`);give(m,g,1.7);return;}
