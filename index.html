@@ -585,7 +585,7 @@ body.inmatch .top{display:none}
 .sd{font-size:12.5px}.sd small{font-size:11.5px}
 .deckp{grid-template-columns:auto minmax(0,1fr) 112px;padding:4px 6px;gap:5px}
 .dright .big{padding:8px 10px}
-.cc{width:96px;height:162px;padding:0 4px 5px}.cn{margin-inline:-4px}.cdsc{font-size:10.5px;line-height:1.2}.deckp .cc{zoom:.87}.main .dpage .dg .cc{zoom:.82}.scards .cc{zoom:.92}.dcd .cc{zoom:.44!important}.cn{font-size:12px}
+.cc{width:96px;height:162px;padding:0 4px 5px}.cn{margin-inline:-4px}.cdsc{font-size:10.5px;line-height:1.2}.deckp .cc{zoom:.87}.main .dpage .dg .cc{zoom:.82}.scards .cc{zoom:.92}.dcd .cc{zoom:.44!important}.cn{font-size:12px}.cn.six{font-size:11px;letter-spacing:-.05em}
 .orb{width:54px;height:54px;font-size:29px}
 .hcards{padding-top:13px}
 .home.main{gap:5px}
@@ -663,7 +663,7 @@ html,body{overscroll-behavior:none}html,body,*{scrollbar-width:none}*::-webkit-s
 .ord:not(.prv) .fc.mis{border-color:#d1495b}.ord:not(.prv) .fc.on{border-color:var(--yl)}.ord:not(.prv) .sbt.on{background:#fff0b3;border-color:var(--yl);box-shadow:0 0 0 2px var(--yl)}
 .ord:not(.prv) :is(.fc,.sbt).sw{border-color:#ff4d6d;box-shadow:0 0 0 3px #ff4d6d}
 /* the player tapped */
-.ord .pd2{padding:6px 8px;display:grid;gap:5px;flex:none}.ord .pdh .gy{font-size:14px}.ord .pdh .gy small{font-size:11px}.ord .pdo{margin:0;gap:2px 8px;flex-wrap:wrap;align-items:center}.ord .pdo .skr{margin:0;display:flex;flex-wrap:wrap}.ord .pdo .skc{font-size:9.5px;line-height:14px;padding:0 4px;letter-spacing:-.04em}.ord .pd2 .srs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;margin:0}.ord .pd2 .sr{grid-template-columns:4.7em minmax(0,1fr) 16px 1.5em;gap:0 4px;padding:0;font-size:11px;line-height:1.35}.ord .pd2 .sr>span{letter-spacing:-.04em}.ord .pd2 .sr .rk{min-width:0;padding:0;font-size:11px;line-height:1.35}.ord .pd2 .sr em{font-size:12.5px}.ord .pd2 .sbr{height:7px}.ord .pd2 .apts{margin:0;gap:3px}.ord .pd2 .ap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.ord .pd2 .ap :is(.fr,.rk){font-size:10px;line-height:16px;letter-spacing:-.06em;text-align:center}.ord .pd2 .hint{margin:0}.ord .pd2 .skr:empty{display:none}
+.ord .pd2{padding:6px 8px;display:grid;gap:5px;flex:none}.ord .pdh .gy{font-size:14px}.ord .pdh .gy small{font-size:11px}.ord .pdo{margin:0;gap:2px 8px;flex-wrap:wrap;align-items:center}.ord .pdo .skr{margin:0;display:flex;flex-wrap:wrap}.ord .pdo .skc{font-size:9.5px;line-height:14px;padding:0 4px;letter-spacing:-.04em}.ord .pd2 .srs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;margin:0}.ord .pd2 .sr{grid-template-columns:5.8em minmax(0,1fr) 16px 2.1em;gap:0 4px;padding:0;font-size:11px;line-height:1.35}.ord .pd2 .sr>span{letter-spacing:-.04em}.ord .pd2 .sr .rk{min-width:0;padding:0;font-size:11px;line-height:1.35}.ord .pd2 .sr em{font-size:12.5px}.ord .pd2 .sbr{height:7px}.ord .pd2 .apts{margin:0;gap:3px}.ord .pd2 .ap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.ord .pd2 .ap :is(.fr,.rk){font-size:10px;line-height:16px;letter-spacing:-.06em;text-align:center}.ord .pd2 .hint{margin:0}.ord .pd2 .skr:empty{display:none}
 .swb{flex:none;min-height:0;padding:3px 8px;font-size:12.5px;background:var(--tl);color:#fff;border-radius:3px;white-space:nowrap}.swb.on{background:#c8102e}
 .otac{display:grid;gap:12px}.otac .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.otac .seg>span{grid-column:1/-1;width:auto;font-size:13px;line-height:1.2;color:var(--mut)}.otac .seg button{min-height:38px;padding:3px 0;font-size:13px;background:#e4ebe0;border:0;white-space:nowrap}.otac .seg button.on{background:var(--tl)}
 @media(min-width:700px),(orientation:landscape) and (max-height:600px){.ord:not(.prv){grid-template:"title title" auto "court side" minmax(0,1fr)/minmax(0,1fr) 304px;gap:6px 12px}.oside{overflow:hidden auto}}
@@ -820,7 +820,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 
 /* a freshman's six numbers: the name above, rank and number in one colour */
 .frs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.frs i{display:block;font-style:normal;text-align:center;min-width:0}.frs i>small{display:block;font-size:9.5px;line-height:1.2;color:var(--mut);white-space:nowrap;letter-spacing:-.06em}.frs .rk{display:block;min-width:0;padding:0;font-size:12px;line-height:1.35;border-radius:5px}.frs .rk em{font-style:normal;margin-left:4px;font-size:13px}
-.sci .frs>i>small{font-size:8.5px;line-height:1.1;margin:0}.sci .frs .rk{font-size:10.5px;line-height:1.25;margin:0}.sci .frs .rk em{font-size:11px;margin-left:2px}.sci .frs{display:grid;gap:2px;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}.frh .rk{padding:1px 7px}.frh .rk small{color:inherit;opacity:1;margin:0;font-size:12px}
+.sci .frs>i>small{font-size:8.5px;line-height:1;margin:0;color:var(--ink)}.sci .frs>i>small .sic{width:10px;height:10px;margin:0;display:block;margin-inline:auto}.sci .frs .rk{font-size:10.5px;line-height:1.25;margin:0}.sci .frs .rk em{font-size:11px;margin-left:2px}.sci .frs{display:grid;gap:2px;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}.frh .rk{padding:1px 7px}.frh .rk small{color:inherit;opacity:1;margin:0;font-size:12px}
 .frt .apts{margin:1px 0;gap:1px}.frt .apts .fr,.frt .apts .rk{font-size:9.5px;line-height:1.2}
 @media(orientation:landscape) and (max-height:600px){.tdet .ph .fw,.tdet .ph .fw .face{width:38px;height:38px}.tdet .meta{margin:3px 0}.tdet .apts{margin:4px 0}.tdet .srs{gap:1px;margin-top:3px}.ord .pd2 .srs{gap:0}.ord .pd2 .sr{font-size:11px;line-height:1.3;gap:0 5px;padding:0 2px}.ord .pd2 .sr em{font-size:12px}.ord .pd2 .sr .rk{font-size:11px;line-height:1.25}.pbox .row{margin-top:-30px}.box.scq{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px;max-height:calc(var(--vh) - 8px)}.scq h2{font-size:17px;margin:0}.scq .hint{margin:1px 0 5px;font-size:12px}.scq .row{grid-area:1/2/3/3;margin:0}.scq .row button{padding-block:6px;font-size:14px}.scq .scl{grid-area:3/1/4/3}.box.fresh{max-height:calc(var(--vh) - 8px)}.box.fresh .frt{padding:3px 6px;gap:2px}.box.fresh .frs{gap:1px 3px}.box.fresh .frs .rk{line-height:1.2}.ord .pd2 .apts{margin:3px 0}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}body.au .tdet{zoom:.9}}
 /* thicker outlines take room from the text inside */
@@ -832,8 +832,8 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:portrait){.box.mvq{padding:12px}.mvq .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}.mvq .row button{min-height:40px;margin:0;padding:2px 0;font-size:14px;line-height:1.15}.mvq .pfb{background:#e4ebe0;border-radius:3px}.mvq .pfb small{display:block;margin:0}.mvq .row .pfx{grid-column:-4/-1}}
 @media(orientation:landscape) and (max-height:600px){.tf2 input,.tf2 .pkb{padding:0 6px}}
 /* soccer: the whole squad on one screen, names of the abilities in full */
-.sr{grid-template-columns:6.4em minmax(0,1fr) 20px 1.9em;border-radius:3px}.srs.x .sr{grid-template-columns:6.4em minmax(0,1fr) 20px 1.9em 2.9em}.sr .rk,.nv .rk,.frs .rk{border-radius:3px}.sbr,.sbr>i{border-radius:3px}.sr.fo{background:#fff0b3}
-.pd2 .sr{grid-template-columns:5em minmax(0,1fr) 20px 1.9em}.pd2 .sr .sic{display:none}
+.sr{grid-template-columns:7.6em minmax(0,1fr) 20px 1.9em;border-radius:3px}.srs.x .sr{grid-template-columns:7.6em minmax(0,1fr) 20px 1.9em 2.9em}.sr .rk,.nv .rk,.frs .rk{border-radius:3px}.sbr,.sbr>i{border-radius:3px}.sr.fo{background:#fff0b3}
+.pd2 .sr{grid-template-columns:6.1em minmax(0,1fr) 20px 1.9em}.pd2 .sr .sic{display:none}
 .ptile.on{border-color:var(--ink);background:#fff0b3;box-shadow:none}.frt{border-radius:3px}
 @media(orientation:landscape){.ptg{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 5px;padding-inline:4px}.ptg:has(.ptile:nth-child(25)){grid-template-columns:repeat(7,minmax(0,1fr))}.ptile .fp .md{left:-15px}}
 .ptt th:nth-child(n+2){padding-inline:5px;letter-spacing:-.06em}
@@ -900,10 +900,12 @@ const isF=k=>k==='WG'||k==='CF';
 /* the midfield: in the middle, or on the outside of it */
 const isM=k=>k==='MF'||k==='SH';
 const POSO=['GK','CB','SB','MF','SH','WG','CF'];
-const STK=['pow','spd','tec','blk','sta','spi'];
-const STN={pow:'パワー',spd:'スピード',tec:'テクニック',blk:'守備',sta:'スタミナ',spi:'スピリット'};
-const W={GK:{blk:.4,spd:.2,spi:.25,tec:.1,sta:.05},CB:{blk:.4,pow:.15,spd:.15,tec:.1,sta:.1,spi:.1},SB:{spd:.25,blk:.25,tec:.2,sta:.2,spi:.1},MF:{tec:.35,sta:.2,spd:.15,blk:.1,pow:.1,spi:.1},SH:{sta:.3,spd:.25,tec:.25,blk:.1,spi:.1},WG:{spd:.35,tec:.3,sta:.15,pow:.1,spi:.1},CF:{pow:.4,tec:.2,spd:.15,spi:.15,sta:.1}};
-const KEYST={GK:['blk','spi'],CB:['blk','pow'],SB:['spd','sta'],MF:['tec','sta'],SH:['sta','spd'],WG:['spd','tec'],CF:['pow','tec']};
+/* the six abilities, in the order shown. The keys spi and blk are older than the names: オフェンス and ディフェンス.
+   STKO: the order in which they are kept in saves (S.alu s, the players of other schools d) */
+const STK=['spi','blk','tec','pow','spd','sta'],STKO=['pow','spd','tec','blk','sta','spi'];
+const STN={pow:'パワー',spd:'スピード',tec:'テクニック',blk:'ディフェンス',sta:'スタミナ',spi:'オフェンス'},STS={spi:'オフェ',blk:'ディフ',tec:'テク',pow:'パワー',spd:'スピ',sta:'スタ'};/* STS: short, for the narrow cards */
+const W={GK:{blk:.45,tec:.25,spd:.15,pow:.1,sta:.05},CB:{blk:.4,pow:.25,spd:.2,sta:.1,tec:.05},SB:{spd:.25,sta:.25,blk:.25,tec:.2,pow:.05},MF:{tec:.35,sta:.25,blk:.15,spi:.1,spd:.1,pow:.05},SH:{sta:.25,spd:.25,tec:.25,spi:.15,blk:.1},WG:{spd:.3,spi:.3,tec:.25,sta:.1,pow:.05},CF:{spi:.4,pow:.25,spd:.15,tec:.15,sta:.05}};
+const KEYST={GK:['blk','tec'],CB:['blk','pow'],SB:['spd','sta'],MF:['tec','sta'],SH:['sta','spd'],WG:['spd','spi'],CF:['spi','pow']};
 /* the formations: the ten field players as [position, x across the pitch (0 left to 1 right), y up the pitch (0 our goal to 1 theirs)]. S.form: ours; place 10 is the keeper */
 const FB4=[['SB',.12,.22],['CB',.37,.17],['CB',.63,.17],['SB',.88,.22]],FB3=[['CB',.25,.18],['CB',.5,.15],['CB',.75,.18]];
 const FORMS={'4-4-2':[...FB4,['SH',.12,.46],['MF',.38,.41],['MF',.62,.41],['SH',.88,.46],['CF',.38,.66],['CF',.62,.66]],
@@ -918,7 +920,7 @@ const MOOD=['<path d="M4.500 5.500l3.500 2M15.500 5.500l-3.500 2M6 15.500q4-5 8 
    (MOTA: its angle; 低い down, ふつう level, 高い rising, 最高 straight up; coloured like .mot) */
 const MOTA=[90,0,-45,-90];
 const mood=p=>S&&S.match?`<i class="md c${p.cond+2}" title="調子 ${COND[p.cond+2]}">${MOOD[p.cond+2]}</i>`:`<i class="md mot m${motOf(p)}" role="img" aria-label="モチベーション ${MOTN[motOf(p)]}" title="モチベーション ${MOTN[motOf(p)]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path transform="rotate(${MOTA[motOf(p)]} 10 10)" d="M2.5 7.6H9.6V3.2L18 10L9.6 16.8V12.4H2.5Z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></i>`;
-const SICO=Object.fromEntries(Object.entries({gift:'<path d="M1 5.500h8.300V9H1zM10.700 5.500H19V9h-8.300zM2.200 10.300h7.100V19H2.200zM10.700 10.300h7.100V19h-7.100zM9.500 4.800C5 5 4 1 6.500 1 8.500 1 9.500 3 10 4c.5-1 1.500-3 3.500-3 2.500 0 1.500 4-3 3.800z"/>',pow:'<path d="M1 7h2v6H1zM4 4.500h3v11H4zM8 8.700h4v2.600H8zM13 4.500h3v11h-3zM17 7h2v6h-2z"/>',spd:'<path d="M2 3h4l6 7-6 7H2l6-7zM10 3h4l5 7-5 7h-4l5-7z"/>',tec:'<path fill-rule="evenodd" d="M10 1a9 9 0 1 0 0 18a9 9 0 0 0 0-18zm0 2.600a6.400 6.400 0 1 1 0 12.800a6.400 6.400 0 0 1 0-12.800zM10 7a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"/>',blk:'<path d="M5 10V4.200a1.200 1.200 0 0 1 2.400 0V8h.5V2.400a1.200 1.200 0 0 1 2.400 0V8h.5V3a1.200 1.200 0 0 1 2.400 0v5.500h.5V5.400a1.100 1.100 0 0 1 2.300 0V13q0 6-5.500 6-3.500 0-5-3L2.300 11.600q-.5-1.500 1-1.500z"/>',sta:'<path d="M10 18C3 12.500 1 9.500 1 6.500 1 2 7 .8 10 5c3-4.200 9-3 9 1.500 0 3-2 6-9 11.500z"/>',spi:'<path d="M10.500 1c.5 4 5.500 5.500 5.500 11a6 6 0 0 1-12 .5C4 9.500 5.500 8 6.500 6.500c.5 1.500 1 2 2 2.500C8 6 8.500 3 10.500 1z"/>'}).map(([k,d])=>[k,`<svg class="sic" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">${d}</svg>`]));
+const SICO=Object.fromEntries(Object.entries({gift:'<path d="M1 5.500h8.300V9H1zM10.700 5.500H19V9h-8.300zM2.200 10.300h7.100V19H2.200zM10.700 10.300h7.100V19h-7.100zM9.500 4.800C5 5 4 1 6.500 1 8.500 1 9.500 3 10 4c.5-1 1.500-3 3.500-3 2.500 0 1.500 4-3 3.800z"/>',pow:'<path d="M1 7h2v6H1zM4 4.500h3v11H4zM8 8.700h4v2.600H8zM13 4.500h3v11h-3zM17 7h2v6h-2z"/>',spd:'<path d="M2 3h4l6 7-6 7H2l6-7zM10 3h4l5 7-5 7h-4l5-7z"/>',tec:'<path fill-rule="evenodd" d="M10 1a9 9 0 1 0 0 18a9 9 0 0 0 0-18zm0 2.600a6.400 6.400 0 1 1 0 12.800a6.400 6.400 0 0 1 0-12.800zM10 7a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"/>',blk:'<path d="M10 1l8 2.800v5.700c0 5-3.500 8-8 9.500-4.500-1.500-8-4.500-8-9.500V3.800z"/>',sta:'<path d="M10 18C3 12.500 1 9.500 1 6.500 1 2 7 .8 10 5c3-4.200 9-3 9 1.500 0 3-2 6-9 11.500z"/>',spi:'<path d="M1 3.500h18V16h-2.400V6H3.400v10H1z"/><circle cx="10" cy="13" r="4"/>'}).map(([k,d])=>[k,`<svg class="sic" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">${d}</svg>`]));
 const COND=['絶不調','不調','普通','好調','絶好調'];
 /* motivation (p.mot 0..3: 低い・ふつう・高い・最高). It lasts until something changes it (events, cards, items, match results)
    and sets how well a player practises (MOTX). The condition (p.cond, -2..2) only matters in a match: it is drawn from the
@@ -1339,18 +1341,22 @@ const RKHAND=[4,5,5,5,6,6,6,7],RWIN_D=10,RLOSS=10,RLOSS_D=10;
    read: bonus for our team when its attack or defence beats the opponent's */
 /* lo, hi, tac: how far the strength of the day may differ, so that no match is a sure win or a sure loss (limitEdge) */
 const MB={gap:0.5,sat:80,under:.7,read:7,base:-5,lo:13,hi:4.5,tac:.9};
-/* play-by-play judgement: every play is one player against another (マッチアップ). MUX[kind] names the two abilities each
+/* play-by-play judgement: every play is one player against another (マッチアップ). MUX[kind] names the abilities (one or two) each
    side uses: a = the one with the ball, b = the defender against him, d = the keeper.
-   Each side's value is the average of its two abilities (mv) plus skills and so on, and each chance moves by the difference of the two values (duel, SH) */
+   Each side's value is the average of its abilities (mv) plus skills and so on, and each chance moves by the difference of the two values (duel, SH) */
 const MUX={
- sht:{a:['pow','tec'],b:['blk','spi'],d:['blk','spd']},
- mid:{a:['pow','tec'],b:['blk','spi'],d:['blk','spd']},
- hed:{a:['pow','spi'],b:['blk','pow'],d:['blk','spi']},
- pas:{a:['tec','spi'],b:['spd','spi']},
- crs:{a:['tec','spd']},
- drb:{a:['spd','tec'],b:['blk','spd']},
- pk:{a:['tec','spi'],d:['spd','spi']},
- fk:{a:['tec','pow'],d:['blk','spd']}};
+ sht:{a:['spi','tec'],b:['blk','spd'],d:['blk','tec']},
+ mid:{a:['spi','pow'],b:['blk','spd'],d:['blk','tec']},
+ hed:{a:['spi','pow'],b:['blk','pow'],d:['blk','tec']},
+ pas:{a:['tec'],b:['blk','spd']},
+ lng:{a:['tec','pow'],b:['blk','spd']},/* a pass through the air, over LNG m */
+ crs:{a:['tec','pow']},
+ drb:{a:['tec','spd'],b:['blk','spd']},
+ con:{a:['tec','pow'],b:['blk','pow']},/* body to body: a defender goes at the one who keeps the ball */
+ pk:{a:['spi','tec'],d:['blk','tec']},
+ fk:{a:['tec','pow'],d:['blk','tec']}},LNG=22,
+ /* evens out that some sides use the very abilities their position is best at: added to the one with the ball, taken from the keeper */
+ MUA={sht:3,mid:2.5,drb:3,crs:3.5},MUD={sht:7,mid:7,fk:7,pk:7};
 const handSize=()=>RKHAND[S.rk];
 const rankPts=(won,base,ork)=>{const d=2*((ork>>1)-(S.rk>>1));return won?base+RWIN_D*Math.max(0,d):-(RLOSS+RLOSS_D*Math.max(0,-d));};
 /* rank: monthly dues (10,000 at G up to 100,000 at the top), match bonus (half the dues), rank-up exp, opponent stat min, max */
@@ -1372,16 +1378,16 @@ const CD={
  kp:{n:'基礎・パワー',c:1,r:0,t:'tr',x:{pow:200},ld:1},
  ks:{n:'基礎・スピード',c:1,r:0,t:'tr',x:{spd:200},ld:1},
  kt:{n:'基礎・テクニック',c:1,r:0,t:'tr',x:{tec:200},ld:1},
- kb:{n:'基礎・守備',c:1,r:0,t:'tr',x:{blk:200},ld:1},
+ kb:{n:'基礎・ディフェンス',c:1,r:0,t:'tr',x:{blk:200},ld:1},
  ka:{n:'基礎・スタミナ',c:1,r:0,t:'tr',x:{sta:200},ld:1},
- ki:{n:'基礎・スピリット',c:1,r:0,t:'tr',x:{spi:200},ld:1},
+ ki:{n:'基礎・オフェンス',c:1,r:0,t:'tr',x:{spi:200},ld:1},
  c_pow:{n:'筋力トレーニング',c:1,r:1,t:'tr',x:{pow:350},ld:1},
  c_spd:{n:'ダッシュ',c:1,r:1,t:'tr',x:{spd:350},ld:1},
  c_tec:{n:'パス練習',c:1,r:1,t:'tr',x:{tec:350},ld:1},
  c_blk:{n:'1対1の守備',c:1,r:1,t:'tr',x:{blk:350},ld:1},
  c_sta:{n:'走り込み',c:1,r:1,t:'tr',x:{sta:350},ld:1},
- c_spi:{n:'声出し',c:1,r:1,t:'tr',x:{spi:350},ld:1},
- c_spk:{n:'シュート練習',c:1,r:1,t:'tr',x:{pow:200,spd:200},ld:1},
+ c_spi:{n:'ゴール前の動き出し',c:1,r:1,t:'tr',x:{spi:350},ld:1},
+ c_spk:{n:'シュート練習',c:1,r:1,t:'tr',x:{spi:200,pow:200},ld:1},
  c_rcv:{n:'球際トレーニング',c:1,r:1,t:'tr',x:{spd:200,tec:200},ld:1},
  c_srv:{n:'フリーキック練習',c:1,r:1,t:'tr',x:{pow:200,tec:200},ld:1},
  c_str:{n:'ストレッチ',c:0,r:1,t:'cr',hp:1},
@@ -1401,7 +1407,7 @@ const CD={
  h_tec:{n:'地獄の1000回リフティング',c:2,r:2,t:'tr',x:{tec:1000},ld:2,md:.35},
  h_blk:{n:'地獄の1対1',c:2,r:2,t:'tr',x:{blk:1000},ld:2,md:.35},
  h_sta:{n:'地獄のランニング',c:2,r:2,t:'tr',x:{sta:1000},ld:2,md:.35},
- h_spi:{n:'地獄の声出し',c:2,r:2,t:'tr',x:{spi:1000},ld:2,md:.35},
+ h_spi:{n:'地獄の攻撃練習',c:2,r:2,t:'tr',x:{spi:1000},ld:2,md:.35},
  c_wup:{n:'準備運動',c:0,r:1,t:'tc',dr:2},
  c_plan:{n:'方針の見直し',c:0,r:1,t:'tc',fo:1},
  u_one:{n:'個別指導',c:1,r:2,t:'tr',one:1,x:ALL(350)},
@@ -1419,16 +1425,16 @@ const CD={
  r_ace:{n:'エースの自覚',c:2,r:3,t:'tr',one:1,key:1500},
  r_cmd:{n:'名将の采配',c:0,r:3,t:'tc',en:2,dr:2},
  r_dbl:{n:'限界突破',c:1,r:3,t:'tc',mul2:1},
- c_jog:{n:'ジョギング',c:1,r:1,t:'tr',x:{sta:250,spi:100}},
+ c_jog:{n:'ジョギング',c:1,r:1,t:'tr',x:{sta:250,spd:100}},
  u_int:{n:'インターバル走',c:2,r:2,t:'tr',x:{sta:500,spd:250},ld:2},
- u_yoga:{n:'ヨガ',c:1,r:2,t:'cr',hp:1,x:{spi:150,sta:150}},
+ u_yoga:{n:'ヨガ',c:1,r:2,t:'cr',hp:1,x:{tec:150,sta:150}},
  r_alt:{n:'高地トレーニング',c:2,r:3,t:'tr',x:{sta:900,pow:300,spd:300},ld:2},
  r_skl:{n:'奥義伝授',c:2,r:3,t:'tc',one:1,sk:1,ex:1},
- c_pair:{n:'対面パス',c:1,r:1,t:'tr',x:{tec:250,spi:100},ld:1},
+ c_pair:{n:'対面パス',c:1,r:1,t:'tr',x:{tec:250,pow:100},ld:1},
  c_core:{n:'体幹トレーニング',c:1,r:1,t:'tr',x:{sta:200,blk:150},ld:1},
  u_hill:{n:'坂道ダッシュ',c:2,r:2,t:'tr',x:{spd:450,sta:250},ld:2},
  u_diet:{n:'栄養指導',c:1,r:2,t:'cr',hp:1,mu:.15},
- u_obog:{n:'OB・OG訪問',c:1,r:2,t:'tc',x:{spi:100},mu:.4},
+ u_obog:{n:'OB・OG訪問',c:1,r:2,t:'tc',x:{tec:100},mu:.4},
  u_talk:{n:'個人面談',c:1,r:2,t:'tc',one:1,mu1:1},
  u_img:{n:'イメージトレーニング',c:1,r:2,t:'tc',img:1},
  u_posT:{n:'ポジション特訓',c:1,r:2,t:'tr',one:1,apx:8},
@@ -1475,7 +1481,7 @@ function descOf(c){
   if(c.apx)d.push(`選んだ1人のポジション適性 +${c.apx}点`);
   if(c.tw)d.push(`このターンに使った練習カード1枚につき、全員の全能力 +${c.tw}`);
   if(c.gam)d.push(`50%で全員の全能力 +${c.gam}。外れると全員の体力 -1、モチベーション低下も`);
-  if(c.capt)d.push('キャプテンのスピリットが高いほど、全員のモチベーションが上がりやすい');
+  if(c.capt)d.push('キャプテンの総合値が高いほど、全員のモチベーションが上がりやすい');
   if(c.tidy)d.push(`手札を1枚選んで捨て、カードを${c.tidy}枚引く`);
   if(c.ex)d.push('一度きり');
   return d.join('。');
@@ -1532,13 +1538,13 @@ const ART={
  kt:()=>iShoe(46,34,1.15)+iBall(66,14,8),
  kb:()=>iShield(50,27,1.2),
  ka:()=>iHeart(50,28,1.5)+`<path d="M28 27h10l3-6 4 11 4-14 3 9h20" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`,
- ki:()=>iFlame(50,45,1.6),
+ ki:()=>iNet(50,26,1.15)+iBall(50,31,8),
  c_pow:()=>iBarbell(50,26,1)+iSpark(80,10,3.5,'#ff7a1a')+iSweat(30,12,1.2),
  c_spd:()=>iMot(32,16,4,12)+iWatch(56,28,1.15),
  c_tec:()=>`<path d="M24 40Q50 10 76 40" fill="none" stroke="#2c5fb0" stroke-width="1.8" stroke-dasharray="3 3"/>`+iShoe(24,34,.75)+iG(76,34,1,iShoe(0,0,.75).replace('translate(0 0)','translate(0 0) scale(-1 1)'))+iBall(50,18,7),
  c_blk:()=>iShirt(28,28,1,AJ2)+iShirt(74,28,1,AJ)+iBall(51,38,7)+iShield(51,14,.5),
  c_sta:()=>iShoe(48,32,1.1)+iSweat(26,14,1.3)+iSweat(70,12,1.1)+`<g fill="#b98a5e" opacity=".6"><ellipse cx="20" cy="44" rx="3" ry="1.6"/><ellipse cx="30" cy="47" rx="3" ry="1.6"/></g>`,
- c_spi:()=>iMega(48,27,1.15),
+ c_spi:()=>iNet(66,25,.95)+iMot(20,26,3,9)+iShirt(38,28,.95)+iBall(62,36,6),
  c_spk:()=>iNet(64,26,1.05)+iBall(62,20,7)+iMot(50,22,3,10)+iShoe(22,38,.75),
  c_rcv:()=>iShoe(28,32,1)+iG(72,32,1,iShoe(0,0,1).replace('translate(0 0)','translate(0 0) scale(-1 1)'))+iBall(50,30,7.5)+iSpark(50,10,4,'#ff7a1a'),
  c_srv:()=>`<g fill="#5a6672" stroke="${OL}" stroke-width="1.2">${[38,48,58].map(x=>`<circle cx="${x}" cy="20" r="3.6"/><path d="M${x-4.500} 41V27Q${x} 22 ${x+4.500} 27V41Z"/>`).join('')}</g><path d="M20 40Q46 -8 80 20" fill="none" stroke="#d4501f" stroke-width="1.8" stroke-dasharray="3 2.500"/>`+iBall(82,20,6.5),
@@ -1559,7 +1565,7 @@ const ART={
  h_tec:()=>iFlame(16,47,1)+iFlame(84,47,1)+iShoe(50,39,.95)+iBall(50,20,6.500)+iBall(66,12,4.500)+iBall(34,12,4.500),
  h_blk:()=>iFlame(16,47,1)+iFlame(84,47,1)+iShield(50,28,1.1,'#c9333f')+iBall(74,16,6)+iMot(88,14,3,6),
  h_sta:()=>iFlame(16,47,1)+iFlame(84,47,1)+iShoe(52,30,1.1)+iMot(30,22,3,8)+iSweat(70,10,1.2),
- h_spi:()=>iFlame(16,47,1)+iFlame(84,47,1)+iMega(48,26,1.1)+iSweat(74,12,1.1),
+ h_spi:()=>iFlame(16,47,1)+iFlame(84,47,1)+iNet(54,25,1)+iBall(50,30,7)+iSweat(28,10,1.1),
  c_wup:()=>iWhistle(50,30,1.25),
  c_plan:()=>iClip(42,28,1)+`<g fill="none" stroke="#d4501f" stroke-width="2.2" stroke-linecap="round"><path d="M62 18a10 10 0 1 1 -2 14"/><path d="M62 18l-1 -6M62 18l-6 1"/></g>`,
  u_one:()=>iClip(46,28,1)+iStar(68,14,.55),
@@ -1605,7 +1611,7 @@ const artSVG=k=>{if(ARTC[k])return ARTC[k];const c=CD[k]||{t:'tr',r:1};
   return ARTC[k]=`<svg class="cart" viewBox="0 0 100 52" aria-hidden="true" focusable="false">${bg}${(ART[k]||(()=>''))()}</svg>`;};
 /* a card face; the badge at the top right says how many of it the deck holds (left off with noOwn, as for the cards in hand during practice) */
 const ownN=k=>S?S.deck.filter(c=>c.k===k).length:0;
-const cardHTML=(k,noOwn)=>{const c=CD[k],n=ownN(k);return `<span class="cc r${Math.max(1,c.r)} y-${c.t}"><span class="co">${c.cx?'X':c.c}</span>${noOwn?'':`<span class="cown${n?'':' z'}" title="デッキに持っている枚数">所持${n}</span>`}<span class="crr" title="レアリティ">${RARL[c.r]}</span><b class="cn${c.n.length>10?' lng':''}"><span>${c.n.replace(/・/g,'・<wbr>')}</span></b>${artSVG(k)}<span class="ct">${TYN[c.t]}</span><span class="cdsc">${descOf(c)}</span>${c.ld?`<span class="cld">疲労${'●'.repeat(c.ld)} <small>${Math.round(FATP(c.ld)*100)}%</small></span>`:''}</span>`;};
+const cardHTML=(k,noOwn)=>{const c=CD[k],n=ownN(k);return `<span class="cc r${Math.max(1,c.r)} y-${c.t}"><span class="co">${c.cx?'X':c.c}</span>${noOwn?'':`<span class="cown${n?'':' z'}" title="デッキに持っている枚数">所持${n}</span>`}<span class="crr" title="レアリティ">${RARL[c.r]}</span><b class="cn${c.n.length>10?' lng':c.n.includes('ディフェンス')?' six':''}"><span>${c.n.replace(/・/g,'・<wbr>')}</span></b>${artSVG(k)}<span class="ct">${TYN[c.t]}</span><span class="cdsc">${descOf(c)}</span>${c.ld?`<span class="cld">疲労${'●'.repeat(c.ld)} <small>${Math.round(FATP(c.ld)*100)}%</small></span>`:''}</span>`;};
 
 /* ---------- relics (semi-permanent buffs) ---------- */
 const RL={
@@ -1747,7 +1753,7 @@ const prefOk=pf=>Number.isInteger(pf)&&!!PREF[pf];
 /* what the title screen says about the prefecture */
 const prefLb=()=>`${PREF[TS.pf]}　★${PLV[TS.pf]}`,prefNote=pf=>{const l=PLV[pf],r=PRKS[l],n=r.filter(x=>x>=4).length;return `${PLVN[l]}：ライバル15校のうち強豪以上が${n}校、いちばん上は${rkN(Math.max(...r))}`;};
 function newGame(school,pf,coach){
-  S={v:4,cal:2,nmv:2,r4:1,expv:EXPV,school,year:1,hw:0,money:20000,rk:0,rx:0,nid:1,cid:1,players:[],deck:[],draw:[],disc:[],hand:[],turn:null,log:[],lineup:null,gk:null,form:FORMK[0],sel:null,tac:{atk:'side',def:'cen'},tour:null,pm:null,match:null,hist:[],rec:{w:0,d:0,l:0,t:0},tab:'home',cam:'tv',shop:null,schools:[],relics:[],fg:S&&S.fg};kitUse();
+  S={v:4,cal:2,nmv:2,r4:1,st2:1,expv:EXPV,school,year:1,hw:0,money:20000,rk:0,rx:0,nid:1,cid:1,players:[],deck:[],draw:[],disc:[],hand:[],turn:null,log:[],lineup:null,gk:null,form:FORMK[0],sel:null,tac:{atk:'side',def:'cen'},tour:null,pm:null,match:null,hist:[],rec:{w:0,d:0,l:0,t:0},tab:'home',cam:'tv',shop:null,schools:[],relics:[],fg:S&&S.fg};kitUse();
   const names=new Set();while(names.size<15){const n=schoolName();if(n!==school)names.add(n);}
   if(prefOk(pf))S.pf=pf;
   const rks=PRKS[prefOk(pf)?PLV[pf]:3];
@@ -1789,7 +1795,7 @@ function freshHTML(n){
 /* one freshman / prospect card: face, name, height, overall, stats, aptitudes, personality and skills */
 function frCard(p,extra){const o=ovr(p);
     return `<div class="frt"><div class="frh"><span class="fw">${face(p,40)}</span><span><b>${esc(p.name)}</b><small>${p.h}cm${p.lh?'・<b class="lhd">左利き</b>':''}</small></span><span class="rk r${rank(o)}">${rank(o)}<small>${o}</small></span></div>
-    <div class="frs">${STK.map(k=>`<i><small>${STN[k]}</small>${RKN(p[k])}</i>`).join('')}</div>
+    <div class="frs">${STK.map(k=>`<i><small title="${STN[k]}">${STS[k]}</small>${RKN(p[k])}</i>`).join('')}</div>
     ${aptRow(p)}
     <small>${p.gen?'<b class="gen">天才</b> ':''}性格 ${PERS[p.per].n}${(p.sk||[]).length?`・${p.sk.map(k=>SKL[k].n).join('・')}`:''}</small>${extra||''}</div>`;
 }
@@ -1834,12 +1840,12 @@ function advanceHalf(notes){
 /* the 3rd years leave the club once our run in 新春全国大会予選 → 新春全国大会 → 世界大会 is over and no 冬の全国大会 is left to play either (stay3) */
 const RETIRE=['hk','ktn','hkn','wc'],stay3=()=>RETIRE.some(id=>TOURS[id].nt&&natIn(id)&&S.hw<schAt(id));
 /* the players who have left the club (S.alu, oldest first), as they were on their last day; kept small, since the whole save has to fit in one document.
-   y: the year of their last season, i id, n name, p position, h height, r personality, f face, s abilities (STK order), a aptitudes (APTO order);
+   y: the year of their last season, i id, n name, p position, h height, r personality, f face, s abilities (STKO order), a aptitudes (APTO order);
    only when they apply: k special abilities, g genius, l left-handed, c captain, e ace */
-function keepAlu(g,y){(S.alu=S.alu||[]).push(...g.map(p=>({y,i:p.id,n:p.name,p:p.pos,h:p.h,r:p.per,f:p.face,s:STK.map(k=>p[k]),a:APTO.map(k=>apt(p,k)),
+function keepAlu(g,y){(S.alu=S.alu||[]).push(...g.map(p=>({y,i:p.id,n:p.name,p:p.pos,h:p.h,r:p.per,f:p.face,s:STKO.map(k=>p[k]),a:APTO.map(k=>apt(p,k)),
   ...((p.sk||[]).length?{k:p.sk}:{}),...(p.gen?{g:1}:{}),...(p.lh?{l:1}:{}),...(S.capt===p.id?{c:1}:{}),...(S.ace===p.id?{e:1}:{})})));}
 /* one of S.alu as a player again, to be drawn like the others */
-const aluP=a=>({id:a.i,name:a.n,grade:3,pos:a.p,h:a.h,per:a.r,face:a.f,gen:!!a.g,lh:a.l?1:0,sk:a.k||[],apt:Object.fromEntries(APTO.map((k,i)=>[k,a.a[i]])),...Object.fromEntries(STK.map((k,i)=>[k,a.s[i]]))});
+const aluP=a=>({id:a.i,name:a.n,grade:3,pos:a.p,h:a.h,per:a.r,face:a.f,gen:!!a.g,lh:a.l?1:0,sk:a.k||[],apt:Object.fromEntries(APTO.map((k,i)=>[k,a.a[i]])),...Object.fromEntries(STKO.map((k,i)=>[k,a.s[i]]))});
 /* 記録 → 卒業生: a page for each year (S.aly: the one shown, else the last), the best first */
 function aluHTML(){
   const ys=[...new Set((S.alu||[]).map(a=>a.y))];if(!ys.length)return '<p class="hint">これから引退・卒業する部員が、ここに残ります。</p>';
@@ -1871,7 +1877,7 @@ function scPref(i){const sp=scPool();if(!sp.pf[i])sp.pf[i]=Array.from({length:SC
 const scOk=(y=S.year)=>S.scp&&S.scp.y===y?Object.values(S.scp.pf).flat().filter(p=>p.st==='ok'):[];
 const aRK=v=>`<b class="rk r${aptR(v)}">${aptR(v)}</b>`;
 /* a prospect, one box: face, name, height, overall, stats, aptitudes, then the ask button or the result so far */
-const scRow=(p,i)=>{const o=ovr(p);return `<div class="scr"><span class="fw">${face(p,28)}</span><span class="sci"><span><b>${esc(p.name)}</b><small>${p.lh?'<b class="lhd" title="左利き">左</b>':''}${p.gen?'<b class="gen">天才</b>':''}${p.h}cm・${PERS[p.per].n}</small></span><span class="frs">${STK.map(k=>`<i><small>${STN[k]}</small>${RKN(p[k])}</i>`).join('')}</span><span>${APTO.map(k=>`<span class="fr ${k}">${PL(k)}</span>${aRK(apt(p,k))}`).join('')}</span></span><span class="rk r${rank(o)}">${rank(o)}</span>${p.st==='ok'?'<em class="scok">入部の約束</em>':`<button class="big scb" data-act="mb" data-i="${i}">${p.st==='ng'?'再挑戦':'声かけ'}<small style="display:block;font-size:10px;line-height:1.1">${Math.round(scRate(p)*100)}%</small></button>`}</div>`;};
+const scRow=(p,i)=>{const o=ovr(p);return `<div class="scr"><span class="fw">${face(p,28)}</span><span class="sci"><span><b>${esc(p.name)}</b><small>${p.lh?'<b class="lhd" title="左利き">左</b>':''}${p.gen?'<b class="gen">天才</b>':''}${p.h}cm・${PERS[p.per].n}</small></span><span class="frs">${STK.map(k=>`<i><small role="img" aria-label="${STN[k]}" title="${STN[k]}">${SICO[k]}</small>${RKN(p[k])}</i>`).join('')}</span><span>${APTO.map(k=>`<span class="fr ${k}">${PL(k)}</span>${aRK(apt(p,k))}`).join('')}</span></span><span class="rk r${rank(o)}">${rank(o)}</span>${p.st==='ok'?'<em class="scok">入部の約束</em>':`<button class="big scb" data-act="mb" data-i="${i}">${p.st==='ng'?'再挑戦':'声かけ'}<small style="display:block;font-size:10px;line-height:1.1">${Math.round(scRate(p)*100)}%</small></button>`}</div>`;};
 /* returns null when no prefecture was chosen (the right is kept), else true/false/'' (asked and won / lost / asked no one) */
 async function scoutTrip(src){
   const sp=scPool(),vis=Object.keys(sp.pf).map(Number),okN=i=>(sp.pf[i]||[]).filter(p=>p.st==='ok').length;
@@ -2143,14 +2149,14 @@ async function monthIn(){
 const NEWSN=3,NEWSNT=4;
 const NWSK={sht:'ゴール前で冷静な決定力',mid:'遠くからでもゴールを射抜くミドルシュート',hed:'競り合いに負けない空中戦の強さ',fk:'壁を越えて曲がるフリーキック',crs:'味方の頭にぴたりと合わせるクロス',run:'守備の裏を突く抜け出し',drb:'相手を置き去りにするドリブル',pas:'攻撃を自在に操るパス',stl:'相手から次々とボールを奪う守備',wall:'ゴール前に立ちはだかる鉄壁の守り',sav:'何度でもチームを救うスーパーセーブ',
  clt:'土壇場で輝く勝負師',gut:'逆境で燃え上がる闘志',tgh:'走り続ける底なしのスタミナ',rec:'何度でもよみがえるタフネス',grt:'最後まで倒れない根性',cap:'仲間を束ねる大黒柱',mood:'チームを明るく照らす太陽'};
-const NWST={pow:'力でねじ伏せるパワー',spd:'誰も追いつけないスピード',tec:'正確無比なテクニック',blk:'簡単には抜かせない守備',sta:'衰えを知らないスタミナ',spi:'折れない強い心'};
+const NWST={pow:'当たり負けしないパワー',spd:'誰も追いつけないスピード',tec:'正確無比なテクニック',blk:'簡単には抜かせないディフェンス',sta:'衰えを知らないスタミナ',spi:'ゴールに迫るオフェンス'};
 const nwBest=p=>STK.reduce((a,k)=>p[k]*(.5+(W[p.pos][k]||0))>p[a]*(.5+(W[p.pos][a]||0))?k:a);
 function newsPicks(id){
   const T=TOURS[id],n=T.nt?NEWSNT:NEWSN,c=[],v=p=>ovr(p)+(p.gen?2:0)+(p.sk||[]).length*.5;
   field(id).forEach(s=>{const X=oppTeam({name:s.name,lv:schLv(s),rk:s.rk,sc:s},id);allA(X).forEach(a=>c.push({p:a.pl,s,sn:s.name,v:v(a.pl)}));});
   const out=[];while(out.length<n){const f=x=>x.v-out.filter(o=>o.p.pos===x.p.pos).length*4,L=c.filter(x=>!out.some(o=>o.sn===x.sn));if(!L.length)break;out.push(L.reduce((a,b)=>f(b)>f(a)?b:a));}
   out.sort((a,b)=>a.v-b.v);
-  {if(!validLineup())autoLineup();const sp=p=>p.pow+p.tec+(isF(p.pos)?20:0),p=P(S.ace)||S.lineup.map(P).filter(Boolean).reduce((a,b)=>sp(b)>sp(a)?b:a);out.push({p,s:null,sn:S.school});}
+  {if(!validLineup())autoLineup();const sp=p=>p.spi+p.tec+(isF(p.pos)?20:0),p=P(S.ace)||S.lineup.map(P).filter(Boolean).reduce((a,b)=>sp(b)>sp(a)?b:a);out.push({p,s:null,sn:S.school});}
   const used=new Set();
   out.forEach(x=>{const p=x.p,k=nwBest(p),o=[...(p.sk||[]).map(q=>NWSK[q]),NWST[k],...STK.map(q=>NWST[q])];x.k=k;x.h=o.find(t=>!used.has(t))||o[0];used.add(x.h);});
   return out;
@@ -2281,7 +2287,7 @@ function cardEffect(c,pid,T,nx){
   if(c.gam){
     if(rnd()<.5)S.players.forEach(p=>STK.forEach(k=>g(p,k,c.gam)));
     else S.players.forEach(p=>{p.hp=Math.max(0,p.hp-1);if(rnd()<.5)motDn(p);});}
-  if(c.capt&&P(S.capt)){const ch=Math.min(.7,.1+P(S.capt).spi/200);S.players.forEach(p=>{if(rnd()<ch)motUp(p);});}
+  if(c.capt&&P(S.capt)){const ch=Math.min(.7,.1+ovr(P(S.capt))/200);S.players.forEach(p=>{if(rnd()<ch)motUp(p);});}
   if(c.dr)drawN(c.dr);
   if(c.tidy)drawN(c.tidy);
   if(c.en)T.en+=c.en;
@@ -2311,16 +2317,16 @@ const hpA=(ps,v)=>ps.forEach(p=>p.hp=cl(p.hp+v,0,HPMAX));
 const cdA=ps=>ps.forEach(p=>motUp(p));
 /* each entry: ps => [text, effect, effect text] */
 const PEV={
- kousha:[ps=>[`教室で${NM(ps)}が試験勉強をしている。`,()=>xp(ps,'spi',600),`${NM(ps)}のスピリット経験値アップ`],
+ kousha:[ps=>[`教室で${NM(ps)}が試験勉強をしている。`,()=>xp(ps,'tec',600),`${NM(ps)}のテクニック経験値アップ`],
          ps=>[`廊下で${NM(ps)}がサッカーの話で盛り上がっている。`,()=>{xp(ps,'tec',400);cdA(ps);},`${NM(ps)}のテクニック経験値アップ・モチベーションアップ`]],
  shokudo:[ps=>[`${NM(ps)}が大盛りカツ丼をかき込んでいる。`,()=>{xp(ps,'pow',500);hpA(ps,1);},`${NM(ps)}のパワー経験値アップ・体力+1`],
-          ps=>[`${NM(ps)}が牛乳を一気飲みしている。`,()=>{xp(ps,'blk',500);xp(ps,'pow',300);},`${NM(ps)}の守備・パワー経験値アップ`]],
+          ps=>[`${NM(ps)}が牛乳を一気飲みしている。`,()=>{xp(ps,'blk',500);xp(ps,'pow',300);},`${NM(ps)}のディフェンス・パワー経験値アップ`]],
  bushitsu:[ps=>[`${NM(ps)}が部室で試合のビデオを見て研究している。`,()=>xp(ps,'tec',700),`${NM(ps)}のテクニック経験値アップ`]],
- taiikukan:[ps=>[`${NM(ps)}が居残りでシュート練習をしている。`,()=>{xp(ps,'pow',800);hpA(ps,-1);},`${NM(ps)}のパワー経験値大アップ・体力-1`],
-            ps=>[`${NM(ps)}が1対1の守り方を確かめている。`,()=>xp(ps,'blk',700),`${NM(ps)}の守備経験値アップ`]],
+ taiikukan:[ps=>[`${NM(ps)}が居残りでシュート練習をしている。`,()=>{xp(ps,'spi',800);hpA(ps,-1);},`${NM(ps)}のオフェンス経験値大アップ・体力-1`],
+            ps=>[`${NM(ps)}が1対1の守り方を確かめている。`,()=>xp(ps,'blk',700),`${NM(ps)}のディフェンス経験値アップ`]],
  ground:[ps=>[`${NM(ps)}が黙々と走り込みをしている。`,()=>{xp(ps,'sta',600);xp(ps,'spd',400);},`${NM(ps)}のスタミナ・スピード経験値アップ`]],
  tosho:[ps=>[`図書室で${NM(ps)}がサッカーの戦術本を読んでいる。`,()=>xp(ps,'tec',700),`${NM(ps)}のテクニック経験値アップ`]],
- okujo:[ps=>[`屋上で${NM(ps)}が夕日に向かって叫んでいる。`,()=>{xp(ps,'spi',800);cdA(ps);},`${NM(ps)}のスピリット経験値アップ・モチベーションアップ`]],
+ okujo:[ps=>[`屋上で${NM(ps)}が夕日に向かって叫んでいる。`,()=>{xp(ps,'sta',800);cdA(ps);},`${NM(ps)}のスタミナ経験値アップ・モチベーションアップ`]],
  hoken:[ps=>[`保健室で${NM(ps)}が休んでいた。声をかけて励ました。`,()=>{hpA(ps,3);cdA(ps);},`${NM(ps)}の体力+3・モチベーションアップ`]],
 };
 const MEV={
@@ -2345,7 +2351,7 @@ const TKS=[
  {id:'teach',rel:'js',at:['taiikukan','ground','bushitsu'],n:'練習が終わっても、2人はまだ帰らずに話している。',
   L:[['{o}！ 俺にもっと教えてください！ 何本でもやります！','{o}、さっきのワザどうやったんすか？ こっそり教えてくださいよ。','{o}、さっきのプレーの狙いを聞いてもいいですか。','{o}、少しだけお時間をもらえますか。動き方で迷っていて。','{o}、今日の練習で3つ質問があります。ノートにまとめてきました。','{o}、俺に足りないものを、はっきり言ってください。'],
      ['いい目してるな！ よし、暗くなるまで付き合うぞ！','しょうがねえなあ。ジュース1本で手を打ってやるよ。','……一度だけだ。よく見て、よく聞け。','あわてなくていいよ。順番に整理してみよう。','いい心がけだ。基本から1つずつ確認していこう。','いい度胸だ。泣き言は聞かないからな。'],
-     ['ありがとうございます！ 絶対ものにします！','やった！ 話が早くて助かります！','……なるほど。そういうことだったんですか。','すごく分かりやすいです。頭の中がすっきりしました。','今日のうちに、家で復習しておきます。','すぐに追いついてみせます。覚悟しておいてください。']],ef:[[0,'key',700],[1,'spi',300]]},
+     ['ありがとうございます！ 絶対ものにします！','やった！ 話が早くて助かります！','……なるほど。そういうことだったんですか。','すごく分かりやすいです。頭の中がすっきりしました。','今日のうちに、家で復習しておきます。','すぐに追いついてみせます。覚悟しておいてください。']],ef:[[0,'key',700],[1,'key',300]]},
  {id:'cheer',rel:'sj',if:(a,b)=>motOf(b)<1,w:5,at:['okujo','bushitsu','hoken','ground','komon'],n:'肩を落とした後輩に、先輩が声をかけている。',
   L:[['どうした{o}！ 下を向いてたらボールは見えないぞ！','なんだよ{o}、しけた顔して。アイスでも食いに行くか？','……{o}。無理に話さなくていい。','{o}、最近あまり眠れていないんじゃないか？','{o}、調子の波は誰にでもある。自分も去年はそうだった。','{o}、そんな顔してると、ポジション取っちまうぞ。'],
      ['すみません！ でも、声をかけてもらえて火がつきました！','見つかっちゃいましたか……。でも、ちょっと元気出ました！','……別に。でも、ありがとうございます。','はい……少し考えすぎていたみたいです。','ご心配をおかけしました。焦らず、できることから積み直します。','このくらい、なんてことないです。すぐに取り返しますから。'],
@@ -2357,7 +2363,7 @@ const TKS=[
  {id:'last',rel:'sj',if:a=>a.grade===3&&tkMon()>=8,w:2,at:['okujo','komon','bushitsu','ground'],n:'引退の近づいた3年生が、後輩と並んで立っている。',
   L:[['{o}、俺たちに残された時間は少ない。最後まで燃え尽きるぞ！','なあ{o}、オレがいなくなったら、さびしくて泣くだろ？','{o}。俺がいなくなったあとの部を、頼む。','早いものだね、{o}。入部した日が昨日のことみたいだ。','{o}、部の記録ノートは次から君に任せたい。','{o}、俺が抜けた穴は大きいぞ。埋められるか？'],
      ['まだ終わらせません！ 一日でも長く一緒にやりましょう！','な、泣いてませんよ！ ……目にゴミが入っただけです。','……はい。任せてください。','先輩に教わったこと、ちゃんと次につなぎます。','はい。教わったことを、1つも無駄にしません。','安心してください。今よりもっと強い部にしてやりますよ。'],
-     ['その言葉だけで、あと百本は走れるな！','ははっ、じゃあ最後にドカンと、いいところを見せてやるよ。','それが聞けて安心した。','うん。君たちなら大丈夫だ。','ありがとう。これで最後の試合に集中できる。','スタンドから見ててやるからな。手を抜くなよ。']],ef:[[1,'spi',800],[1,'mo',1],[0,'mo',1]]},
+     ['その言葉だけで、あと百本は走れるな！','ははっ、じゃあ最後にドカンと、いいところを見せてやるよ。','それが聞けて安心した。','うん。君たちなら大丈夫だ。','ありがとう。これで最後の試合に集中できる。','スタンドから見ててやるからな。手を抜くなよ。']],ef:[[1,'key',800],[1,'mo',1],[0,'mo',1]]},
  {id:'april',rel:'sj',if:(a,b)=>b.grade===1&&tkMon()>=4&&tkMon()<=6,w:3,at:['bushitsu','shokudo','komon','kousha','ground'],n:'入部したばかりの1年生に、先輩が話しかけている。',
   L:[['{o}！ 部活には慣れたか？ 声は出てるな！','よう{o}、もう部活には慣れたか？ 何でも聞けよ。帰りの近道とかな。','{o}。困っていることがあれば言え。','{o}、最初は疲れるだろう。無理はしていない？','{o}、練習の流れは、もう覚えたか？','{o}、もう音を上げてるんじゃないだろうな。'],
      ['はい！ 毎日が楽しくて仕方ないです！','慣れました！ 部室で昼寝できるくらいです！','今のところ、特にありません。','ありがとうございます。少しずつ慣れてきました。','はい。忘れないように、毎日ノートに書いています。','まさか。物足りないくらいです。'],
@@ -2369,11 +2375,11 @@ const TKS=[
  {id:'capt',rel:'sj',if:a=>S.capt===a.id,w:2,n:'キャプテンが、後輩と話しこんでいる。',
   L:[['{o}、チームに足りないものは何だと思う？ 遠慮なく言え！','{o}、キャプテンって地味な仕事ばっかりでさあ。ちょっと知恵を貸してくれよ。','{o}。お前から見て、今のチームはどうだ。','{o}、みんなが言いにくいこと、何かないかな。','{o}、チームをもっと良くしたい。意見を聞かせてくれ。','{o}、今のチームに足りないものを言ってみろ。遠慮はいらねえ。'],
      ['声です！ 苦しい時間に、もっと声を出しましょう！','明るさじゃないっすか？ みんな真面目すぎるんすよ。','守備の切り替えが、半歩遅いです。','何でも言い合える時間があると、みんな助かると思います。','はい。後半の運動量を、数字で見えるようにしたいです。','相手をのみこむ迫力です。俺が見せてやりますよ。'],
-     ['その通りだ！ 明日の練習で、お前が手本になれ！','なるほどな。そういうのが聞きたかったんだよ、助かる。','……同じことを考えていた。明日、全員に話す。','教えてくれてありがとう。明日みんなで話してみるよ。','いい意見だ。さっそく明日から取り入れよう。','上等だ。言ったからには、お前もやれよ。']],ef:[[1,'spi',600],[1,'mo',1]]},
+     ['その通りだ！ 明日の練習で、お前が手本になれ！','なるほどな。そういうのが聞きたかったんだよ、助かる。','……同じことを考えていた。明日、全員に話す。','教えてくれてありがとう。明日みんなで話してみるよ。','いい意見だ。さっそく明日から取り入れよう。','上等だ。言ったからには、お前もやれよ。']],ef:[[1,'key',600],[1,'mo',1]]},
  {id:'ace',rel:'js',if:(a,b)=>S.ace===b.id,w:2,at:['taiikukan','ground','bushitsu','okujo'],n:'後輩が、エースの先輩をつかまえて質問している。',
   L:[['{o}！ エースって、どうしたらなれるんですか！','{o}、シュートを打つ前、何考えてるんすか？ やっぱモテたいとか？','{o}。大事な場面で、どうして落ち着いていられるんですか。','{o}は、外したときにどうやって気持ちを切り替えていますか？','{o}、エースとして、毎日続けていることはありますか。','{o}、エースの座は俺がもらいます。何をすればいいですか。'],
      ['最後まで絶対にあきらめないことだ！ それだけだ！','簡単だよ。ゴールのすみっこだけ見て、楽しく打つ。それだけ。','……特別なことはしていない。人より多く打っただけだ。','外した理由を1つだけ覚えて、あとは忘れることかな。','1日100本のシュートだ。今日は残り18本、一緒に打つか？','俺より多く点を取ってみろ。話はそれからだ。'],
-     ['はい！ 俺もやります！ 今からやります！','なんだ、それならオレにもできそうっす！','……覚えておきます。','はい。明日から試してみます。','ありがとうございます。今日から始めます。','なら話は早い。すぐに追い抜きますよ。']],ef:[[0,'pow',700],[0,'mo',1]]},
+     ['はい！ 俺もやります！ 今からやります！','なんだ、それならオレにもできそうっす！','……覚えておきます。','はい。明日から試してみます。','ありがとうございます。今日から始めます。','なら話は早い。すぐに追い抜きますよ。']],ef:[[0,'spi',700],[0,'mo',1]]},
  {id:'gen',rel:'js',if:(a,b)=>a.gen&&!b.gen,w:3,at:['taiikukan','ground','bushitsu'],n:'天才と呼ばれる後輩のプレーを見て、先輩が足を止めた。',
   L:[['{o}！ 見てましたか！ 考える前に体が動いたんです！','{o}、今の見ました？ なんか、やったらできちゃいました。','{o}。……そんなに見られると、やりにくいです。','{o}、ボールの転がる先が、何となく分かるんです。','{o}、自分はまだ基本ができていません。見てもらえますか。','{o}、俺、もう負ける気がしないんですけど。'],
      ['すごいな！ よし、俺はその倍走って追いかけるぞ！','ずるいぞお前！ コツを教えろ、コツを！','……大したものだ。だが、試合は1人では勝てない。','君のプレーは、見ていて楽しいよ。焦らず伸ばしていこう。','その力に毎日の基本が加われば、誰にも止められないな。','大したやつだ。だが、まだ俺のほうが強い。今からやるか？'],
@@ -2385,7 +2391,7 @@ const TKS=[
  {id:'next',rel:'eq',if:()=>!!tkTour(),w:2,at:['bushitsu','komon','okujo','ground','kousha'],n:'近づいてきた試合のことを、2人で話している。',
   L:[['{o}！ もうすぐ{t}だ！ 体が熱くて眠れないぞ！','{o}、もうすぐ{t}だな。点取ったら、どんなポーズする？','{o}。{t}の相手、もう調べたか。','{o}、{t}が近いね。緊張していない？','{o}、{t}までの練習計画を立て直した。あとで見てくれ。','{o}、{t}は全部勝つぞ。異論はないな。'],
      ['おう！ じっとしていられないな！ もうひとっ走りしてこよう！','オレはもう、点を取ったあとのことしか考えてないぜ。','……相手の映像は見た。左サイドが空く。','少し緊張するね。でも、ここまでやってきたことは消えないよ。','疲れを残さないように、休む日も決めておこう。','負ける気がしねえな。全部勝つぞ。'],
-     ['おう！ 最後に立ってるのは俺たちだ！','よーし、{t}の主役はオレがもらった！','……ああ。準備は、できている。','そうだね。いつも通りにやろう。','そうだな。あとは、準備した通りにやるだけだ。','それでこそだ。']],ef:[[2,'spi',600],[2,'mo',1]]},
+     ['おう！ 最後に立ってるのは俺たちだ！','よーし、{t}の主役はオレがもらった！','……ああ。準備は、できている。','そうだね。いつも通りにやろう。','そうだな。あとは、準備した通りにやるだけだ。','それでこそだ。']],ef:[[2,'key',600],[2,'mo',1]]},
  {id:'tired',rel:'eq',if:(a,b)=>b.hp<=3,w:4,at:['hoken','bushitsu','ground','komon'],n:'疲れた様子の部員を、仲間が気づかっている。',
   L:[['{o}、足が止まってるぞ！ ……って、顔色悪いじゃないか！','{o}、今日はゾンビみたいに走ってたぞ。','{o}。今日はもう上がれ。','{o}、少し横になったほうがいい。','{o}、この1週間の練習量は多すぎる。計算した。','{o}、ふらふらじゃねえか。意地を張るな。'],
      ['まだやれる！ ……いや、正直ちょっときつい。','へへ、足が言うこと聞かなくてさ……。ちょっとだけ、おんぶして。','……見抜かれていたか。','ありがとう。自分では気づかなかったよ。','計画を守ろうとして、無理をしていたかもしれない。','平気だって。……でも、今日だけは言うことを聞いてやる。'],
@@ -2397,19 +2403,19 @@ const TKS=[
  {id:'dream',rel:'eq',at:['okujo','komon'],n:'夕焼けを見ながら、2人が将来の話をしている。',
   L:[['{o}、俺は絶対に日本一になる！ 笑いたきゃ笑え！','{o}、オレが有名になったら、サイン第1号をやるよ。','{o}。俺は、卒業してもサッカーを続ける。','{o}、僕は大人になっても、ずっとボールをけっていたいんだ。','{o}、自分は将来、指導者になりたいんだ。','{o}、俺はプロになる。今のうちに言っておく。'],
      ['いいな！ 俺も一緒に連れていけ！','じゃあ今のうちに、サインもらっとくか。あとで高く売るから。','……お前なら、できるかもな。','10年後に集まったら、きっと今日の話をするよ。','目標があるのはいいことだ。自分も負けずに努力する。','じゃあ俺は、お前の一番のライバルになってやる。'],
-     ['よし、約束だ！ この夕日に誓うぞ！','ははっ、今の話、ちゃんと覚えとけよ！','……そうか。','うん。そのためにも、今を大事にしよう。','ありがとう。まずは次の試合からだな。','ははっ。面白くなってきたな。']],ef:[[2,'spi',500],[2,'mo',1]]},
+     ['よし、約束だ！ この夕日に誓うぞ！','ははっ、今の話、ちゃんと覚えとけよ！','……そうか。','うん。そのためにも、今を大事にしよう。','ありがとう。まずは次の試合からだな。','ははっ。面白くなってきたな。']],ef:[[2,'key',500],[2,'mo',1]]},
  {id:'why',rel:'js',at:['okujo','komon','kousha','shokudo'],n:'後輩が、先輩に何かをたずねている。',
   L:[['{o}！ {o}がサッカーを始めたきっかけって何ですか！','{o}、なんでサッカー部にしたんすか？ やっぱモテるから？','{o}。サッカーを続けている理由を、聞いてもいいですか。','{o}は、どうしてサッカーを始めたんですか？','{o}、サッカーを始めた理由を、参考に聞かせてください。','{o}、なんでサッカーなんです？ 俺は一番になるためですけど。'],
      ['テレビで見た逆転ゴールだ！ あの日から、ずっと燃えてる！','給食のおかわりをかけて勝負したら、ハマっちまってさ。','……兄貴に勝ちたかった。それだけだ。','近所の公園で、知らない子がボールを貸してくれたんだ。','小学校の先生に、毎日続けられることを探せと言われてな。','一番人が多いスポーツで、一番になりたかった。それだけだ。'],
-     ['いい話ですね！ 俺も負けないくらい燃えます！','へえー！ 今度みんなにも聞いて回ろうっと。','……話してくれて、ありがとうございます。','すてきですね。聞けてよかったです。','なるほど。自分も、初心を忘れないようにします。','いいですね。俺も、もっと上を目指したくなりました。']],ef:[[2,'spi',500],[0,'mo',1]]},
+     ['いい話ですね！ 俺も負けないくらい燃えます！','へえー！ 今度みんなにも聞いて回ろうっと。','……話してくれて、ありがとうございます。','すてきですね。聞けてよかったです。','なるほど。自分も、初心を忘れないようにします。','いいですね。俺も、もっと上を目指したくなりました。']],ef:[[2,'key',500],[0,'mo',1]]},
  {id:'test',rel:'sj',at:['tosho','kousha'],n:'机に向かう後輩のところへ、先輩がやって来た。',
   L:[['{o}！ 勉強か！ 何事も全力、いいことだ！','お、{o}、えらいじゃん。オレなんて教科書どこやったかな。','{o}。勉強か。……邪魔したな。','{o}、がんばっているね。分からないところはない？','{o}、試験の範囲は確認したか？ 早めに始めるといい。','{o}、赤点で試合に出られません、なんて言うなよ。'],
      ['はい！ サッカーも勉強も、全力でいきます！','もう限界っす……。文字が全部ボールに見えてきました。','もう少しで終わります。そのあと、ボールをけりに行きます。','ありがとうございます。ここだけ、教えてもらえますか。','計画通りに進んでいます。今日はあと2ページです。','勉強でも、誰にも負ける気はないですよ。'],
-     ['よし！ 終わったら一緒に走ろう！','じゃあ、終わったら何か食って帰ろうぜ。','……終わったら声をかけろ。付き合う。','あまり根を詰めないようにね。','その調子だ。文武両道でいこう。','よし。さっさと片づけて、グラウンドに来い。']],ef:[[1,'tec',500],[1,'spi',300]]},
+     ['よし！ 終わったら一緒に走ろう！','じゃあ、終わったら何か食って帰ろうぜ。','……終わったら声をかけろ。付き合う。','あまり根を詰めないようにね。','その調子だ。文武両道でいこう。','よし。さっさと片づけて、グラウンドに来い。']],ef:[[1,'tec',700]]},
  {id:'boss',rel:'eq',at:['shokudo','kousha','bushitsu','komon'],n:'2人が小声で、監督のうわさ話をしている。',
   L:[['{o}！ 監督って、心の中は誰よりも熱いと思わないか！','{o}、監督のものまねするから見てて。「うむ、よし、走れ」。','{o}。監督は、思ったより細かく見ているぞ。','{o}、監督って、声をかけるタイミングが絶妙だよね。','{o}、監督の指示を全部書き留めたら、ノートが3冊になった。','{o}、監督はまだ、俺の本当の実力に気づいてないな。'],
      ['分かる！ だから俺たちも、熱くならないとな！','やべ、後ろに本人がいたら……いないよな？','……ああ。信じてついていけば、間違いない。','うん。ちゃんと見てくれている感じがするよ。','期待に応えたいな。まずは明日の練習からだ。','なら、次の試合で驚かせてやろうぜ。'],
-     ['よし！ 監督を日本一にするぞ！','ははっ、聞かれてたら明日は走りこみだな。','……まあ、本人の前では言わないがな。','ふふ、後ろで聞いていたりしてね。','ああ。まずは一勝だ。','ああ。明日から、目を離せなくしてやる。']],ef:[[2,'mo',1],[2,'spi',400]]},
+     ['よし！ 監督を日本一にするぞ！','ははっ、聞かれてたら明日は走りこみだな。','……まあ、本人の前では言わないがな。','ふふ、後ろで聞いていたりしてね。','ああ。まずは一勝だ。','ああ。明日から、目を離せなくしてやる。']],ef:[[2,'mo',1],[2,'key',400]]},
  {id:'video',rel:'eq',at:['bushitsu','tosho'],n:'2人が試合の映像を見ながら話している。',
   L:[['{o}、ここだ！ ここで全員が走ってる！ 熱いな！','{o}、見ろよ、オレの髪型、映像だとイマイチだな。','{o}。3秒戻してくれ。','{o}、この場面、相手はどこを見ているんだろう。','{o}、失点の場面を全部書き出してみた。','{o}、ここで俺に出せば1点だった。見ろ。'],
      ['俺もこの一歩が出せるようになりたい！ もう1回見よう！','あっ、オレ映ってる！ ……前髪がはねてるけど。','……逆サイドが空いている。ここだ。','相手は、ボールばかり見ているね。裏を取れそうだ。','奪われたあとの戻りが遅いな。ここは直せる。','次に同じ場面が来たら、俺が決める。'],
@@ -2417,22 +2423,22 @@ const TKS=[
  {id:'pk',rel:'eq',if:(a,b)=>a.pos!=='GK'&&b.pos==='GK',w:3,at:['taiikukan','ground'],n:'ゴール前で、キーパーとPKの勝負が始まりそうだ。',
   L:[['{o}！ PK1本勝負だ！ 全力で来い、俺も全力で行く！','{o}、オレのPK、止められるもんなら止めてみな。右にけるから。','{o}。5本、付き合ってくれ。','{o}、けるときの癖が出ていないか、見てほしいんだ。','{o}、PKを50本、左右に分けて練習したい。','{o}、お前からは一生点を取れる気がする。'],
      ['来い！ この手で全部はじき返してやる！','いいけど、止めたらジュースな。','……いいだろう。1本も入れさせない。','うん、いいよ。軸足の向きも見ておくね。','付き合おう。自分も反応の記録を取りたい。','10本けっても入らねえよ。まとめて止めてやる。'],
-     ['くーっ、止められた！ もう1本！','うわっ、なんで分かるんだよ！ 手品か？','……読まれていたか。もう1本。','すごいね、全部読まれている。勉強になるよ。','止められた理由が分かった。もう10本、頼む。','……今のは、たまたまだ。もう1回立て。']],ef:[[0,'pow',600],[1,'blk',600]]},
+     ['くーっ、止められた！ もう1本！','うわっ、なんで分かるんだよ！ 手品か？','……読まれていたか。もう1本。','すごいね、全部読まれている。勉強になるよ。','止められた理由が分かった。もう10本、頼む。','……今のは、たまたまだ。もう1回立て。']],ef:[[0,'spi',600],[1,'blk',600]]},
 ];
 /* talks of one pair of characters, both of the same year: P: the two; L: [who, line], who 2: the coach. Q: the coach has to say something: q the question, o: [his words, the lines after it, ef] */
 const TKP=[
  {id:'p1',P:['hot','cool'],at:['taiikukan','ground','bushitsu'],n:'何やら言い合う声が聞こえてきた。',L:[[0,'{o}！ なんで最後まで追いかけなかった！'],[1,'……追っても届かない。戻ったほうが早い。'],[0,'届かなくても追うんだよ！ 気持ちの問題だ！'],[1,'気持ちで足は速くならない。']],
   Q:{q:'2人がこちらを見ている。何と言う？',o:[['追う気持ちが、次の一歩を速くする',[[0,'監督！ その通りです！ ほら見ろ！'],[1,'……一歩目だけは、意識してみます。']],[[0,'mo',1],[2,'sta',700]]],['戻る判断も、立派な守備だ',[[1,'……そういうことだ。'],[0,'むう……じゃあ俺は、全力で戻る！']],[[1,'mo',1],[2,'blk',700]]]]}},
  {id:'p2',P:['naughty','serious'],at:['bushitsu','kousha','shokudo'],n:'腕を組んだ部員と、目をそらす部員がいる。',L:[[1,'{o}、片づけの当番を、また忘れただろう。'],[0,'忘れてない、忘れてない。明日の自分に任せただけ。'],[1,'それを忘れたと言うんだ。3回目だぞ。']],
-  Q:{q:'2人がこちらを見ている。何と言う？',o:[['当番は守ろう。今から一緒にやろうか',[[0,'うへえ、監督まで……。はいはい、やりますよ！'],[1,'自分も手伝います。早く終わらせましょう。']],[[2,'spi',700],[1,'mo',1]]],['競争にしたらどうだ？ 早いほうが勝ち',[[0,'おっ、そういうのなら得意！ よーい、ドン！'],[1,'待て、ずるいぞ！ ……負けるものか！']],[[2,'spd',700],[0,'mo',1]]]]}},
+  Q:{q:'2人がこちらを見ている。何と言う？',o:[['当番は守ろう。今から一緒にやろうか',[[0,'うへえ、監督まで……。はいはい、やりますよ！'],[1,'自分も手伝います。早く終わらせましょう。']],[[2,'sta',700],[1,'mo',1]]],['競争にしたらどうだ？ 早いほうが勝ち',[[0,'おっ、そういうのなら得意！ よーい、ドン！'],[1,'待て、ずるいぞ！ ……負けるものか！']],[[2,'spd',700],[0,'mo',1]]]]}},
  {id:'p3',P:['hot','bold'],at:['taiikukan','ground'],n:'グラウンドの真ん中で、2人がにらみ合っている。',L:[[0,'{o}！ 次のフリーキックは俺がける！'],[1,'寝言は寝て言え。俺がけるに決まってるだろ。'],[0,'なら、ここで勝負だ！'],[1,'いいぜ。あとで泣くなよ。']],
   Q:{q:'今にもボールをけりそうだ。どうする？',o:[['気がすむまで勝負させる',[[0,'はあ、はあ……お前、やるな！'],[1,'はっ……お前もな。明日、もう1回だ。']],[[2,'pow',900],[2,'hp',-1],[2,'mo',1]]],['助け合う形を考えさせる',[[1,'……俺がける振りをして、お前が打つ？'],[0,'それだ！ 相手は絶対に引っかかる！']],[[2,'tec',800]]]]}},
  {id:'p4',P:['cool','calm'],at:['tosho','okujo','bushitsu'],n:'2人とも黙ったまま、盤の上の磁石を動かしている。',L:[[1,'{o}、ここにもう1人いたら、どうする？'],[0,'……逆に出す。'],[1,'やっぱり。僕もそう思った。'],[0,'お前とは、話が早い。'],[1,'ほとんど話していないけどね。']],ef:[[2,'tec',700],[2,'mo',1]]},
- {id:'p5',P:['bold','calm'],at:['komon','bushitsu','ground'],n:'帰り支度をしながら、2人が話している。',L:[[0,'{o}、お前はなんでいつもニコニコしてられるんだ。'],[1,'怒っても、ボールは戻ってこないからね。'],[0,'……俺にはまねできねえな。'],[1,'君の負けん気に、みんな助けられているよ。'],[0,'……そ、そういうことを真顔で言うな。']],ef:[[2,'spi',500],[0,'mo',1]]},
+ {id:'p5',P:['bold','calm'],at:['komon','bushitsu','ground'],n:'帰り支度をしながら、2人が話している。',L:[[0,'{o}、お前はなんでいつもニコニコしてられるんだ。'],[1,'怒っても、ボールは戻ってこないからね。'],[0,'……俺にはまねできねえな。'],[1,'君の負けん気に、みんな助けられているよ。'],[0,'……そ、そういうことを真顔で言うな。']],ef:[[2,'key',500],[0,'mo',1]]},
  {id:'p6',P:['hot','naughty'],at:['ground','komon','shokudo'],n:'大きな笑い声が聞こえてきた。',L:[[1,'{o}、校門まで競争しようぜ。負けたらパンおごりな。'],[0,'受けて立つ！ よーい……あっ、もう走ってる！'],[1,'作戦、作戦！ サッカーは頭のスポーツだからな！'],[0,'待てーっ！ 絶対に抜いてやる！']],ef:[[2,'spd',700],[2,'mo',1]]},
  {id:'p7',P:['serious','bold'],at:['taiikukan','bushitsu','ground'],n:'練習の記録を見ながら、2人が話している。',L:[[0,'{o}、今週の走る量が予定の8割しかない。'],[1,'俺は本番で12割出すからいいんだよ。'],[0,'本番で出る力は、練習で出した力だけだ。'],[1,'……くそ、言い返せねえ。今から残りの2割、走ってくる。'],[0,'付き合おう。自分も、あと少し走りたかった。']],ef:[[2,'sta',800]]},
  {id:'p8',P:['cool','naughty'],at:['shokudo','okujo','kousha'],n:'片方だけが、楽しそうにしゃべり続けている。',L:[[1,'{o}ってさ、笑うことあるの？'],[0,'……ある。'],[1,'いつ？ どこで？ オレ、見たことないんだけど。'],[0,'お前が空振りして、転んだとき。'],[1,'見てたのかよ！ しかも笑ってたのかよ！']],ef:[[2,'mo',1],[2,'tec',400]]},
- {id:'p9',P:['serious','calm'],at:['tosho','kousha','bushitsu'],n:'2人が、1冊のノートをはさんで座っている。',L:[[0,'{o}、自分はどうしても試合で体が固くなる。'],[1,'準備をしすぎているのかもしれないね。'],[0,'しすぎる……考えたこともなかった。'],[1,'試合の前に、1回だけ深呼吸。それで十分だよ。'],[0,'……よし。それもノートに書いておこう。']],ef:[[0,'mo',1],[2,'spi',600]]},
+ {id:'p9',P:['serious','calm'],at:['tosho','kousha','bushitsu'],n:'2人が、1冊のノートをはさんで座っている。',L:[[0,'{o}、自分はどうしても試合で体が固くなる。'],[1,'準備をしすぎているのかもしれないね。'],[0,'しすぎる……考えたこともなかった。'],[1,'試合の前に、1回だけ深呼吸。それで十分だよ。'],[0,'……よし。それもノートに書いておこう。']],ef:[[0,'mo',1],[2,'key',600]]},
  {id:'p10',P:['hot','serious'],at:['ground','taiikukan'],n:'ボールを片づけながら、2人が話している。',L:[[0,'{o}！ 理屈じゃなくて、心で走るんだ！'],[1,'心拍数なら測っている。今日は平均162だ。'],[0,'そうか！ つまり、燃えてるってことだな！'],[1,'……まあ、間違ってはいない。']],ef:[[2,'sta',700],[2,'mo',1]]},
 ];
 const TKRT=.85;/* how often two players who are together are heard talking; else one of PEV happens */
@@ -2598,7 +2604,7 @@ const EVS=[
  async()=>{const p=pick([...S.players]);if(!p)return '';const n=p.name.split(' ')[0];
    if(rnd()<.5){p.mot=3;return `${n}が告白に成功したようだ。${n}のモチベーションが最高になった。`;}
    return motDn(p)?`${n}が告白に失敗したようだ。${n}のモチベーションが一段階下がった。`:`${n}が告白に失敗したようだ。${n}は気丈にふるまっている。`;},
- async()=>{const v=await ask('<h2>練習方針の相談</h2><p>キャプテンが練習方針について相談に来た。</p>',[{t:'攻撃を磨こう（全員パワー+600）',v:'pow'},{t:'守備を固めよう（全員守備+600）',v:'blk'},{t:'基本が大事（全員テクニック+600）',v:'tec'}]);[...S.players].forEach(p=>gainExp(p,v,600));return `方針が決まり、全員の${STN[v]}が伸びた`;},
+ async()=>{const v=await ask('<h2>練習方針の相談</h2><p>キャプテンが練習方針について相談に来た。</p>',[{t:'攻撃を磨こう（全員オフェンス+600）',v:'spi'},{t:'守備を固めよう（全員ディフェンス+600）',v:'blk'},{t:'基本が大事（全員テクニック+600）',v:'tec'}]);[...S.players].forEach(p=>gainExp(p,v,600));return `方針が決まり、全員の${STN[v]}が伸びた`;},
  async()=>{if(S.deck.length<=6)return null;await removeCard('練習メニューの見直し','マネージャーが練習メニューを整理しようと提案してきた。外すカードを1枚選べる');return '';},
  async()=>{if(rnd()<RARE.coach){await cardReward('rare','伝説の名コーチが練習を見に来た！ 秘伝のメニューを1つ教えてくれる');return '';}return '見知らぬ人が練習を見学していった…';},
  async()=>{const p=pick([...S.players]);if(!p)return '';STK.forEach(k=>gainExp(p,k,500));return `${p.name}が居残り練習で何かをつかんだ（全能力 経験値+500）`;},
@@ -2707,16 +2713,16 @@ const ACE={pass:.4,ace:1.5,sht:4},CAPT={all:2};
 const capOn=(m,T)=>T.capt&&allA(T).some(x=>x.id===T.capt);
 /* 利き足 (p.lh 1: left-footed): a left-footer crosses and shoots better from the left (r points) and worse from the right (l) */
 const footV=(a,l)=>!a.lh?0:l<-HAND.at?HAND.r:l>HAND.at?HAND.l:0;
-/* the plain average of the two abilities of side s (a, b or d) in the match-up kind */
+/* the plain average of the abilities of side s (a, b or d) in the match-up kind */
 const a2=(a,kind,s='a')=>avg(MUX[kind][s].map(k=>a.e[k]));
 /* the same in the match right now: with the captain, tiredness and the two late-game abilities */
 const mv=(a,kind,s,m)=>{/* m.ex: see limitEdge */const T=m.sides[a.t],O=m.sides[1-a.t],v=a2(a,kind,s);
   return v+(a.id!==T.capt&&capOn(m,T)?CAPT.all:0)-Math.max(v,MSTA.ref)*fatP(a)*(hs(a,'grt')?SKB.grt:1)-(m.ex||0)*(a.t?-1:1)+(hs(a,'clt')&&m.clock>=HALF+1800?SKB.clt:0)+(hs(a,'gut')&&O.score>T.score?SKB.gut:0);};
 /* what each side brings to a match-up: abilities, skills, height, エース, the better foot. l: the lane he plays it from, -1 left to 1 right */
-const atkV=(a,kind,m,l=0)=>mv(a,kind,'a',m)+(kind==='crs'||kind==='sht'||kind==='mid'?footV(a,l):0)+(kind==='hed'?a.e.reach*.6:0)
-  +(a.id===m.sides[a.t].ace&&(kind==='sht'||kind==='mid'||kind==='hed')?ACE.sht:0)+(hs(a,kind)&&kind!=='run'?SKB[kind]:0);
+const atkV=(a,kind,m,l=0)=>mv(a,kind,'a',m)+(MUA[kind]||0)+(kind==='crs'||kind==='sht'||kind==='mid'?footV(a,l):0)+(kind==='hed'?a.e.reach*.6:0)
+  +(a.id===m.sides[a.t].ace&&(kind==='sht'||kind==='mid'||kind==='hed')?ACE.sht:0)+(k=>hs(a,k)&&k!=='run'?SKB[k]:0)(kind==='lng'?'pas':kind==='con'?'drb':kind);
 const defV=(a,kind,m)=>mv(a,kind,'b',m)+(kind==='hed'?a.e.reach*.6+(hs(a,'hed')?SKB.hed:0):kind==='sht'||kind==='mid'?hs(a,'wall')?SKB.wall:0:hs(a,'stl')?SKB.stl:0);
-const gkV=(a,kind,m)=>mv(a,kind,'d',m)+a.e.reach*.35+(hs(a,'sav')?SKB.sav:0);
+const gkV=(a,kind,m)=>mv(a,kind,'d',m)-(MUD[kind]||0)+a.e.reach*.35+(hs(a,'sav')?SKB.sav:0);
 /* now and then compares what the two teams on the pitch really bring (abilities, skills, height, condition, tiredness) and
    gives half of the excess to each side (m.ex), so that the gap levels off at MB.lo behind and, with the tactic match-ups
    (MB.read) counted in, at MB.hi ahead. Small gaps stay as they are; who is good at what inside a team never changes */
@@ -2726,7 +2732,7 @@ const TACB={ace:2,wide:3,park:4.8,poss:5,ctr:2,mid:-1,press:-4},tacB=T=>(TACB[T.
 function limitEdge(m){
   m.ex=0;const [A,B]=m.sides,av=(q,f)=>q.length?avg(q.map(f)):0;
   const pw=T=>{const f=T.fld,s=f.filter(p=>isF(p.pos)||isM(p.pos)),d=f.filter(p=>!isF(p.pos));
-    return .27*av(s,p=>atkV(p,'sht',m))+.22*av(f,p=>atkV(p,'pas',m))+.1*av(s,p=>atkV(p,'drb',m))+.26*av(d,p=>defV(p,'drb',m))+.15*gkV(T.gk,'sht',m);};
+    return .27*av(s,p=>atkV(p,'sht',m))+.22*av(f,p=>atkV(p,'pas',m))+.05*av(s,p=>atkV(p,'drb',m))+.05*av(s,p=>atkV(p,'con',m))+.13*av(d,p=>defV(p,'drb',m))+.13*av(d,p=>defV(p,'con',m))+.15*gkV(T.gk,'sht',m);};
   const {atk,def}=A.tac,E=pw(A)-pw(B),g=MB.read*.5*((rps('atk',atk,B.tac.def)>0?1:0)+(rps('atk',B.tac.atk,def)<0?1:0))+tacB(A)-tacB(B);
   const t=(E<0?soft3(E,MB.lo):soft3(E,MB.hi))+g;m.ex=(E+MB.base-t)/2-(m.tob>0?TMO.up/2:0);
 }
@@ -2781,7 +2787,7 @@ function oppNew(s,p,g){
   const rk=s.rk||0,L=s.pl;let id;do id=-R(1,1e9);while(L.some(q=>numOf(q.id)===numOf(id)));/* no two with the same number */
   const q=newPlayer(50,g,p,id,10+rk*2+g*2),wn=WNM[WCT[s.c]];if(s.c)q.face=genFace(3);oppSkills(q,rk);
   const [fam,giv]=wn||[SUR,GM],f=fam.filter(n=>!L.some(x=>x.n.startsWith(n+' ')));q.name=pick(f.length?f:fam)+' '+pick(giv);/* no two with the same family name, as long as there are enough */
-  L.push({id,n:q.name,g,p,h:q.h,e:q.per,x:q.gen?1:0,l:q.lh,f:OFK.map(k=>q.face[k]??null),t:plV(rk),d:STK.map(k=>R(-8,8)+(KEYST[p].includes(k)?8:0)),a:APTO.map(k=>q.apt[k]),k:q.sk});
+  L.push({id,n:q.name,g,p,h:q.h,e:q.per,x:q.gen?1:0,l:q.lh,f:OFK.map(k=>q.face[k]??null),t:plV(rk),d:STKO.map(k=>R(-8,8)+(KEYST[p].includes(k)?8:0)),a:APTO.map(k=>q.apt[k]),k:q.sk});
 }
 /* a team of another country gets new looks when the settings for them have changed since it was made (s.lk) */
 const wLook=()=>{let h=7;for(const c of JSON.stringify(Object.keys(FGP).map(k=>[...fgOff(k,3)].sort((a,b)=>a-b))))h=(h*31+c.charCodeAt(0))|0;return h;};
@@ -2821,7 +2827,7 @@ function oppTeam(o,id){
     ov=st.map(q=>lv+v(q)-av-top(q)),un=ov.filter(x=>x<0).length,up=un?Math.min(OYR.up,ov.reduce((t,x)=>t+Math.max(0,x),0)/un):0;
   const mk=q=>{const face={};OFK.forEach((k,i)=>{if(q.f[i]!=null)face[k]=q.f[i];});styFix(face);
     const p={id:q.id,name:q.n,grade:q.g,pos:q.p,h:q.h,per:q.e,gen:!!q.x,lh:q.l,cond:pick(OPPC),mot:1,hp:HPMAX,face,ex:{},apt:Object.fromEntries(APTO.map((k,i)=>[k,q.a[i]])),sk:[...q.k]};
-    const l0=lv+(v(q)-av)*(st.includes(q)||v(q)>av?1:.5),l=l0<top(q)?Math.min(top(q),l0+up):l0;STK.forEach((k,i)=>setLv(p,k,l+q.d[i]));oppCap(p,rk,s.c,nw&&SJN.top[rk]);
+    const l0=lv+(v(q)-av)*(st.includes(q)||v(q)>av?1:.5),l=l0<top(q)?Math.min(top(q),l0+up):l0;STKO.forEach((k,i)=>setLv(p,k,l+q.d[i]));oppCap(p,rk,s.c,nw&&SJN.top[rk]);
     const a=mkAgent(p,1,q.p);a.pl=p;return a;};
   return {form,fld:st.slice(0,10).map(mk),gk:mk(st[10]),bench:L.map(q=>[L.filter(x=>x.p===q.p).indexOf(q),q]).sort((a,b)=>a[0]-b[0]).slice(0,OBN).map(x=>mk(x[1])),out:[]};
 }
@@ -3236,7 +3242,7 @@ function runs(m,t,bd){
   /* the winger has it: the full-back goes past him on the outside */
   const o=owner(m);if(o&&bd>.42&&(o.pos==='WG'||o.pos==='SH')&&Math.abs(o.z)>HW*.45&&rnd()<(T.tac.atk==='side'?.7:.4)){const a=T.fld.find(q=>q.pos==='SB'&&!q.run&&q.z*o.z>0&&dist(q,o)<20);if(a){a.run={e:0,t:3.2,x:cl(o.x+D*11,-HL+4,HL-4),z:Math.sign(o.z)*(HW-2.2)};return;}}
   const L=T.fld.filter(a=>!a.run&&(isF(a.pos)||a.pos==='MF'&&rnd()<.3||a.pos==='SH'&&rnd()<.45||a.pos==='SB'&&T.tac.atk==='side'&&rnd()<.5));if(!L.length)return;
-  const a=wpick(L.map(a=>[a,hs(a,'run')?SKB.run:1]))[0],d=dep(t,a.x),y=cl(d+.2,.6,.93),z=a.z*(T.tac.atk==='mid'?.6:.85);
+  const a=wpick(L.map(a=>[a,(hs(a,'run')?SKB.run:1)*cl(.5+a.e.spi/100,.5,1.6)]))[0],d=dep(t,a.x),y=cl(d+.2,.6,.93),z=a.z*(T.tac.atk==='mid'?.6:.85);
   a.run={e:rnd()*1.9-.9,t:T.tac.atk==='ctr'?2.7:2.9,x:dirT(t)*(y*2-1)*HL,z};if(hs(a,'run'))a.vx+=D*SKB.runV*4;
 }
 /* in: a foot in when the ball arrives; ic: cut out on the way; er: how far a pass goes astray */
@@ -3244,7 +3250,7 @@ function runs(m,t,bd){
 const pkd=(m,t)=>m.sides[t].tac.def==='park'&&dep(t,m.ball.x)<.45?.16:0;
 const PAS={in:.24,ic:.5,er:1.7};
 function pass(m,p,q,press,thr,hd){
-  const b=m.ball,t=p.t,D=dirT(t),d0=dist(p,q),v=atkV(p,'pas',m),O=m.sides[1-t];
+  const b=m.ball,t=p.t,D=dirT(t),d0=dist(p,q),v=atkV(p,d0>LNG?'lng':'pas',m),O=m.sides[1-t];
   let x=q.x+q.vx*.35+(thr?D*Math.min(6,2+d0*.22):q.pos==='CB'?0:D*Math.min(1.6,d0*.07)),z=q.z+q.vz*.35;
   /* never further from him than he can run while the ball is on its way */
   for(let i=0;i<8;i++){const l=Math.hypot(x-b.x,z-b.z);if(runT(q,Math.max(0,Math.hypot(x-q.x,z-q.z)-1.2))<=(l>22?l/14.5:l/(9.5+l*.32))+(thr?.3:.1))break;x+=(q.x-x)*.25;z+=(q.z-z)*.25;}
@@ -3366,7 +3372,7 @@ function tackles(m,o){
     if(!dq&&!(o.pc>1)&&(!m.jk||m.jk.id!==q.id||m.simt<m.jk.t)&&!q.go2)continue;
     if(!dq&&!(o.pc>1)&&!o.kk){const d=DU.t[0]+rnd()*DU.t[1];o.du={id:q.id,t:m.simt+d};o.fe=null;o.pc=.55;o.cd=Math.max(o.cd,d+.05);act(o,'duel',m,d);act(q,'duel',m,d);fx('bump',{v:.3,x:o.x,z:o.z});return;}
     const at=o.pc>1;o.du=null;
-    const T=m.sides[q.t],va=atkV(o,'drb',m),vb=defV(q,'drb',m),D=dirT(o.t),inBox=dep(o.t,o.x)>1-BOXD/(2*HL)&&Math.abs(o.z)<BOXW,r=rnd(),fl=DU.fl+(T.tac.def==='press'?.012:0);
+    const T=m.sides[q.t],mk=at?'drb':'con',va=atkV(o,mk,m),vb=defV(q,mk,m),D=dirT(o.t),inBox=dep(o.t,o.x)>1-BOXD/(2*HL)&&Math.abs(o.z)<BOXW,r=rnd(),fl=DU.fl+(T.tac.def==='press'?.012:0);
     o.safe=m.simt+.9;
     if(r<fl*(inBox?.32:1)){/* a foul */
       act(q,'slide',m,.8,{c:.1});act(o,'fall',m,1.3,{c:.15});q.stun=1.2;fx('whistle',{v:.8});fx('bump',{v:.6});
@@ -3648,7 +3654,7 @@ function rollB(m){
   /* into the goal without a shot: it comes back off the post */
   if(Math.abs(b.x)>HL-.4&&Math.abs(b.z)<GHW+.4&&b.y<GHH+.3){b.x=Math.sign(b.x)*(HL-.4);b.vx*=-.4;b.vz+=(b.z<0?-1:1)*3;}
   if(b.y<1.1){const L=[];m.sides.forEach(T=>allA(T).forEach(a=>{if(a.stun<=0&&dist(a,b)<1)L.push(a);}));
-    if(L.length){const a=L.length>1?wpick(L.map(a=>[a,10+Math.max(0,a.e.spd+a.e.spi)]))[0]:L[0];give(m,a,a.pos==='GK'?1.2:undefined);if(a.pos!=='GK'&&dep(a.t,a.x)>.83)a.one=1;return;}}
+    if(L.length){const a=L.length>1?wpick(L.map(a=>[a,10+Math.max(0,a.e.spd+Math.max(a.e.spi,a.e.blk))]))[0]:L[0];give(m,a,a.pos==='GK'?1.2:undefined);if(a.pos!=='GK'&&dep(a.t,a.x)>.83)a.one=1;return;}}
   if(Math.abs(b.x)>HL+.1||Math.abs(b.z)>HW+.1)outB(m);
 }
 /* ms: only so long at a time, the page must not stand still (true: it is over) */
@@ -3747,8 +3753,8 @@ function learnSkills(m,won){
    ability each trains (TACX; split by the share of the match it was on, attack and defence each); what a player did adds
    MEXP.act per goal/assist/shot/tackle/save (up to MEXP.actMax an ability). All of it is times MEXP.off in an official
    match, MEXP.win for a win and MEXP.draw for a draw. Everyone else in the club gets MEXP.bench of the base and the tactics' part */
-const MEXP={base:75,off:1.5,win:1.3,draw:1.15,tac:120,act:{g:['pow',70],a:['tec',55],s:['spi',12],t:['blk',14],v:['blk',22]},actMax:180,bench:.5};
-const TACX={atk:{side:'spd',ctr:'spd',poss:'tec',mid:'pow',ace:'spi'},def:{press:'sta',park:'blk',wide:'spd',cen:'blk',acem:'spi'}};
+const MEXP={base:75,off:1.5,win:1.3,draw:1.15,tac:120,act:{g:['spi',70],a:['tec',55],s:['spi',12],t:['blk',14],v:['blk',22]},actMax:180,bench:.5};
+const TACX={atk:{side:'spd',ctr:'spd',poss:'tec',mid:'pow',ace:'spi'},def:{press:'sta',park:'blk',wide:'spd',cen:'blk',acem:'blk'}};
 function matchExp(m,won,off){
   const ag={};ourAll(m).forEach(a=>{ag[a.id]=a;});
   const pk=!off&&won?m.ctx&&m.ctx.x||1:1,mul=(off?MEXP.off:1)*(won?MEXP.win:m.winner<0?MEXP.draw:1)*pk,tx={},u=m.tu||{atk:{},def:{}};
@@ -5607,8 +5613,8 @@ const CPRICE=[0,3000,6000,40000];
    in his whole career (p.up keeps which) */
 const UPI={lv:5,c:12000};
 const SHOP=[
-  {k:'pow',n:'プロテイン'},{k:'spd',n:'ラダー教本'},{k:'tec',n:'技術解説DVD'},
-  {k:'blk',n:'守備教本'},{k:'sta',n:'持久走シューズ'},{k:'spi',n:'名将の言葉集'},
+  {k:'spi',n:'攻撃の教科書'},{k:'blk',n:'守備教本'},{k:'tec',n:'技術解説DVD'},
+  {k:'pow',n:'プロテイン'},{k:'spd',n:'ラダー教本'},{k:'sta',n:'持久走シューズ'},
 ];
 async function buyUp(k){
   const it=SHOP.find(x=>x.k===k),pr=shopPrice(UPI.c);if(!it||busy||S.money<pr)return;
@@ -5668,8 +5674,8 @@ function shopView(){
 const HELP=`<details><summary>遊び方</summary><ul>
 <li>あなたは高校サッカー部の監督。1年は4月から3月までの96ターン（各週の前半・後半）です。</li>
 <li>練習の日は、デッキから引いた手札（学校ランクが上がるほど多い）をエネルギー3の範囲で使い、部員に経験値を与えて育てます。最初のデッキは基礎練習（各2枚）と練習休み3枚だけ。試合の勝利（3枚から1枚）、大会優勝（レア）、イベント、ショップで新しいカードを集めましょう。</li>
-<li>能力はパワー・スピード・テクニック・守備・スタミナ・スピリットの6つ。性格に合った能力は経験値+20%、天才は+50%（1.5倍）。毎月のはじめに、部員ごとの練習指示で能力かポジションを1つ選びます。能力なら伸びやすくなり、ポジションならその適性が上がっていきます。モチベーションが高いほど伸び（低い -10%〜最高 +20%）、体力が2未満だと経験値が半分になります。疲労●のある練習カードを使うたびに、対象の部員ごとに体力が減るかどうかの抽選があります（基本の確率は疲労●1つで15%、2つで35%、3つで60%。合宿中は上がる）。体力は「練習休み」などの回復カードを使うか、イベントで回復します。この練習の体力は試合には影響しません。</li>
-<li>ポジションはゴールキーパー（GK）・センターバック（CB）・サイドバック（SB）・ミッドフィルダー（MF）・サイドハーフ（SH）・ウイング（WG）・センターフォワード（CF）の7つです。SHは4-4-2と4-5-1、WGは4-3-3と3-4-3の両サイドで使います。部員にはポジションごとの適性（G〜S）があり、適性が低い場所では試合の能力が下がります。適性は「練習指示」で上げられます。総合値で大事な能力は、GKが守備とスピリット、CBが守備とパワー、SBがスピードと守備、MFがテクニックとスタミナ、SHがスタミナとスピード、WGがスピードとテクニック、CFがパワーとテクニックです。</li>
+<li>能力は6つです。オフェンス：シュートの決定力と、裏へ走るなどボールを持っていないときの動き。ディフェンス：ボールを奪う力、パスカット、シュートを止める力（GKも）。テクニック：パス・トラップ・ドリブルの正確さ、GKのキャッチング。パワー：競り合い、ヘディング、ロングパス、ミドルシュート。スピード：走る速さ、ドリブル突破、裏への抜け出しと追いかける守り。スタミナ：試合の体力が長くもつ。性格に合った能力は経験値+20%、天才は+50%（1.5倍）。毎月のはじめに、部員ごとの練習指示で能力かポジションを1つ選びます。能力なら伸びやすくなり、ポジションならその適性が上がっていきます。モチベーションが高いほど伸び（低い -10%〜最高 +20%）、体力が2未満だと経験値が半分になります。疲労●のある練習カードを使うたびに、対象の部員ごとに体力が減るかどうかの抽選があります（基本の確率は疲労●1つで15%、2つで35%、3つで60%。合宿中は上がる）。体力は「練習休み」などの回復カードを使うか、イベントで回復します。この練習の体力は試合には影響しません。</li>
+<li>ポジションはゴールキーパー（GK）・センターバック（CB）・サイドバック（SB）・ミッドフィルダー（MF）・サイドハーフ（SH）・ウイング（WG）・センターフォワード（CF）の7つです。SHは4-4-2と4-5-1、WGは4-3-3と3-4-3の両サイドで使います。部員にはポジションごとの適性（G〜S）があり、適性が低い場所では試合の能力が下がります。適性は「練習指示」で上げられます。総合値で大事な能力は、GKがディフェンスとテクニック、CBがディフェンスとパワー、SBがスピード・スタミナ・ディフェンス、MFがテクニックとスタミナ、SHがスピード・スタミナ・テクニック、WGがスピードとオフェンス、CFがオフェンスとパワーです。</li>
 <li>試合は45分ハーフの90分。同点なら延長戦（15分ハーフ）を行います。それでも同点なら、トーナメントの大会はPK戦で決着をつけ、県リーグと練習試合は引き分けです。画面では1試合が7分ほどで進み、速度を上げたり、前半終了や結果まで飛ばしたりもできます。</li>
 <li>試合では、別に「試合の体力」があります。試合開始時の体力はスタミナの値と同じで（スタミナ50なら50）、ピッチに立っている時間に応じて少しずつ減ります。MFとSBは減りが早く、GKはほとんど減りません。「ハイプレス」の間は減りが早くなります。最大の30%を切ると能力が少し、10%以下で10%、0になると30%下がります。ハーフタイムに、ピッチの選手は最大の10%ぶん回復します。疲れた選手は交代させましょう（1試合5人まで。一度退いた選手は戻れません）。</li>
 <li>部員は特殊能力（ストライカー・フリーキッカー・司令塔・鉄壁・スーパーセーブなど18種）を1人5つまで持てます。最初から持っている部員もいて、試合で活躍するとまれに新しく覚えます。ショップの秘伝書を買えば、選んだ部員に覚えさせられます（5つ持っている部員は1つ忘れて覚えます）。相手校の選手も、ランクが高いほど多く持っています。</li>
@@ -5685,7 +5691,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>「檄を飛ばす」は前半と後半に1回ずつ、延長戦でも1回使えます。試合時間で10分間、ピッチと控えの全員の能力が上がり、調子も一段階良くなります（絶好調の選手はそのまま）。</li>
 <li>「記録」画面の「試合の記録」で、最近の60試合の相手・スコア・得点した選手を見られます。「卒業生」では、引退・卒業した部員を年ごとに見られます（押すと能力などの詳細）。</li>
 <li>監督とマネージャーは、「部員」画面の上にある名前を押すと見た目を変えられます。監督は名前も変えられます。</li>
-<li>試合の1プレーごとの成否は、当たった2人の能力を比べて決まります（左が攻める側、右が止める側）。シュート：パワー+テクニック VS 体で止める守備が守備+スピリット、キーパーが守備+スピード。ヘディング：パワー+スピリット（と身長） VS 守備+パワー（と身長）。パス：テクニック+スピリット VS スピード+スピリット。ドリブル：スピード+テクニック VS 守備+スピード。クロス：テクニック+スピードで精度が決まる。フリーキック：テクニック+パワー、PK：テクニック+スピリットが、キーパーと勝負します。実力差がどれだけ大きくても、試合で効く差には上限があるので、格下に負けることも、最強校に勝つこともあります。</li>
+<li>試合の1プレーごとの成否は、当たった2人の能力を比べて決まります（左が攻める側、右が止める側）。シュート：オフェンス+テクニック、ミドルシュート：オフェンス+パワー VS 体で止める選手がディフェンス+スピード、キーパーがディフェンス+テクニック。ヘディング：オフェンス+パワー（と身長） VS ディフェンス+パワー（と身長）。パス：テクニック（ロングパスはテクニック+パワー） VS ディフェンス+スピード。ドリブル突破：テクニック+スピード VS ディフェンス+スピード。体をぶつけて奪い合うとき：テクニック+パワー VS ディフェンス+パワー。クロス：テクニック+パワーで精度が決まる。フリーキック：テクニック+パワー、PK：オフェンス+テクニックが、キーパーと勝負します。実力差がどれだけ大きくても、試合で効く差には上限があるので、格下に負けることも、最強校に勝つこともあります。</li>
 <li>左利きの選手（およそ10人に1人）は、左サイドからのクロスとシュートが少し強く（+5）、右サイドからは少し弱くなります（−3）。エースにはボールが集まりやすく、シュートが+4されます。キャプテンがピッチにいると、味方全員の能力が+2されます。</li>
 <li>10月〜2月は、練習の手札にときどきカード「スカウト」が出ます（使わなければそのターンで消えます）。ショップでお金を払って、好きなときにスカウトに行くこともできます。スカウトに行くと県を選び（そこでスカウト1回分を使います）、その県の中学生10人（10月の初めに決まり、ふつうの新入生と同じ強さ）から1人に声をかけられます。成功率は学校ランクで決まり、弱小で10%、中堅で30%、強豪で60%、名門で80%。失敗しても、また同じ県に行けば同じ選手にもう一度声をかけられ、そのたびに成功率が10%上がります。行った県には✓が付きます。成功した選手は4月に入部し、新入生の定員より多いときは抽選になります。</li>
 <li>学校ランクは、その年に一度上がったランクより下には、年度が変わるまで下がりません。</li>
@@ -6151,7 +6157,7 @@ function auStep(mo,ms){
   const day=today(),mk=S.year+':'+day.m;
   if(AU.mo!==mk){AU.mo=mk;AU.fp=0;AU.nb=0;autoLineup();
     const best=f=>S.players.filter(p=>XI().includes(p.id)).sort((a,b)=>f(b)-f(a))[0]||S.players[0];
-    if(!P(S.ace))S.ace=best(p=>p.pow+p.tec+(isF(p.pos)?20:0)).id;if(!P(S.capt))S.capt=best(p=>p.spi).id;
+    if(!P(S.ace))S.ace=best(p=>p.spi+p.tec+(isF(p.pos)?20:0)).id;if(!P(S.capt))S.capt=best(p=>ovr(p)+p.grade*5).id;
     AU.sh=['team','rel','sct','card','rm','book','item'];}
   if(AU.sh)return auShop();
   if(S.tab!=='home'){S.tab='home';render();return .5;}
@@ -6436,6 +6442,14 @@ function calFix(){
   if(S.match&&(!TOURS[S.match.ctx.id]||['ktn','sj'].includes(S.match.ctx.id)))S.match.ctx={type:'pm',id:'pm'};
   if(S.turn&&(S.hw!==h||today().t==='m')){S.disc.push(...S.hand);S.hand=[];S.turn=null;}
 }
+/* saves made with スピリット in the place of オフェンス (no S.st2): オフェンス comes from what made a good attacker until then, and a keeper's
+   スピリット goes into テクニック; then all are moved by the same few levels, so that nobody's 総合値 changes. o: his 総合値 before */
+const OLDW={GK:{blk:.4,spd:.2,spi:.25,tec:.1,sta:.05},CB:{blk:.4,pow:.15,spd:.15,tec:.1,sta:.1,spi:.1},SB:{spd:.25,blk:.25,tec:.2,sta:.2,spi:.1},MF:{tec:.35,sta:.2,spd:.15,blk:.1,pow:.1,spi:.1},SH:{sta:.3,spd:.25,tec:.25,blk:.1,spi:.1},WG:{spd:.35,tec:.3,sta:.15,pow:.1,spi:.1},CF:{pow:.4,tec:.2,spd:.15,spi:.15,sta:.1}};
+function newOff(p,set){
+  const o=Math.round(STK.reduce((t,k)=>t+p[k]*(OLDW[p.pos][k]||0),0)),F=isF(p.pos),M=isM(p.pos),v=F?.4*p.pow+.4*p.tec+.2*p.spi:M?.5*p.tec+.5*p.spi:p.pos==='SB'?.3*p.tec+.5*p.spi:p.pos==='CB'?.25*p.tec+.4*p.spi:.4*p.spi;
+  if(p.pos==='GK')set(p,'tec',Math.max(p.tec,p.spi));set(p,'spi',v);
+  for(let i=0;i<4;i++){const d=o-ovr(p);if(!d)break;STK.forEach(k=>{if(W[p.pos][k])set(p,k,p[k]+d);});}
+}
 function fixSave(){
   {const L=[...S.players,...(S.scp?Object.values(S.scp.pf).flat():[])].filter(Boolean);
     if(S.expv!==EXPV){L.forEach(p=>STK.forEach(k=>{p.ex[k]=Math.round(p.ex[k]*EXPK/4.5);}));S.expv=EXPV;}/* saves without it: the same curve at EXPK 4.5 */
@@ -6443,6 +6457,12 @@ function fixSave(){
   if(!S.r4){if(S.rk&1)S.rx+=RKD[S.rk-1][2];S.rk=RKS[S.rk>>1];if(S.rkTop!=null)S.rkTop=RKS[S.rkTop>>1];S.r4=1;}/* saves made with eight ranks: the points so far are kept */
   S.hist=(S.hist||[]).filter(h=>{const x=/^学校ランク ([GFEDCBAS]) に(昇格|降格)$/.exec(h.t||'');if(!x)return 1;const i=RANKS.indexOf(x[1]);h.t=`学校ランク「${rkN(i)}」に${x[2]}`;return x[2]==='昇格'?!(i&1):i&1;});/* letters, in saves made before the four names */
   if(S.players.some(p=>!p.apt||!p.apt.SH||!p.apt.WG))fixPos();
+  if(!S.st2){
+    const set=(p,k,l)=>{l=cl(Math.round(l),1,100);const o=p[k];if(l===o)return;const g=x=>x<100?CUM[x+1]-CUM[x]:0,f=g(o)?(p.ex[k]-CUM[o])/g(o):0;setLv(p,k,l);p.ex[k]+=Math.floor(cl(f,0,.99)*g(l));};
+    [...S.players,...(S.scp?Object.values(S.scp.pf).flat():[])].filter(Boolean).forEach(p=>newOff(p,set));
+    (S.alu||[]).forEach(a=>{const p=aluP(a);newOff(p,(q,k,l)=>{q[k]=cl(Math.round(l),1,100);});a.s=STKO.map(k=>p[k]);});
+    const w=o=>{if(!o||typeof o!=='object')return;if(Array.isArray(o.pl))o.pl.forEach(q=>{if(q&&q.d&&/GK|WG|CF/.test(q.p))[q.d[2],q.d[5]]=[q.d[5],q.d[2]];});else Object.values(o).forEach(w);};/* players of other schools: what each position is best at */
+    w({...S,players:0,alu:0,match:0,deck:0});S.st2=1;}
   calFix();kitUse();if(S.pend==='adv'){S.turn=null;advanceHalf([]);S.pend=null;}
   const ids=new Set(S.deck.map(c=>c.u));['draw','disc','hand'].forEach(n=>S[n]=S[n].filter(u=>ids.has(u)));const inP=new Set([...S.draw,...S.disc,...S.hand]);S.deck.forEach(c=>{if(!inP.has(c.u))S.disc.push(c.u);});
 }
