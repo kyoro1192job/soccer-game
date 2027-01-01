@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="サッカー部監督">
-<script>window.GVER='1/2 01:24';(()=>{
-const V='b1ad045b77';let touched=false,found='',ready='',at=0,bar=null,later='';
+<script>window.GVER='1/2 01:27';(()=>{
+const V='0d846b1701';let touched=false,found='',ready='',at=0,bar=null,later='';
 addEventListener('pointerdown',()=>{touched=true;},true);addEventListener('keydown',()=>{touched=true;},true);
 const mem=(k,v)=>{try{if(v!==undefined)sessionStorage.setItem(k,v);return sessionStorage.getItem(k);}catch(e){return null;}};
 /* the new page goes into the browser's store first, so the reload shows it; a server that still hands out the old one is asked again later */
@@ -5626,7 +5626,11 @@ function drawGym(dt){
 }
 /* a touch beside the cards takes away what lies over the practice, the next one brings it back */
 function gySee(v){GY.see=v?1:0;document.body.classList.toggle('gymsee',!!v);}
-document.addEventListener('click',e=>{if(!GY.on)return;if(GY.see){if(!e.target.closest('.top,nav.bn'))gySee(0);}else if(e.target.matches('.main.home,.deckp,.hcards,.dleft,.dright'))gySee(1);});
+/* a press on the practice itself puts the cards away, any press brings them back. Not one that only misses a card, nor one right after another press
+   (gap: ms): that is the last of some quick taps through the notices of a card */
+const GYTAP={gap:600,t0:0,t1:0};
+document.addEventListener('click',()=>{GYTAP.t0=GYTAP.t1;GYTAP.t1=performance.now();},true);
+document.addEventListener('click',e=>{if(!GY.on)return;if(GY.see){if(!e.target.closest('.top,nav.bn'))gySee(0);}else if(e.target.matches('.main.home')&&GYTAP.t1-GYTAP.t0>GYTAP.gap)gySee(1);});
 
 /* the little stage of the look editor, drawn with the renderer of the match */
 function mkPv(g){
