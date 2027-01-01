@@ -241,7 +241,9 @@ body.inmatch{overflow:hidden}
 .mordw .qd{outline:4px dashed #f08c00;outline-offset:1px}.mordw .qd::after{content:'交代待ち';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#f08c00;color:#fff;font-size:10px;font-weight:800;border-radius:3px;padding:0 4px;white-space:nowrap}.mordw .sbt.qd{position:relative}
 .mord .fc.sw,.mord .sbt.sw,.ord .fc.sw,.ord .sbt.sw{border-color:#ff4d6d;box-shadow:0 0 0 4px #ff4d6d;animation:swp .8s ease-in-out infinite alternate}@keyframes swp{to{box-shadow:0 0 0 5px #ff4d6d88}}
 .ord.moppo .otitle{color:#b3261e}
-.box.mres p{margin:0 0 4px;font-size:14px;line-height:1.45}.box.mres h2{margin-bottom:6px}
+/* the result after a match: the notes fit in one screen together with the OK button (fitRes), which is always in view */
+.box.mres{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;max-height:calc(var(--vh) - 24px - 2*env(safe-area-inset-bottom))}.box.mres p{font-weight:700;margin:0 0 4px;font-size:14px;line-height:1.45;break-inside:avoid}.box.mres h2{margin-bottom:6px}.mrn{min-height:0;overflow:hidden auto;overscroll-behavior:contain}.mrn.two{columns:2;column-gap:22px}
+@media(orientation:landscape) and (max-height:600px){.box.mres.wide{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;gap:6px 12px;padding:10px 16px;max-width:min(860px,100vw - 2*max(16px,env(safe-area-inset-left),env(safe-area-inset-right)));max-height:calc(var(--vh) - 16px - 2*env(safe-area-inset-bottom))}.box.mres h2{margin:0;align-self:center}.box.mres .row{grid-area:1/2;margin:0}.box.mres .row button{min-width:110px}.mrn{grid-area:2/1/3/3}}
 .mord .pd2 .hint .fhp{width:100%;margin-top:2px}.mord .pd2 .skr{margin:2px 0 0;gap:2px 3px}.pd2 .skc.gen{background:var(--yl);color:#14261c;font-weight:800}.ord .pd2 .skr{margin:2px 0 0;gap:2px 3px}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}.mord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}
 .mordw>.ord{width:min(100%,940px);height:100%}.mordw>.ord{position:relative}.otitle .obk{min-height:0;padding:3px 18px;font-size:14px;background:#14543a;color:#fff}
 .mordw>.prv{grid-template:"title title" auto "a b" minmax(0,1fr) "f f" auto/minmax(0,1fr) minmax(0,1fr);gap:5px 0}
@@ -351,7 +353,7 @@ body.inmatch{overflow:hidden}
 .res{border-radius:4px;padding:16px;text-align:center;color:#fff}
 .res.win{background:var(--tl)}.res.lose,.res.draw{background:#4c5568}
 .res h2{font-size:40px}
-.res p{margin:6px 0}
+.res p{margin:6px 0}.res p,.htb>p{font-weight:800}.res p>span{display:inline-block}
 .htb{background:var(--tl);color:#fff;border-radius:4px;padding:12px;display:grid;gap:8px}
 .htb h2{margin:0}
 /* modal */
@@ -2786,7 +2788,7 @@ function apart(m){
 const owner=m=>m.ball.own?findA(m,m.ball.own[0],m.ball.own[1]):null;
 /* how long he needs to bring the ball under control and look up: less with somebody on him, or in front of the goal */
 function tch(m,a){const d=Math.min(...m.sides[1-a.t].fld.map(q=>dist(q,a)));return dep(a.t,a.x)>.8?.1+rnd()*.25:d<2?.3+rnd()*.55:d<5?.55+rnd()*.7:.85+rnd()*1.1;}
-function give(m,a,cd){const b=m.ball;b.own=[a.t,a.id];b.fl=null;b.vx=b.vz=b.vy=0;b.last=a.t;b.e=1;a.kk=null;b.fa=Math.atan2(a.hz,a.hx);if(m.pt!==a.t){m.pt=a.t;m.tr=m.simt;m.jk=null;}a.ft=a.hw=0;m.att=a.t;a.cd=cd??tch(m,a);a.dr=null;m.touch=[a.t,a.id];}
+function give(m,a,cd){const b=m.ball;b.own=[a.t,a.id];b.fl=null;b.vx=b.vz=b.vy=0;b.last=a.t;b.e=1;a.kk=null;b.fa=Math.atan2(a.hz,a.hx);if(m.pt!==a.t){m.pt=a.t;m.tr=m.simt;m.jk=null;}a.ft=a.hw=0;m.att=a.t;a.cd=cd??tch(m,a);a.dr=a.fe=a.du=null;a.bt=0;m.touch=[a.t,a.id];}
 const freeB=(m,vx,vz,vy=0)=>{const b=m.ball;b.own=null;b.fl=null;b.vx=vx;b.vz=vz;b.vy=vy;};
 /* a kick from where the ball is to b in T seconds. air: through the air (else along the grass, slowing down) */
 function kick(m,a,k,to,T,o={}){
@@ -2906,7 +2908,7 @@ function aim(m){
       const h=keepN(T,'chs',T.fld.filter(a=>a.stun<=0),o),L=T.fld.filter(a=>a.stun<=0).sort((p,q)=>(p===h?-1:dist(p,o))-(q===h?-1:dist(q,o))),go=press||bd<(park?.55:.74+nd*.1)||tr&&dist(h||o,o)<9,own=bd<.27||Math.hypot(goalX(1-t)-o.x,o.z)<17;
       L.slice(0,press||tr&&bd>.45&&!park?2:1).forEach((a,i)=>{const d=dist(a,o);if(i===0&&!go&&d>5||i>0&&d>11)return;const gx=-goalX(t),dx=gx-o.x,dz=-o.z,l=Math.hypot(dx,dz)||1;let ld=Math.min(.5,d*.07);
         /* he does not dive in: he stands off between the ball and the goal and waits (m.jk: until when), unless there is help, danger or a bad touch */
-        let k=.75,sw=0;if(i===0&&d<6){if(!m.jk||m.jk.id!==a.id||m.jk.o!==o.id)m.jk={id:a.id,o:o.id,t:m.simt+(d<1.8&&m.simt>=(o.safe||0)?.1+rnd()*.25/* he is at him already: he goes in */:(press?.8:tr?.7:own?.7:1.15)*(.5+rnd()*1.2))};
+        let k=.75,sw=0;if(i===0&&d<6){if(!m.jk||m.jk.id!==a.id||m.jk.o!==o.id)m.jk={id:a.id,o:o.id,t:m.simt+(d<1.8&&m.simt>=(o.safe||0)?.1+rnd()*.25/* he is at him already: he goes in */:(press?.6:tr?.5:own?.5:.75)*(.5+rnd()*1.2))};
           const hlp=L[1]&&dist(L[1],o)<2.2&&m.simt>m.jk.t-.6;if(own&&d<1.2||hlp)m.jk.t=Math.min(m.jk.t,m.simt);if(m.simt<m.jk.t){const u=cl((m.jk.t-m.simt)/1.4,0,1);k=(own?2.1:2.2)+u*(own?.6:1)+.2*Math.sin(m.simt*2.6+a.num);/* he waits, and comes nearer little by little */sw=.45*Math.sin(m.simt*2.2+a.num*1.7)*cl(3-Math.hypot(o.vx,o.vz),0,1);}}
         /* from behind he runs round him, not through him */
         if(k>1&&(a.x-o.x)*dx<0&&!own&&L.some(q=>q!==a&&(q.x-o.x)*dx>0&&dist(q,o)<13)){/* others are between him and the goal: he only keeps him busy from where he is */setT(a,o.x+o.vx*.4+(a.x-o.x)/(d||1)*2.4,o.z+o.vz*.4+(a.z-o.z)/(d||1)*2.4,d>3.5?1:0);return;}
@@ -2976,8 +2978,10 @@ function decide(m,p){
   const t=p.t,D=dirT(t),T=m.sides[t],O=m.sides[1-t],tac=T.tac,gx=goalX(t),gd=Math.hypot(gx-p.x,p.z),dp=dep(t,p.x),l=laneOf(t,p.z);
   let press=99,ahead=12;for(const q of O.fld){const d=dist(q,p);if(d<press)press=d;const f=(q.x-p.x)*D;if(f>-.5&&f<9&&Math.abs(q.z-p.z)<3.2)ahead=Math.min(ahead,d);}
   p.cd=.22+rnd()*.28;p.pc=1;
+  /* the feint is made (fe: the side he now goes past him on) */
+  if(p.fe){const s=p.fe;p.fe=null;p.dr={x:cl(p.x+D*5.5,-HL+1,HL-1),z:cl(p.z+s*3.6,-HW+1,HW-1)};p.pc=1.16;p.cd=.6;if(rnd()<.5)runs(m,t,dp);return;}
   /* room: metres to the first of them in his way forward; thr: nobody is left between him and the goal */
-  let room=20;for(const q of O.fld){const f=(q.x-p.x)*D;if(f>-.5&&Math.abs(q.z-p.z)<2.5+f*.25)room=Math.min(room,Math.max(0,f));}
+  let room=20,bq=null;for(const q of O.fld){if(p.bt>m.simt&&q.stun>.3&&dist(q,p)<2.2){bq=q;continue;}/* the one he has just beaten */const f=(q.x-p.x)*D;if(f>-.5&&Math.abs(q.z-p.z)<2.5+f*.25)room=Math.min(room,Math.max(0,f));}
   /* last: only one or two of them are left to beat: he takes them on */
   const last=dp>.5&&p.pos!=='CB'&&p.pos!=='GK'&&O.fld.filter(q=>(q.x-p.x)*D>.5).length<3;
   const thr=dp>.5&&p.pos!=='GK'&&O.fld.every(q=>(q.x-p.x)*D<.5||segD(q,p,{x:gx,z:0})>3.4);
@@ -3007,6 +3011,8 @@ function decide(m,p){
   }
   /* from the by-line back to somebody who comes from behind, on the ground */
   if(dp>.87&&Math.abs(p.z)>5){const c=T.fld.filter(q=>q!==p&&dep(t,q.x)<dp-.02&&dep(t,q.x)>.74&&Math.abs(q.z)<10&&O.fld.every(z=>laneD(z,p,q)>1&&dist(z,q)>1.4));if(c.length&&rnd()<.6){const q=pick(c);m.np.n+=2;return wind(m,p,'pas',q.x,q.z,{q:q.id});}}
+  /* he has just got past somebody: on with it at full speed, as long as nobody is in his way */
+  if(p.bt>m.simt&&room>1.7&&dp<.94&&p.pos!=='CB'){const k=dp>.62&&!(Math.abs(l)>.5&&dp<.84)?.3:0;const sd=bq&&(bq.x-p.x)*D>-.2&&Math.abs(bq.z-p.z)<1.3?(Math.abs(p.z)>HW-3?-Math.sign(p.z):p.z>bq.z?1:-1)*3.2:0;p.dr={x:cl(p.x+D*6,-HL+1,HL-1),z:cl(p.z*(1-k)+sd,-HW+1.5,HW-1.5)};p.pc=1.07;p.cd=.25+rnd()*.15;if(rnd()<.5)runs(m,t,dp);return;}
   /* the best pass */
   let best=null,bs=-1e9;
   for(const q of dp<.45&&p.pos!=='GK'?[...T.fld,goalie]:T.fld){
@@ -3032,12 +3038,15 @@ function decide(m,p){
   }
   /* a runner to send away */
   if(rnd()<.85){const r=T.fld.find(q=>q.run&&q!==p&&dist(q,p)<29&&dep(t,q.run.x)>dp&&offBy(m,q)<.6);if(r)return wind(m,p,'pas',r.x+D*4,r.z,{q:r.id,thr:1});}
-  const ds=(ahead/12)*2.6*(1+(p.e.tec-50)/220)+(press>4?1.2:0)+(tac.atk==='mid'?.9:tac.atk==='poss'?-.7:0)+(hs(p,'drb')?.7:0)+rnd()*1.1-(p.pos==='CB'?1.6:0)+(dp>.75?.6:0)+(p.pos==='CB'?0:p.pos==='WG'?1.2:p.pos==='SH'?.95:.7)+(dp>.42&&p.pos!=='CB'?cl((room-6)*.2,0,2)*(gn<0?.5:1):0)+(last?1.3:0);
+  /* one: a single man in front of him, and room behind that one; tk: how much he likes to take him on */
+  const F=O.fld.filter(q=>(q.x-p.x)*D>-.5&&dist(q,p)<7.5&&Math.abs(q.z-p.z)<5),one=F.length===1&&dist(F[0],p)<5&&dp>.3,tk=p.pos==='CB'?0:cl((p.pos==='WG'?.85:p.pos==='SH'||p.pos==='CF'?.7:p.pos==='SB'?.4:.5)+(hs(p,'drb')?.25:0)+(tac.atk==='mid'?.1:tac.atk==='poss'?-.15:0)+(p.e.tec-50)/250,.1,1);
+  const go=one&&!nr&&gn>=0&&dist(F[0],p)>1.3&&m.simt>(p.nto||0)&&rnd()<tk*DU.on;if(one)p.nto=m.simt+1;/* asked once */
+  const ds=(ahead/12)*2.6*(1+(p.e.tec-50)/220)+(press>4?1.2:0)+(tac.atk==='mid'?.9:tac.atk==='poss'?-.7:0)+(hs(p,'drb')?.7:0)+rnd()*1.1-(p.pos==='CB'?1.6:0)+(dp>.75?.6:0)+(p.pos==='CB'?0:p.pos==='WG'?1.2:p.pos==='SH'?.95:.7)+(dp>.42&&p.pos!=='CB'?cl((room-6)*.2,0,2)*(gn<0?.5:1):0)+(last?1.3:0)+(one?tk*.8:0);
   if((p.pos==='CB'||p.pos==='SB')&&press<1.8&&(dp<.25&&bs<2||dp<.42&&Math.abs(p.z)>HW-8&&bs<3.2)){if(rnd()<.6)return wind(m,p,'lng',p.x+D*20,p.z);
     const s=p.z<0?-1:1;const x=p.x+D*(6+rnd()*10);kact(m,p,.5,{pw:1},x,s*(HW+3));return kick(m,p,'clr',{x,z:s*(HW+3)},1.1,{air:1,s:'hit',v:.5,f:{}});}
-  if(best&&bs>ds+.6){if(nr)m.np.n++;m.lb=dep(t,best.x)<dp-.02?{t,n:m.lb&&m.lb.t===t?m.lb.n+1:1}:null;p.ot=!nr&&dp>.35&&dp<.84&&p.pos!=='CB'&&best!==goalie&&dist(best,p)<15&&dep(t,best.x)>dp-.03&&rnd()<.38;return wind(m,p,'pas',best.x,best.z,{q:best.id});}
+  if(best&&bs>ds+.6&&!go){if(nr)m.np.n++;m.lb=dep(t,best.x)<dp-.02?{t,n:m.lb&&m.lb.t===t?m.lb.n+1:1}:null;p.ot=!nr&&dp>.35&&dp<.84&&p.pos!=='CB'&&best!==goalie&&dist(best,p)<15&&dep(t,best.x)>dp-.03&&rnd()<.38;return wind(m,p,'pas',best.x,best.z,{q:best.id});}
   /* wide near the goal and nobody there yet: he keeps the ball and waits for the others (hw: how often already) */
-  if(dp>.68&&Math.abs(l)>.4&&!tr&&press>1.7&&(p.hw||0)<3&&T.fld.filter(q=>q!==p&&dep(t,q.x)>.8&&Math.abs(q.z)<12).length<2){p.hw=(p.hw||0)+1;p.pc=.35;p.dr={x:p.x+D*1.2,z:p.z};p.cd=.4+rnd()*.35;return;}
+  if(!go&&dp>.68&&Math.abs(l)>.4&&!tr&&press>1.7&&(p.hw||0)<3&&T.fld.filter(q=>q!==p&&dep(t,q.x)>.8&&Math.abs(q.z)<12).length<2){p.hw=(p.hw||0)+1;p.pc=.35;p.dr={x:p.x+D*1.2,z:p.z};p.cd=.4+rnd()*.35;return;}
   p.hw=0;
   /* carry it on, away from the nearest defender, towards the goal near it */
   let nz=null,nd=9;for(const q of O.fld){const d=dist(q,p);if(d<nd&&(q.x-p.x)*D>-1){nd=d;nz=q;}}
@@ -3045,7 +3054,7 @@ function decide(m,p){
   if(dp>.66&&!wide)dz+=-p.z*.28;if(wide&&Math.abs(p.z)>HW-3)dz=-Math.sign(p.z)*1;if(dp>.88)dz=-Math.sign(p.z)*5;
   p.dr={x:cl(p.x+D*(dp>.9?.5:6),-HL+1,HL-1),z:cl(p.z+dz,-HW+1.2,HW-1.2)};p.cd=.45+rnd()*.45;
   /* with room he jogs along with his head up; somebody stands in front of him: he slows down, then goes past at full speed */
-  if(nz&&nd<3.6){const on=dp>.45&&(last||p.pos==='WG'||p.pos==='SH'||p.pos==='CF'||tac.atk==='mid'||hs(p,'drb'))&&rnd()<(last?.88:p.pos==='WG'||p.pos==='SH'?.72:.48);p.pc=on?1.12:.5;if(on){p.dr.z=cl(p.z+(p.z>nz.z?1:-1)*3.4,-HW+1.2,HW-1.2);p.cd=.7;}else{p.dr.x=p.x+D*(nd<2.2?-.6:1.2);p.dr.z=cl(p.z+(p.z>nz.z?1:-1)*1.6,-HW+1.2,HW-1.2);p.cd=.35+rnd()*.3;}}
+  if(nz&&nd<(go?5.2:4.2)){const on=go||dp>.3&&rnd()<(last?.9:one?tk:tk*.6);p.pc=on?.85:.5;if(on){/* a step to one side, then past him on the other (fe) */const s=Math.abs(p.z)>HW-3.5?-Math.sign(p.z):Math.abs(p.z-nz.z)>1.2||rnd()<.5?(p.z>nz.z?1:-1):(p.z>nz.z?-1:1);p.fe=s;p.dr={x:p.x+D*2,z:cl(p.z-s*2.4,-HW+1,HW-1)};p.cd=.24;}else{p.dr.x=p.x+D*(nd<2.2?-.6:1.2);p.dr.z=cl(p.z+(p.z>nz.z?1:-1)*1.6,-HW+1.2,HW-1.2);p.cd=.35+rnd()*.3;}}
   else p.pc=tr||ahead>9&&dp>.5?1:.72;
   if(rnd()<(dp>.45?.75:.5))runs(m,t,dp);
 }
@@ -3171,28 +3180,36 @@ function aerial(m,f){
     fx('hit',{v:.4});kick(m,B,'clr',{x:e.x+D*(13+rnd()*9),y:BR,z:cl(e.z+s2*rnd()*16,-HW-5,HW+5)},1.25,{air:1,f:{}});return;}
   B.st.t+=cont?1:0;give(m,B,.35);
 }
-/* the defender on the ball goes in */
+/* the defender on the ball goes in. Unless the other runs at him, or is about to kick, they are body to body first for a moment (o.du: with whom,
+   until when) and only then it is decided. DU: p his chance to win the ball at equal values, pt the same against one who takes him on at speed;
+   cl how often he keeps it himself, fl a foul; bt seconds the one who got past him goes on at full speed (o.bt),
+   on how often a player who likes it takes on a single man in front of him */
+const DU={p:.44,pt:.36,cl:.74,fl:.042,bt:1.8,t:[.3,.35],on:.8};
 function tackles(m,o){
   if(o.pos==='GK'||m.simt<(o.safe||0))return;
+  let dq=null;if(o.du){dq=findA(m,1-o.t,o.du.id);if(!dq||dq.stun>0||dist(dq,o)>1.6)o.du=dq=null;else if(m.simt<o.du.t){/* they push each other */const s=Math.sin(m.simt*19)*.16,l=dist(dq,o)||1,nx=(dq.x-o.x)/l,nz=(dq.z-o.z)/l;o.vx+=nx*s;o.vz+=nz*s;dq.vx+=nx*s;dq.vz+=nz*s;return;}}
   for(const q of m.sides[1-o.t].fld){
-    if(q.stun>0||dist(q,o)>1.25)continue;
+    if(dq?q!==dq:q.stun>0||dist(q,o)>1.25)continue;
     /* only who goes for it (m.jk is over), or is run at */
-    if(!(o.pc>1)&&(!m.jk||m.jk.id!==q.id||m.simt<m.jk.t)&&!q.go2)continue;
-    const T=m.sides[q.t],va=atkV(o,'drb',m),vb=defV(q,'drb',m),D=dirT(o.t),inBox=dep(o.t,o.x)>1-BOXD/(2*HL)&&Math.abs(o.z)<BOXW,r=rnd(),fl=.05+(T.tac.def==='press'?.015:0);
+    if(!dq&&!(o.pc>1)&&(!m.jk||m.jk.id!==q.id||m.simt<m.jk.t)&&!q.go2)continue;
+    if(!dq&&!(o.pc>1)&&!o.kk){const d=DU.t[0]+rnd()*DU.t[1];o.du={id:q.id,t:m.simt+d};o.fe=null;o.pc=.55;o.cd=Math.max(o.cd,d+.05);act(o,'duel',m,d);act(q,'duel',m,d);fx('bump',{v:.3,x:o.x,z:o.z});return;}
+    const at=o.pc>1;o.du=null;
+    const T=m.sides[q.t],va=atkV(o,'drb',m),vb=defV(q,'drb',m),D=dirT(o.t),inBox=dep(o.t,o.x)>1-BOXD/(2*HL)&&Math.abs(o.z)<BOXW,r=rnd(),fl=DU.fl+(T.tac.def==='press'?.012:0);
     o.safe=m.simt+.9;
     if(r<fl*(inBox?.32:1)){/* a foul */
       act(q,'slide',m,.8,{c:.1});act(o,'fall',m,1.3,{c:.15});q.stun=1.2;fx('whistle',{v:.8});fx('bump',{v:.6});
       if(inBox){say(m,o.t,`${q.sn}のファウル！ PKだ！`,{});fx('cr',{c:'oo',t:o.t,v:1.1,at:.1});m.bn={k:'pk'+m.simt,ty:'bn',c:'ab'[o.t],b:'PK！',s:m.sides[o.t].name};return restart(m,'pk',o.t,goalX(o.t)-D*PKD,0);}
       say(m,o.t,`${q.sn}のファウル。フリーキック`);return restart(m,'fk',o.t,o.x,o.z);
     }
-    if(rnd()<duel(.33+(T.tac.def==='press'?.02:pkd(m,q.t)*.5),vb-va,68,.06,.8)){
+    if(rnd()<duel((at?DU.pt:DU.p)+(T.tac.def==='press'?.02:pkd(m,q.t)*.5),vb-va,68,.08,.82)){
       const sl=rnd()<.35;act(q,sl?'slide':'kick',m,sl?.7:.4,{c:.08});o.stun=.75;q.st.t++;fx('bump',{v:.5,x:o.x,z:o.z});
-      if(rnd()<(Math.abs(o.z)>HW-6?.3:.62)&&!sl){near2(q,o.x,o.z,.4);give(m,q,.3);q.safe=m.simt+.5;}
+      if(rnd()<(Math.abs(o.z)>HW-6?.45:DU.cl)&&!sl){near2(q,o.x,o.z,.4);give(m,q,.3);q.safe=m.simt+.8;}
       else{freeB(m,-D*rnd()*6+D*2,Math.abs(o.z)>HW-8&&rnd()<.85?Math.sign(o.z)*(8+rnd()*4):(rnd()*2-1)*8);m.ball.last=rnd()<.7?q.t:o.t;}
       if(rnd()<.4)say(m,q.t,`${q.sn}がボールを奪う！${vsT(vb,va,o.sn)}`);return;
     }
-    q.stun=.7;m.jk=null;/* and he waits again */if(rnd()<.35)say(m,o.t,`${o.sn}が${q.sn}を抜いた！${vsT(va,vb,q.sn)}`);
-    if(rnd()<.45&&!o.kk)o.cd=0;return;
+    /* he does not get the ball: he lunges past it, and the other is away */
+    {const sl=at&&rnd()<.3;act(q,sl?'slide':'block',m,sl?.7:.4,{c:.06});q.stun=sl?1.05:.85;}m.jk=null;if(o.kk){q.stun=.5;return;}/* the ball is as good as played */o.bt=m.simt+DU.bt;if(rnd()<.35)say(m,o.t,`${o.sn}が${q.sn}を抜いた！${vsT(va,vb,q.sn)}`);
+    if(!o.kk)o.cd=0;return;
   }
 }
 
@@ -3644,7 +3661,7 @@ async function endMatch(){
   notes.push(...expN,...learned);
   advanceHalf(notes);
   save();render();
-  await ask(notesHTML(when,notes),[{t:'OK'}],'wide mres');
+  await ask(notesHTML(when,notes).replace('</h2>','</h2><div class="mrn">')+'</div>',[{t:'OK'}],'wide mres');
   busy=false;
   if(reward)await cardReward(reward,champ?'優勝の副賞！ レアカードを1枚選ぼう':won?'勝利のごほうび':'試合のふりかえり');
   save();render();
@@ -3846,6 +3863,7 @@ const LAND=P_({lean:.5,tL:-.65,tR:-.65,kL:1.2,kR:1.2,sL:-.45,sR:-.65,aL:.2,aR:.2
 const CHEER=P_({lean:-.06,kL:.25,kR:.25,sL:-2.85,sR:-2.85,aL:.5,aR:.5,eL:-.35,eR:-.35,hp:-.3});
 const CHEER2=P_({...CHEER,sL:-2.2,sR:-2.2,aL:.35,aR:.35,eL:-1.5,eR:-1.5});
 const SAD=P_({lean:.52,tL:-.4,tR:-.4,kL:.5,kR:.5,sL:-.42,sR:-.42,aL:.06,aR:.06,eL:-.12,eR:-.12,hp:.12});/* the face can still be seen */
+const DUELP=P_({lean:.3,tw:.2,tL:-.35,tR:.3,kL:.6,kR:.55,sL:-.45,sR:.35,aL:.95,aR:.8,eL:-.8,eR:-.7,hp:.2});
 const SLIDE=P_({lean:.1,dv:-1.02,tL:-1.15,tR:-.62,kL:1.75,kR:.12,sL:.7,sR:.3,aL:.75,aR:.6,eL:-.3,eR:-.3,hp:.45});
 const FALL=P_({lean:.1,dv:1.3,tL:.15,tR:-.2,kL:.5,kR:.9,sL:-2.3,sR:-2.0,aL:.5,aR:.4,eL:-.3,eR:-.5,hp:-.5});
 const BLKP=P_({lean:.12,tL:-.3,tR:-.55,kL:.75,kR:.2,sL:.5,sR:.5,aL:.55,aR:.55,eL:-.7,eR:-.7,hp:.15});
@@ -3873,6 +3891,7 @@ function actPose(a,m,base,f){
     case 'throw':P=kf(t,[[-.6,base],[-.3,THB],[-.05,THB],[.08,THF],[.3,THF],[.6,base]]);break;
     case 'slide':P=kf(t,[[-.2,base],[.04,SLIDE],[.5,SLIDE],[.8,LAND],[1,base]]);break;
     case 'fall':P=kf(t,[[-.2,base],[.14,FALL],[.8,FALL],[1.05,LAND],[1.3,base]]);break;
+    case 'duel':P=kf(t,[[0,base],[.12,DUELP],[Math.max(.13,c.d-.12),DUELP],[c.d,base]]);break;
     case 'block':P=kf(t,[[-.2,base],[0,BLKP],[.25,BLKP],[.5,base]]);break;
     case 'dive':P=kf(t,[[-.5,base],[-.24,GKR],[0,DIV[c.s>0?1:0]],[.45,DIV[c.s>0?1:0]],[.8,LAND],[1.05,GKR]]);break;
     case 'catch':P=kf(t,[[-.5,base],[-.16,c.h?CATCHH:CATCHP],[.1,c.h?CATCHH:CATCHP],[.35,HOLD],[.8,HOLD]]);break;
@@ -5051,7 +5070,7 @@ function statRows(p,x){return `<div class="srs${x?' x':''}">${STK.map(k=>{const 
 const VHELP={
  team:'<h2>部員について</h2><p>能力の下のバーは能力の数値（最大100）、×の数字は経験値の伸び率です。黄色の部分は練習指示の能力。一覧で上に緑の線がある部員は先発、下の点は特殊能力です。</p><p>能力は練習カードで得た経験値でレベルが上がります（レベルが高いほど次に必要な経験値が増加）。</p><p>毎月のはじめに決める「練習指示」で伸ばしたい能力を1つ選ぶと、その能力の伸び率が+50%になり、代わりに適性を上げたいポジションを選ぶと練習するたびにその適性が少しずつ上がり、練習カードに参加するたびにその能力にも経験値が入ります。</p><p>能力の横棒は0〜100の高さで、色はランク（G〜S）と同じです。右の「×」は経験値の伸び率で、性格に合った能力は+20%、練習指示した能力は+50%、天才は全能力+50%、調子で±10〜20%、体力が2未満だと半分になります。</p><p>特殊能力は1人5つまで。試合で活躍するとまれに覚え、ショップの秘伝書でも覚えさせられます。名前にカーソルを合わせると効果が出ます。</p><p>「適性」はポジションごとの向き不向き（G〜S）。入部したときのポジションの適性は必ずS。適性が低いポジションで出ると、試合での全能力が下がります（A -3%、B -6%、C -10%、D -15%、E -20%、F -25%、G -30%）。</p>',
  deck:'<h2>デッキについて</h2><p>練習日は毎ターン山札から手札を引き（学校ランクが上がるほど枚数が増えます）、エネルギー3を使ってカードを出します。使ったカードと残った手札は捨札へ。山札が尽きたら捨札を混ぜて山札に戻します。</p><p>カードは試合の勝利・毎月の選択・イベント・ショップで手に入ります。レリックは持っているだけで効果が続きます。</p>',
- order:'<h2>編成について</h2><p>選手をタップすると適性と能力が出ます。「入れ替え」を押すか、同じ選手をもう一度タップしてから、相手をタップすると入れ替わります（ピッチどうしは位置の交換、控えとベンチ外はベンチ入りの交代）。赤枠は適性D以下です。</p><p>選手名の横の★でエース（ボールが集まる・シュート+4）、Cでキャプテン（ピッチにいると味方全員の能力+2）に指名できます。◀▶で陣形を変えられます。矢印のしるしは、モチベーションがふつうでない選手にだけ付きます。</p>',
+ order:'<h2>編成について</h2><p>選手をタップすると適性と能力が出ます。「入れ替え」を押すか、同じ選手をもう一度タップしてから、相手をタップすると入れ替わります（ピッチどうしは位置の交換）。控えとベンチ外も、入れ替えの途中で「控え」「ベンチ外」のタブを切り替えれば入れ替えられます。「おまかせ」を押すか年度が替わると、控えは総合値の高い9人に戻ります。赤枠は適性D以下です。</p><p>選手名の横の★でエース（ボールが集まる・シュート+4）、Cでキャプテン（ピッチにいると味方全員の能力+2）に指名できます。◀▶で陣形を変えられます。矢印のしるしは、モチベーションがふつうでない選手にだけ付きます。</p>',
  shop:'<h2>ショップについて</h2><p>カード・レリック・秘伝書の品ぞろえは毎月入れ替わります。秘伝書は買ったときに覚えさせる部員を選びます。「メニュー整理」ではデッキからカードを1枚外せます（1回 ¥50,000）。</p>'};
 const helpBtn=k=>`<button class="qbtn" data-act="help" data-k="${k}" aria-label="説明">？</button>`;
 /* one player's details: used by the team screen (with controls) and by the pop-up player card (read only) */
@@ -5507,7 +5526,7 @@ function matchView(){
   let low;
   if(m.state==='over'){
     const w=m.winner,mvp=[...allA(A),...A.out].sort((a,b)=>actPt(b.st)-actPt(a.st))[0],q=mvp&&mvp.st;
-    low=`<div class="mcenter fin"><div class="mbox"><div class="res ${w===0?'win':w<0?'draw':'lose'}"><h2>${w===0?'勝利！':w<0?'引き分け':'敗戦…'}</h2><p class="fsc">${A.score} - ${B.score}</p>${m.pk?`<p>PK戦 ${m.pk[0]}-${m.pk[1]}</p>`:m.half>2?'<p>延長戦</p>':''}<p>${st}</p>${mvp&&actPt(q)?`<div class="mvp"><span class="fw">${face(mvp,64,0,mvp.pos)}</span><p>チーム最多活躍：${esc(mvp.sn)}<br>${[['得点',q.g],['アシスト',q.a],['シュート',q.s],['セーブ',q.v],['奪取',q.t]].filter(x=>x[1]).map(x=>x.join('')).join('・')}</p></div>`:''}${S.mt?'<div class="row" style="justify-content:center"><button class="big" data-act="mtgo">もう一度</button><button class="ghost" data-act="mtb">設定に戻る</button></div>':'<button class="big" data-act="mend" style="background:#fff;color:var(--ink);box-shadow:none">次へ</button>'}</div></div></div>`;
+    low=`<div class="mcenter fin"><div class="mbox"><div class="res ${w===0?'win':w<0?'draw':'lose'}"><h2>${w===0?'勝利！':w<0?'引き分け':'敗戦…'}</h2><p class="fsc">${A.score} - ${B.score}</p>${m.pk?`<p>PK戦 ${m.pk[0]}-${m.pk[1]}</p>`:m.half>2?'<p>延長戦</p>':''}<p>${st.split('　').map(x=>`<span>${x}</span>`).join('　')}</p>${mvp&&actPt(q)?`<div class="mvp"><span class="fw">${face(mvp,64,0,mvp.pos)}</span><p>チーム最多活躍：${esc(mvp.sn)}<br>${[['得点',q.g],['アシスト',q.a],['シュート',q.s],['セーブ',q.v],['奪取',q.t]].filter(x=>x[1]).map(x=>x.join('')).join('・')}</p></div>`:''}${S.mt?'<div class="row" style="justify-content:center"><button class="big" data-act="mtgo">もう一度</button><button class="ghost" data-act="mtb">設定に戻る</button></div>':'<button class="big" data-act="mend" style="background:#fff;color:var(--ink);box-shadow:none">次へ</button>'}</div></div></div>`;
   }else if(m.state==='pre')low=preView(m);
   else if(m.state==='break'){
     low=(MP==='ord'?matchOrder(m):MP==='opp'?matchOrder(m,1):'')+`<div class="mcenter"><div class="htb mbox"><h2>${clkT(m)}　${A.score}-${B.score}</h2><p style="margin:0">${st}</p>${tacCards(m)}${oppFav(m)}<p class="tmsg">${tacMsg()}</p><div class="row" style="justify-content:flex-end;margin:0"><button class="ghost" data-act="mp" data-v="opp">相手の編成</button><button class="ghost" data-act="mp" data-v="ord">編成・陣形・交代</button></div><button class="big" data-act="nset">${m.half===1?'後半':'延長戦'}へ</button></div></div>`;
@@ -5803,7 +5822,14 @@ function fit(e){
   st.overflow='hidden';
 }
 const fitAll=()=>{const l=app.querySelector('.tlist');if(l){l.style.zoom='';l.classList.toggle('nar',l.offsetWidth<410);}app.querySelectorAll('.tview>.panel,.sview>.panel,.vfull:not(.dbg),.rview>.rco').forEach(fit);};
-addEventListener('resize',()=>{fitAll();document.querySelectorAll('.fpick,.pbox,.nwb').forEach(fit);});
+/* the notes after a match: in two columns when they are too long for one, then smaller */
+function fitRes(){
+  const e=modalEl.querySelector('.mrn');if(!e)return;const over=()=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1,c=e.classList;
+  c.remove('two');e.style.zoom='';if(innerWidth>innerHeight&&over())c.add('two');
+  for(let z=.96;over()&&z>.63;z-=.04)e.style.zoom=z.toFixed(2);
+  if(over()){c.remove('two');e.style.zoom='';}/* never so far: then only the notes scroll */
+}
+addEventListener('resize',()=>{fitAll();document.querySelectorAll('.fpick,.pbox,.nwb').forEach(fit);fitRes();});
 function render(){const back=keepScroll(app,scrAt);drawAll();fitAll();back();}
 function drawAll(){auBar();
   if(TS.mto){document.body.classList.remove('inmatch','hasnav');app.innerHTML=testView();return;}
@@ -5829,7 +5855,7 @@ function drawAll(){auBar();
 function showModal(html,btns,cls){
   mcb=btns;
   modalEl.innerHTML=`<div class="box ${cls||''}" role="dialog" aria-modal="true">${html}<div class="row">${btns.map((b,i)=>`<button class="${b.cls||(i===0&&btns.length<4?'big':'ghost')}" data-act="mb" data-i="${i}">${b.t}</button>`).join('')}</div></div>`;
-  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));
+  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));else fitRes();
   modalEl.querySelector('button')?.focus({preventScroll:true});
 }
 /* ---------- the whole game by itself (自動プレイ): a year to watch ----------
