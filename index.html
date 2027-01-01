@@ -12,6 +12,51 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="サッカー部監督">
+<script>window.GVER='1/2 00:57';(()=>{
+const V='c6c69b4b3a';let touched=false,found='',ready='',at=0,bar=null,later='';
+addEventListener('pointerdown',()=>{touched=true;},true);addEventListener('keydown',()=>{touched=true;},true);
+const mem=(k,v)=>{try{if(v!==undefined)sessionStorage.setItem(k,v);return sessionStorage.getItem(k);}catch(e){return null;}};
+/* the new page goes into the browser's store first, so the reload shows it; a server that still hands out the old one is asked again later */
+async function load(){
+  if(ready===found)return true;
+  const r=await fetch(location.href.split('#')[0],{cache:'reload'});if(!r.ok||!(await r.text()).includes("const V='"+found+"'"))return false;
+  ready=found;return true;
+}
+function go(){
+  const n=mem('upd')===found+'2'?3:mem('upd')===found+'1'?2:1;if(n>2)return;/* never round and round */
+  mem('upd',found+n);if(n===1)location.reload();else location.replace('./?v='+found);
+}
+const title=()=>!!document.querySelector('.title'),modal=()=>!!document.querySelector('[role=dialog]');
+function show(){
+  const on=ready&&ready!==later&&(title()||document.querySelector('.home'))&&!modal();
+  if(!on){if(bar)bar.style.display='none';return;}
+  if(!bar){
+    bar=document.createElement('div');bar.setAttribute('role','status');
+    bar.style.cssText='position:fixed;z-index:60;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff;color:#14261c;border:2px solid #14543a;border-radius:4px;padding:6px 8px 6px 14px;font-weight:800;font-size:14px;white-space:nowrap';
+    bar.innerHTML='新しい版があります<button type="button" class="big" style="min-height:0;padding:6px 14px;font-size:14px">更新する</button><button type="button" class="ghost" style="min-height:0;padding:6px 10px;font-size:14px">あとで</button>';
+    const [a,b]=bar.querySelectorAll('button');a.onclick=e=>{e.stopPropagation();go();};b.onclick=e=>{e.stopPropagation();later=ready;show();};
+    document.body.append(bar);
+  }
+  const s=document.querySelector('.sched');/* under the calendar, clear of the hand */
+  bar.style.top=s?Math.max(8,s.getBoundingClientRect().bottom+8)+'px':'calc(8px + env(safe-area-inset-top))';bar.style.display='flex';
+}
+async function check(){
+  if(Date.now()-at<5000)return;at=Date.now();
+  try{
+    const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v===V)return;
+    found=v;if(!await load())return;
+    if(!touched&&(title()||!document.body||!document.querySelector('main,.title')))go();
+  }catch(e){}
+}
+check();
+/* a home-screen app comes back as it was left */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){later='';check();}});
+addEventListener('pageshow',e=>{if(e.persisted)check();});
+setInterval(()=>{if(!document.hidden)check();},3e5);
+setInterval(()=>{if(ready||bar)show();},1000);
+})();
+</script>
 <title>ピッチの頂へ 高校サッカー部監督記</title>
 <meta name="claude:search" content="高校サッカー部の監督になって3学年の部員を育て、県の頂点、全国、世界を目指す育成シミュレーション。練習はデッキ構築型のカードで、試合は3Dで観戦しながら作戦・交代・陣形で采配する。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -882,6 +927,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:landscape) and (max-height:600px){.frn b{line-height:1.15}.frn small{font-size:10px;line-height:1.15}}
 @media(orientation:landscape) and (max-height:600px) and (max-width:780px),(orientation:portrait){.frt{padding:3px 4px}.frh{gap:3px}.frh .fw .face{width:24px;height:24px}.frn b{font-size:12px;letter-spacing:-.06em}.frn{display:contents}.frn b{grid-area:1/2;white-space:nowrap}.frh>.rk{grid-area:1/3}.frn small{grid-area:2/1/3/4;font-size:10.5px}.frh>.rk{display:grid;gap:0;padding:1px 4px;font-size:12px;line-height:1.1;text-align:center}.frh>.rk small{font-size:10.5px}.frt .fl{display:none}.frt .fs{display:inline}.frt .apts{gap:1px}.frt .apts :is(.fr,.rk){font-size:9px;letter-spacing:-.07em}.frf{gap:2px}}
 @media(orientation:portrait){.frt{padding:5px 5px}.frg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tfin{position:relative}.gver{position:absolute;right:0;top:0;color:var(--mut);font-size:11px;line-height:24px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -5896,7 +5942,7 @@ function titleView(){
   <g transform="translate(276 134) rotate(-14 38 38) scale(3.300)">${BALLI.replace(/<\/?svg[^>]*>/g,'')}</g>
   </svg><h1>ピッチの頂へ</h1>
   <form class="tform" id="tf">${tcont()}${TS.sv?'<h2>はじめから</h2>':''}<div class="tf2"><div><label for="school">学校名</label><input type="text" id="school" maxlength="12" value="${esc(TS.nm||schoolName())}" required></div><div><label for="pref">都道府県・難易度</label><button class="pkb" type="button" id="pref" data-act="pfo">${prefLb()}</button></div><div><label for="coach">監督名</label><input type="text" id="coach" maxlength="12" value="${esc(TS.cn||coachName())}" autocomplete="off"></div></div><p class="pfn" id="pfn">${prefNote(TS.pf)}</p>
-  <button class="${TS.sv?'ghost':'big'}" type="submit" ${TS.st==='load'?'disabled':''}>監督に就任する</button>${tools()}${HELP}</form></div>`;
+  <button class="${TS.sv?'ghost':'big'}" type="submit" ${TS.st==='load'?'disabled':''}>監督に就任する</button>${tools()}<div class="tfin">${HELP}${window.GVER?`<small class="gver">${esc(window.GVER)} の版</small>`:''}</div></form></div>`;
 }
 const tools=()=>TS.st==='load'?'':`<div class="ttl"><b>見た目</b>${['部員','マネージャー','監督','海外選手'].map((n,i)=>`<button class="tlk" type="button" data-act="tfo" data-v="${i}" aria-label="${n}の見た目の設定">${n}</button>`).join('')}<b>その他</b><button class="tlk" type="button" data-act="mto">試合テスト</button><button class="tlk" type="button" data-act="apo">自動プレイ</button></div>`;
 function tcont(){
