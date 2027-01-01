@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="サッカー部監督">
-<script>window.GVER='1/2 00:57';(()=>{
-const V='c6c69b4b3a';let touched=false,found='',ready='',at=0,bar=null,later='';
+<script>window.GVER='1/2 01:02';(()=>{
+const V='443f9556c4';let touched=false,found='',ready='',at=0,bar=null,later='';
 addEventListener('pointerdown',()=>{touched=true;},true);addEventListener('keydown',()=>{touched=true;},true);
 const mem=(k,v)=>{try{if(v!==undefined)sessionStorage.setItem(k,v);return sessionStorage.getItem(k);}catch(e){return null;}};
 /* the new page goes into the browser's store first, so the reload shows it; a server that still hands out the old one is asked again later */
@@ -928,6 +928,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:landscape) and (max-height:600px) and (max-width:780px),(orientation:portrait){.frt{padding:3px 4px}.frh{gap:3px}.frh .fw .face{width:24px;height:24px}.frn b{font-size:12px;letter-spacing:-.06em}.frn{display:contents}.frn b{grid-area:1/2;white-space:nowrap}.frh>.rk{grid-area:1/3}.frn small{grid-area:2/1/3/4;font-size:10.5px}.frh>.rk{display:grid;gap:0;padding:1px 4px;font-size:12px;line-height:1.1;text-align:center}.frh>.rk small{font-size:10.5px}.frt .fl{display:none}.frt .fs{display:inline}.frt .apts{gap:1px}.frt .apts :is(.fr,.rk){font-size:9px;letter-spacing:-.07em}.frf{gap:2px}}
 @media(orientation:portrait){.frt{padding:5px 5px}.frg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tfin{position:relative}.gver{position:absolute;right:0;top:0;color:var(--mut);font-size:11px;line-height:24px;pointer-events:none}
+.pkg button.rc{position:relative;box-shadow:inset 0 0 0 2px var(--or)}.pkg em{position:absolute;right:4px;top:-8px;background:var(--or);color:#fff;font-style:normal;font-weight:800;font-size:10px;line-height:1;padding:3px 4px;border-radius:3px}.pkh button{white-space:nowrap;flex:none}@media(orientation:portrait){.pkh h2{font-size:17px}.pk3{gap:8px 4px}.fpn{display:grid}.fpr .pkb{width:8.6em}}@media(orientation:landscape) and (max-width:740px){.fpr .pkb{letter-spacing:-.08em;padding-right:15px!important}.fpr .pkb::after{right:3px}}
 </style>
 </head>
 <body>
@@ -2188,11 +2189,28 @@ async function cardReward(mode,title,done){
 }
 /* the options of a practice instruction select: an ability to grow (p.fo) or a position to practise (p.fap) */
 const foLb=p=>p.fap?`${PL(p.fap)}適性 ${aptR(apt(p,p.fap))}`:p.fo?STN[p.fo]+(PERS[p.per].k===p.fo?'★':''):'おまかせ';
+/* おすすめ: the instruction that should lift his overall value in a match the most within a month, at the place he plays now (his own one if he
+   is not in the line-up). n: practice cards in a month, x: what those cards give each ability on average. Nothing hidden (p.gt) is used */
+const RECO={n:18,x:600};
+function recoFo(p){
+  const s=slotOf(p).k,pos=APTO.includes(s)?s:p.pos,lv=e=>{const l=lvOf(e);return l>=100?100:l+(e-CUM[l])/(CUM[l+1]-CUM[l]);};
+  let best=PERS[p.per].k,top=0;
+  STK.forEach(k=>{
+    const q=1+(PERS[p.per].k===k?.2:0)+(p.gen?GENR:0),x=RECO.n*FOCUS.ex*(q+FOCUS.rate)+RECO.x*FOCUS.rate,e=p.ex[k]+RECO.x*q;
+    const g=(lv(Math.min(CUM[100],e+x))-lv(Math.min(CUM[100],e)))*(W[pos][k]||0)*aptK(p,pos);if(g>top){top=g;best=k;}
+  });
+  let a=apt(p,pos),n=RECO.n*APTX.pt+((p.aex&&p.aex[pos])||0);
+  if(a>=APTMAX)return top>0?best:APTNEAR[pos].filter(k=>apt(p,k)<APTMAX).sort((x,y)=>apt(p,y)-apt(p,x))[0]||best;/* nothing left to grow here: the next place */
+  while(a<APTMAX&&n>=APTX.cost[a])n-=APTX.cost[a++];
+  const e=APTE[a]+(a<APTMAX?(APTE[a+1]-APTE[a])*n/APTX.cost[a]:0);
+  return ovrAs(p,pos)*(e-aptK(p,pos))>top?pos:best;
+}
+const setFo=(p,v)=>{delete p.fo;delete p.fap;if(APTO.includes(v))p.fap=v;else if(v)p.fo=v;};
 /* choices drawn by the game (no native menu of the browser), above everything: opened by a .pkb button, data-act pfo/pko, chosen with pfs/pks */
 function showPick(h,html){pdlgEl.innerHTML=`<div class="box pkbox" role="dialog" aria-modal="true" aria-label="${h}"><div class="pkh"><h2>${h}</h2><button class="ghost" data-act="pdx">閉じる</button></div>${html}</div>`;pdlgEl.hidden=false;(pdlgEl.querySelector('.on')||pdlgEl.querySelector('button')).focus({preventScroll:true});}
 const pickPref=()=>showPick('都道府県・難易度',`<div class="pkg pkp">${PREF.map((n,i)=>`<button class="${i===TS.pf?'on':''}" data-act="pfs" data-v="${i}">${n}<small>★${PLV[i]}</small></button>`).join('')}</div>`);
 function pickFo(id){
-  const p=P(id);if(!p)return;const cur=p.fap||p.fo||'',b=(v,t,x='',d=0)=>`<button class="${cur===v?'on':''}" data-act="pks" data-id="${id}" data-v="${v}"${d?' disabled':''}>${t}${x?`<small>${x}</small>`:''}</button>`;
+  const p=P(id);if(!p)return;const cur=p.fap||p.fo||'',rc=recoFo(p),b=(v,t,x='',d=0)=>`<button class="${cur===v?'on':''}${v===rc?' rc':''}" data-act="pks" data-id="${id}" data-v="${v}"${d?' disabled':''}>${t}${x?`<small>${x}</small>`:''}${v===rc?'<em>おすすめ</em>':''}</button>`;
   showPick(`${esc(p.name)}の練習指示`,`<h3>能力を伸ばす</h3><div class="pkg pk3">${STK.map(k=>b(k,STN[k]+(PERS[p.per].k===k?'★':''),`${RK(p[k])} ${p[k]}`)).join('')}</div><h3>ポジション適性を上げる</h3><div class="pkg pk7">${APTO.map(k=>{const a=apt(p,k);return b(k,PL(k),`<span class="rk r${aptR(a)}">${aptR(a)}</span> ${a<APTMAX?`${(p.aex&&p.aex[k])||0}/${APTX.cost[a]}`:'最大'}`,a>=APTMAX);}).join('')}</div><div class="pkg pk1">${b('','おまかせ')}</div>`);
 }
 /* start of the month: give every player a practice instruction (p.fo), then pick the month's card */
@@ -2200,9 +2218,10 @@ async function focusPick(mo,again){
   for(;;){
     const ps=[...S.players].sort((a,b)=>b.grade-a.grade||POSO.indexOf(a.pos)-POSO.indexOf(b.pos));
     const rows=ps.map(p=>`<div class="fpr"><button class="fpb" data-act="pinfo" data-id="${p.id}" aria-label="${esc(p.name)}の詳細を見る"><span class="fw">${face(p,30)}</span><span class="fpn"><b>${esc(p.name.split(' ')[0])}</b><small>${p.grade}年・${slotOf(p).s}・${PERS[p.per].n}</small></span></button><button class="pkb" data-act="pko" data-id="${p.id}" aria-label="${esc(p.name)}の練習指示">${foLb(p)}</button></div>`).join('');
-    const v=await ask(`<h2>${again?'練習指示の見直し':`${mo}月の練習指示`}</h2><p class="hint">伸ばす能力（伸び率+50%、★は性格向き）か、適性を上げるポジション（練習カード1枚で1pt、合宿2pt）を選ぼう。名前で詳細</p><div class="fpk">${rows}</div>`,[{t:again?'決定':'決定して報酬カードへ',v:'ok'},{t:'全員を性格に合わせる',v:'per',cls:'ghost'},{t:'全員おまかせ',v:'none',cls:'ghost'}],'wide fpick');
-    if(v==='per')S.players.forEach(p=>{p.fo=PERS[p.per].k;delete p.fap;});
-    else if(v==='none')S.players.forEach(p=>{delete p.fo;delete p.fap;});
+    const v=await ask(`<h2>${again?'練習指示の見直し':`${mo}月の練習指示`}</h2><p class="hint">伸ばす能力（伸び率+50%、★は性格向き）か、適性を上げるポジション（練習カード1枚で1pt、合宿2pt）を選ぼう。名前で詳細</p><div class="fpk">${rows}</div>`,[{t:again?'決定':'決定して報酬カードへ',v:'ok'},{t:'全員おすすめ',v:'rec',cls:'ghost'},{t:'全員を性格に合わせる',v:'per',cls:'ghost'},{t:'全員おまかせ',v:'none',cls:'ghost'}],'wide fpick');
+    if(v==='rec')S.players.forEach(p=>setFo(p,recoFo(p)));
+    else if(v==='per')S.players.forEach(p=>setFo(p,PERS[p.per].k));
+    else if(v==='none')S.players.forEach(p=>setFo(p,''));
     else break;
     save();render();
   }
@@ -5378,7 +5397,7 @@ function homeView(){
 /* the six abilities as rows: name, bar (0 to 100, in the colour of the rank), rank, number. x: also how fast it grows (our team screen) */
 function statRows(p,x){return `<div class="srs${x?' x':''}">${STK.map(k=>{const v=p[k],r=rank(v),rt=x?rateOf(p,k):0;return `<div class="sr${x&&p.fo===k?' fo':''}"><span>${SICO[k]}${STN[k]}</span><i class="sbr"><i class="r${r}" style="width:${v}%"></i></i><b class="rk r${r}">${r}</b><em>${v}</em>${x?`<small class="${PERS[p.per].k===k||p.fo===k?'bon':''}">×${rt.toFixed(2)}</small>`:''}</div>`;}).join('')}</div>`;}
 const VHELP={
- team:'<h2>部員について</h2><p>能力の下のバーは能力の数値（最大100）、×の数字は経験値の伸び率です。黄色の部分は練習指示の能力。一覧で上に緑の線がある部員は先発、下の点は特殊能力です。</p><p>能力は練習カードで得た経験値でレベルが上がります（レベルが高いほど次に必要な経験値が増加）。</p><p>毎月のはじめに決める「練習指示」で伸ばしたい能力を1つ選ぶと、その能力の伸び率が+50%になり、代わりに適性を上げたいポジションを選ぶと練習するたびにその適性が少しずつ上がり、練習カードに参加するたびにその能力にも経験値が入ります。</p><p>能力の横棒は0〜100の高さで、色はランク（G〜S）と同じです。右の「×」は経験値の伸び率で、性格に合った能力は+20%、練習指示した能力は+50%、天才は全能力+50%、調子で±10〜20%、体力が2未満だと半分になります。</p><p>特殊能力は1人5つまで。試合で活躍するとまれに覚え、ショップの秘伝書でも覚えさせられます。名前にカーソルを合わせると効果が出ます。</p><p>「適性」はポジションごとの向き不向き（G〜S）。入部したときのポジションの適性は必ずS。適性が低いポジションで出ると、試合での全能力が下がります（A -3%、B -6%、C -10%、D -15%、E -20%、F -25%、G -30%）。</p>',
+ team:'<h2>部員について</h2><p>能力の下のバーは能力の数値（最大100）、×の数字は経験値の伸び率です。黄色の部分は練習指示の能力。一覧で上に緑の線がある部員は先発、下の点は特殊能力です。</p><p>能力は練習カードで得た経験値でレベルが上がります（レベルが高いほど次に必要な経験値が増加）。</p><p>毎月のはじめに決める「練習指示」で伸ばしたい能力を1つ選ぶと、その能力の伸び率が+50%になり、代わりに適性を上げたいポジションを選ぶと練習するたびにその適性が少しずつ上がり、練習カードに参加するたびにその能力にも経験値が入ります。「おすすめ」は、今のポジション（控えは得意ポジション）で総合値がいちばん上がりやすいものです。</p><p>能力の横棒は0〜100の高さで、色はランク（G〜S）と同じです。右の「×」は経験値の伸び率で、性格に合った能力は+20%、練習指示した能力は+50%、天才は全能力+50%、調子で±10〜20%、体力が2未満だと半分になります。</p><p>特殊能力は1人5つまで。試合で活躍するとまれに覚え、ショップの秘伝書でも覚えさせられます。名前にカーソルを合わせると効果が出ます。</p><p>「適性」はポジションごとの向き不向き（G〜S）。入部したときのポジションの適性は必ずS。適性が低いポジションで出ると、試合での全能力が下がります（A -3%、B -6%、C -10%、D -15%、E -20%、F -25%、G -30%）。</p>',
  deck:'<h2>デッキについて</h2><p>練習日は毎ターン山札から手札を引き（学校ランクが上がるほど枚数が増えます）、エネルギー3を使ってカードを出します。使ったカードと残った手札は捨札へ。山札が尽きたら捨札を混ぜて山札に戻します。</p><p>カードは試合の勝利・毎月の選択・イベント・ショップで手に入ります。レリックは持っているだけで効果が続きます。</p>',
  order:'<h2>編成について</h2><p>選手をタップすると適性と能力が出ます。「入れ替え」を押すか、同じ選手をもう一度タップしてから、相手をタップすると入れ替わります（ピッチどうしは位置の交換）。控えとベンチ外も、入れ替えの途中で「控え」「ベンチ外」のタブを切り替えれば入れ替えられます。「おまかせ」を押すか年度が替わると、控えは総合値の高い9人に戻ります。赤枠は適性D以下です。</p><p>選手名の横の★でエース（ボールが集まる・シュート+4）、Cでキャプテン（ピッチにいると味方全員の能力+2）に指名できます。◀▶か、真ん中の陣形名を押して出る一覧で、陣形を変えられます。矢印のしるしは、モチベーションがふつうでない選手にだけ付きます。</p>',
  shop:'<h2>ショップについて</h2><p>カード・レリック・秘伝書の品ぞろえは毎月入れ替わります。秘伝書は買ったときに覚えさせる部員を選びます。「メニュー整理」ではデッキからカードを1枚外せます（1回 ¥50,000）。</p>'};
@@ -6605,7 +6624,7 @@ document.addEventListener('click',e=>{
   if(a==='pfo'){pickPref();return;}
   if(a==='pfs'){TS.pf=+b.dataset.v;closePlayer();document.getElementById('pref').textContent=prefLb();document.getElementById('pfn').textContent=prefNote(TS.pf);return;}
   if(a==='pko'){pickFo(+b.dataset.id);return;}
-  if(a==='pks'){const p=P(+b.dataset.id),v=b.dataset.v;delete p.fo;delete p.fap;if(APTO.includes(v))p.fap=v;else if(v)p.fo=v;closePlayer();modalEl.querySelector(`.pkb[data-id="${p.id}"]`).textContent=foLb(p);save();render();return;}
+  if(a==='pks'){const p=P(+b.dataset.id),v=b.dataset.v;setFo(p,v);closePlayer();modalEl.querySelector(`.pkb[data-id="${p.id}"]`).textContent=foLb(p);save();render();return;}
   if(a==='tkc'){moveCopy();return;}
   if(a==='tki'){moveLoad();return;}
   if(!S&&a==='tfo'){TS.nm=document.getElementById('school').value;TS.cn=document.getElementById('coach').value;TS.look=1;TS.lm=+b.dataset.v;TS.eyk=fgKind();render();scrollTo(0,0);return;}
