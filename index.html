@@ -535,12 +535,12 @@ body.inmatch .top{display:none}
 
 .per{color:var(--ink)}.lhd{background:#1f7a5c;color:#fff;border-radius:3px;padding:0 4px;font-weight:800;font-size:.92em;display:inline!important}.gen{background:var(--yl);color:#14261c;border-radius:3px;padding:0 6px;font-weight:800}
 .box.pick,.box.wide,.box.plist2{max-width:min(760px,96vw)}
-.box.fresh{max-width:min(900px,98vw);padding:12px 14px;align-self:start;display:grid;grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr);overflow:hidden}.box.fresh .row{grid-row:3;margin:4px 0}.box.fresh .frg{grid-row:4;overflow:hidden auto;overscroll-behavior:contain;align-content:start}/* the buttons above the cards, always in the same place */.frg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.frt{background:var(--soft);border-radius:4px;padding:5px 6px;display:grid;gap:3px;min-width:0}.frh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;align-items:center}.frh b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frh .rk small{display:block;font-size:10px;line-height:1}.frh small,.frt>small{display:block;font-size:11px;color:var(--mut);line-height:1.25}
+.box.fresh{max-width:min(900px,98vw);padding:12px 14px;align-self:start;display:grid;grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr);overflow:hidden}.box.fresh .row{grid-row:3;margin:4px 0}/* the buttons above the cards, always in the same place */
 
-@media(orientation:landscape) and (max-height:600px){.box.fresh{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px;padding:8px 10px}.box.fresh h2{font-size:17px;margin:0}.box.fresh .hint{margin:2px 0}.box.fresh .row{grid-area:1/2/3/3;margin:0;flex-wrap:nowrap}.box.fresh .row button{padding-block:6px}.box.fresh .frg{grid-area:3/1/4/3;grid-template-columns:repeat(5,minmax(0,1fr));margin:6px 0 0}.frt .fw .face{width:32px;height:32px}.s2r{display:grid;grid-template-columns:1fr 1fr;gap:6px}.s2r .sitem{min-width:0}.s2r .sitem .big{padding:4px 10px;font-size:14px}.scq .row .hide{display:none}.prq .row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.prq .row button{min-height:0;height:28px;line-height:1;margin:0}.prq .pfb{padding:0 2px;font-size:13px;background:#e4ebe0;border-radius:3px;white-space:nowrap}.prq .pfx{grid-column:-4/-1}.pvis{display:inline-block;font-style:normal;background:var(--tl);color:#fff;border-radius:50%;width:15px;height:15px;line-height:15px;font-size:10px;text-align:center;margin-left:2px;vertical-align:1px}.pok{font-style:normal;color:var(--or2);font-size:11px;margin-left:2px}.scq h2{margin:0}.scq .hint{margin:2px 0 4px}.scq .row{margin-top:4px}.scq .row .ghost{padding:3px 12px}.frt .scd{color:var(--yl)!important;font-weight:800}.frt .apts{margin:0;gap:2px 3px;font-size:10px}.frt .apts>span{display:none}.frt .apts .ap{padding:0;gap:1px}.frt .apts .fr{font-size:9px;padding:0 2px}.frt .apts .rk{font-size:10px;min-width:0;padding:0 3px}}
+@media(orientation:landscape) and (max-height:600px){.box.fresh{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px;padding:8px 10px}.box.fresh h2{font-size:17px;margin:0}.box.fresh .hint{margin:2px 0}.box.fresh .row{grid-area:1/2/3/3;margin:0;flex-wrap:nowrap}.box.fresh .row button{padding-block:6px}.s2r{display:grid;grid-template-columns:1fr 1fr;gap:6px}.s2r .sitem{min-width:0}.s2r .sitem .big{padding:4px 10px;font-size:14px}.scq .row .hide{display:none}.prq .row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.prq .row button{min-height:0;height:28px;line-height:1;margin:0}.prq .pfb{padding:0 2px;font-size:13px;background:#e4ebe0;border-radius:3px;white-space:nowrap}.prq .pfx{grid-column:-4/-1}.pvis{display:inline-block;font-style:normal;background:var(--tl);color:#fff;border-radius:50%;width:15px;height:15px;line-height:15px;font-size:10px;text-align:center;margin-left:2px;vertical-align:1px}.pok{font-style:normal;color:var(--or2);font-size:11px;margin-left:2px}.scq h2{margin:0}.scq .hint{margin:2px 0 4px}.scq .row{margin-top:4px}.scq .row .ghost{padding:3px 12px}}
 @media(orientation:portrait){.box.fresh{max-height:calc(var(--vh) - 32px)}.box.fresh h2{font-size:20px;margin:0}.box.fresh .hint{font-size:13px;margin:2px 0}}
-.box.fresh .frh small{white-space:nowrap;font-size:10px;letter-spacing:-.6px}.box.fresh .frh .lhd{font-size:9px;padding:0 3px}.box.fresh .frt>small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-@media(orientation:landscape) and (max-height:600px) and (max-width:780px){.box.fresh .hint{font-size:12px}.box.fresh .frh{gap:3px}.box.fresh .frh .fw .face{width:26px;height:26px}.box.fresh .frh b{font-size:12px;letter-spacing:-.05em}.box.fresh .frh .rk{min-width:0;padding:0 4px;font-size:13px}.box.fresh .row button{padding-inline:10px;font-size:14px}.box.fresh .frt{padding:4px}}
+
+@media(orientation:landscape) and (max-height:600px) and (max-width:780px){.box.fresh .hint{font-size:12px}.box.fresh .row button{padding-inline:10px;font-size:14px}}
 .box.pick .row{justify-content:center;flex-wrap:wrap;gap:12px}
 .box.fmpk{max-width:min(660px,96vw);padding:12px 14px}.box.fmpk h2{margin:0 0 8px;font-size:17px;line-height:30px;padding-bottom:4px}.fmpk .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0}.fmpk{position:relative}.fmpk .row .ghost{position:absolute;top:8px;right:14px;min-height:0;height:30px;padding:0 14px;font-size:14px}.fmpk .row .ghost:not(:last-child){right:100px}.fmb{display:grid;justify-items:center;gap:1px;padding:4px;min-height:0;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:3px;box-shadow:none}.fmb svg{display:block;width:100%;height:min(56px,calc((var(--vh) - 180px)/3))}.fmb b{font-size:13.5px;line-height:1.25}.fmb.on{border-color:var(--or);background:#fff4e6}
 @media(orientation:portrait){.fmpk .row{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -826,9 +826,9 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 
 /* a freshman's six numbers: the name above, rank and number in one colour */
 .frs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.frs i{display:block;font-style:normal;text-align:center;min-width:0}.frs i>small{display:block;font-size:9.5px;line-height:1.2;color:var(--mut);white-space:nowrap;letter-spacing:-.06em}.frs .rk{display:block;min-width:0;padding:0;font-size:12px;line-height:1.35;border-radius:5px}.frs .rk em{font-style:normal;margin-left:4px;font-size:13px}
-.frh .rk{padding:1px 7px}.frh .rk small{color:inherit;opacity:1;margin:0;font-size:12px}
-.frt .apts{margin:1px 0;gap:1px}.frt .apts .fr,.frt .apts .rk{font-size:9.5px;line-height:1.2}
-@media(orientation:landscape) and (max-height:600px){.tdet .ph .fw,.tdet .ph .fw .face{width:38px;height:38px}.tdet .meta{margin:3px 0}.tdet .apts{margin:4px 0}.tdet .srs{gap:1px;margin-top:3px}.ord .pd2 .srs{gap:0}.ord .pd2 .sr{font-size:11px;line-height:1.3;gap:0 5px;padding:0 2px}.ord .pd2 .sr em{font-size:12px}.ord .pd2 .sr .rk{font-size:11px;line-height:1.25}.pbox .row{margin-top:-30px}.box.scq{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px;max-height:calc(var(--vh) - 8px)}.scq h2{font-size:17px;margin:0}.scq .hint{margin:1px 0 5px;font-size:12px}.scq .row{grid-area:1/2/3/3;margin:0}.scq .row button{padding-block:6px;font-size:14px}.scq .box.fresh{max-height:calc(var(--vh) - 8px)}.box.fresh .frt{padding:3px 6px;gap:2px}.box.fresh .frs{gap:1px 3px}.box.fresh .frs .rk{line-height:1.2}.ord .pd2 .apts{margin:3px 0}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}body.au .tdet{zoom:.9}}
+
+
+@media(orientation:landscape) and (max-height:600px){.tdet .ph .fw,.tdet .ph .fw .face{width:38px;height:38px}.tdet .meta{margin:3px 0}.tdet .apts{margin:4px 0}.tdet .srs{gap:1px;margin-top:3px}.ord .pd2 .srs{gap:0}.ord .pd2 .sr{font-size:11px;line-height:1.3;gap:0 5px;padding:0 2px}.ord .pd2 .sr em{font-size:12px}.ord .pd2 .sr .rk{font-size:11px;line-height:1.25}.pbox .row{margin-top:-30px}.box.scq{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 10px;padding:8px 12px;max-height:calc(var(--vh) - 8px)}.scq h2{font-size:17px;margin:0}.scq .hint{margin:1px 0 5px;font-size:12px}.scq .row{grid-area:1/2/3/3;margin:0}.scq .row button{padding-block:6px;font-size:14px}.box.fresh{max-height:calc(var(--vh) - 8px)}.ord .pd2 .apts{margin:3px 0}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}body.au .tdet{zoom:.9}}
 /* thicker outlines take room from the text inside */
 .prq .row .pfx{padding-block:0;line-height:1}
 /* the choice of the prefecture the school moves to */
@@ -840,7 +840,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 /* soccer: the whole squad on one screen, names of the abilities in full */
 .sr{grid-template-columns:7.6em minmax(0,1fr) 20px 1.9em;border-radius:3px}.srs.x .sr{grid-template-columns:7.6em minmax(0,1fr) 20px 1.9em 2.9em}.sr .rk,.nv .rk,.frs .rk{border-radius:3px}.sbr,.sbr>i{border-radius:3px}.sr.fo{background:#fff0b3}
 .pd2 .sr{grid-template-columns:6.1em minmax(0,1fr) 20px 1.9em}.pd2 .sr .sic{display:none}
-.ptile.on{border-color:var(--ink);background:#fff0b3;box-shadow:none}.frt{border-radius:3px}
+.ptile.on{border-color:var(--ink);background:#fff0b3;box-shadow:none}
 @media(orientation:landscape){.ptg{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 5px;padding-inline:4px}.ptg:has(.ptile:nth-child(25)){grid-template-columns:repeat(7,minmax(0,1fr))}.ptile .fp .md{left:-15px}}
 .ptt th:nth-child(n+2){padding-inline:5px;letter-spacing:-.06em}
 .mfull:has(#mbn:not([hidden]) .vsi) :is(.mdial,.tmob){visibility:hidden}
@@ -874,6 +874,14 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:landscape) and (max-height:600px) and (max-width:900px){.pfn{font-size:11px;letter-spacing:-.03em;white-space:nowrap}.tform .tcont .big{padding-inline:16px}.tcont .row{flex-wrap:nowrap}.title h1{font-size:46px;white-space:nowrap}}@media(orientation:landscape) and (max-width:740px){.title h1{font-size:42px}}
 .cn.lng{font-size:10px;letter-spacing:-.04em;line-height:1.15}
 .ptile small:has(.tsk i:nth-child(4)){letter-spacing:-.5px}.tsk:has(i:nth-child(4)){gap:1px;margin-left:1px}.tsk:has(i:nth-child(4)) i{width:4px;height:4px;margin:0}
+/* the new players: four in a row, every word in full */
+.frg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}.box.fresh .frg{grid-row:4;min-height:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start}
+.frt{background:var(--soft);border-radius:3px;padding:5px 7px;display:grid;gap:4px;min-width:0;align-content:start}.frh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}.frh .fw .face{display:block;width:36px;height:36px}.frn{display:grid;white-space:nowrap}.frn b{font-size:15px;line-height:1.25}.frn small{font-size:11px;line-height:1.25;color:var(--mut)}.frh>.rk{display:flex;align-items:center;gap:4px;padding:2px 7px;font-size:15px}.frh>.rk small{font-size:13px;line-height:1;color:inherit;opacity:1;margin:0}
+.frt .apts{margin:0;gap:2px}.frt .apts .ap{border:0;padding:0;border-radius:3px}.frt .apts :is(.fr,.rk){font-size:10.5px;line-height:1.3;padding:0;letter-spacing:-.04em;text-align:center}.frt .fs{display:none}.frt .fl{letter-spacing:-.06em}.frf{display:flex;align-items:center;gap:4px;white-space:nowrap;line-height:1.3}.frf b{font-size:10px;padding:0 4px;margin:0;line-height:1.4}.frf .scd{font-size:11px;color:#b3261e;font-weight:800}
+@media(orientation:landscape) and (max-height:600px){.box.fresh .frg{grid-area:3/1/4/3;gap:5px;margin:4px 0 0}.frt{padding:3px 6px;gap:2px}.frh .fw .face{width:30px;height:30px}.frt .frs{gap:1px 3px}.frt .frs i>small{line-height:1.1}.frt .frs .rk{line-height:1.2}.frt .apts :is(.fr,.rk){font-size:10px;line-height:1.15}.frf{line-height:1.15}}
+@media(orientation:landscape) and (max-height:600px){.frn b{line-height:1.15}.frn small{font-size:10px;line-height:1.15}}
+@media(orientation:landscape) and (max-height:600px) and (max-width:780px),(orientation:portrait){.frt{padding:3px 4px}.frh{gap:3px}.frh .fw .face{width:24px;height:24px}.frn b{font-size:12px;letter-spacing:-.06em}.frn{display:contents}.frn b{grid-area:1/2;white-space:nowrap}.frh>.rk{grid-area:1/3}.frn small{grid-area:2/1/3/4;font-size:10.5px}.frh>.rk{display:grid;gap:0;padding:1px 4px;font-size:12px;line-height:1.1;text-align:center}.frh>.rk small{font-size:10.5px}.frt .fl{display:none}.frt .fs{display:inline}.frt .apts{gap:1px}.frt .apts :is(.fr,.rk){font-size:9px;letter-spacing:-.07em}.frf{gap:2px}}
+@media(orientation:portrait){.frt{padding:5px 5px}.frg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1810,14 +1818,14 @@ function rollFreshmen(){
 }
 function freshHTML(n){
   const fr=S.players.filter(p=>p.grade===1);
-  return `<h2>新入生の入部</h2><p class="hint">今年の新入生${fr.length}人です。気に入らなければ何度でも引き直せます（${n}回目）。</p><div class="frg">${fr.map(p=>frCard(p)).join('')}</div>`;
+  return `<h2>新入生の入部（${fr.length}人）</h2><p class="hint">気に入らなければ何度でも引き直せます（${n}回目）</p><div class="frg">${fr.map(p=>frCard(p)).join('')}</div>`;
 }
 /* one freshman / prospect card: face, name, height, overall, stats, aptitudes, personality and skills */
 function frCard(p,extra){const o=ovr(p);
-    return `<div class="frt"><div class="frh"><span class="fw">${face(p,40)}</span><span><b>${esc(p.name)}</b><small>${p.h}cm${p.lh?'・<b class="lhd">左利き</b>':''}</small></span><span class="rk r${rank(o)}">${rank(o)}<small>${o}</small></span></div>
-    <div class="frs">${STK.map(k=>`<i><small title="${STN[k]}">${STS[k]}</small>${RKN(p[k])}</i>`).join('')}</div>
+    return `<div class="frt"><div class="frh"><span class="fw">${face(p,40)}</span><span class="frn"><b>${esc(p.name)}</b><small>${p.h}cm・${PERS[p.per].n}</small></span><span class="rk r${rank(o)}">${rank(o)}<small>${o}</small></span></div>
+    <div class="frs">${STK.map(k=>`<i><small title="${STN[k]}"><span class="fl">${STN[k]}</span><span class="fs">${STS[k]}</span></small>${RKN(p[k])}</i>`).join('')}</div>
     ${aptRow(p)}
-    <small>${p.gen?'<b class="gen">天才</b> ':''}性格 ${PERS[p.per].n}${(p.sk||[]).length?`・${p.sk.map(k=>SKL[k].n).join('・')}`:''}</small>${extra||''}</div>`;
+    ${p.gen||p.lh||extra?`<div class="frf">${p.gen?'<b class="gen">天才</b>':''}${p.lh?'<b class="lhd">左利き</b>':''}${extra||''}</div>`:''}</div>`;
 }
 async function freshmenPick(){
   for(let n=1;;n++){
@@ -2158,7 +2166,7 @@ async function monthPick(){await monthIn();await newsShow();}
 async function monthIn(){
   if(!S||busy||S.match)return;
   if(S.frNew){const fr=S.frNew.map(P).filter(Boolean),sn=S.scN||[];S.frNew=null;S.scN=null;save();
-    if(fr.length){busy=true;try{await ask(`<h2>新入部員がやってきた！</h2><p class="hint">${S.year}年目の新入部員${fr.length}人です。</p><div class="frg">${fr.map(p=>frCard(p,sn.includes(p.id)?'<small class="scd">スカウトで入部</small>':'')).join('')}</div>`,[{t:'OK'}],'fresh');}finally{busy=false;}}}
+    if(fr.length){busy=true;try{await ask(`<h2>新入部員がやってきた！</h2><p class="hint">${S.year}年目の新入部員${fr.length}人です。</p><div class="frg">${fr.map(p=>frCard(p,sn.includes(p.id)?'<small class="scd">スカウト</small>':'')).join('')}</div>`,[{t:'OK'}],'fresh');}finally{busy=false;}}}
   if(mvDue()){busy=true;try{await movePick();}finally{busy=false;}}
   if(!S.mpick)return;
   if(S.fresh){busy=true;try{await freshmenPick();}finally{busy=false;}}
