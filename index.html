@@ -867,6 +867,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 .tlist.nar .ptile .fp .md{left:-5px;top:-5px;width:14px;height:14px}.tlist.nar .ptile .fp .fr{right:-6px;top:-5px;font-size:10px;padding:0 2px}.tlist.nar .ptile .fp .rk{right:-6px;font-size:11px;padding:0 3px}.tlist.nar .ptile .fp .rbg{width:14px;height:14px;font-size:8px;border-width:1.5px}.tlist.nar .ptile .fp .ra{left:-5px}
 @media(orientation:landscape) and (max-height:600px) and (max-width:900px){.pfn{font-size:11px;letter-spacing:-.03em;white-space:nowrap}.tform .tcont .big{padding-inline:16px}.tcont .row{flex-wrap:nowrap}.title h1{font-size:46px;white-space:nowrap}}@media(orientation:landscape) and (max-width:740px){.title h1{font-size:42px}}
 .cn.lng{font-size:10px;letter-spacing:-.04em;line-height:1.15}
+.ptile small:has(.tsk i:nth-child(4)){letter-spacing:-.5px}.tsk:has(i:nth-child(4)){gap:1px;margin-left:1px}.tsk:has(i:nth-child(4)) i{width:4px;height:4px;margin:0}
 </style>
 </head>
 <body>
@@ -2148,7 +2149,9 @@ async function monthIn(){
    at most one of a school, rather not all of one position. Then our own ace (S.ace, or else our best scorer) */
 const NEWSN=3,NEWSNT=4;
 const NWSK={sht:'ゴール前で冷静な決定力',mid:'遠くからでもゴールを射抜くミドルシュート',hed:'競り合いに負けない空中戦の強さ',fk:'壁を越えて曲がるフリーキック',crs:'味方の頭にぴたりと合わせるクロス',run:'守備の裏を突く抜け出し',drb:'相手を置き去りにするドリブル',pas:'攻撃を自在に操るパス',stl:'相手から次々とボールを奪う守備',wall:'ゴール前に立ちはだかる鉄壁の守り',sav:'何度でもチームを救うスーパーセーブ',
- clt:'土壇場で輝く勝負師',gut:'逆境で燃え上がる闘志',tgh:'走り続ける底なしのスタミナ',rec:'何度でもよみがえるタフネス',grt:'最後まで倒れない根性',cap:'仲間を束ねる大黒柱',mood:'チームを明るく照らす太陽'};
+ clt:'土壇場で輝く勝負師',gut:'逆境で燃え上がる闘志',tgh:'走り続ける底なしのスタミナ',rec:'何度でもよみがえるタフネス',grt:'最後まで倒れない根性',cap:'仲間を束ねる大黒柱',mood:'チームを明るく照らす太陽',
+ fin:'キーパーと向き合っても揺れない冷静さ',pk:'プレッシャーをものともしないPK',stp:'コーナーキックで頼りになる存在感',thr:'守備の裏へ通す鋭いスルーパス',lng:'遠くの味方へぴたりと届けるロングパス',kep:'体を寄せられても失わないボールキープ',dsh:'ピッチを駆け抜ける足の速さ',
+ int:'相手のパスを読み切る目',mrk:'相手に前を向かせない密着マーク',cln:'ボールだけを奪い取るタックル',rfx:'至近距離のシュートにも反応する速さ',hib:'クロスをことごとくつかむ高さ',pks:'PKで立ちはだかる存在感',srt:'試合の入りから全開の勢い'};
 const NWST={pow:'当たり負けしないパワー',spd:'誰も追いつけないスピード',tec:'正確無比なテクニック',blk:'簡単には抜かせないディフェンス',sta:'衰えを知らないスタミナ',spi:'ゴールに迫るオフェンス'};
 const nwBest=p=>STK.reduce((a,k)=>p[k]*(.5+(W[p.pos][k]||0))>p[a]*(.5+(W[p.pos][a]||0))?k:a);
 function newsPicks(id){
@@ -2663,22 +2666,36 @@ const SKL={
  sht:{n:'ストライカー',d:'ペナルティエリアの中でのシュートの決定力が上がる',c:'#e2553d',w:{WG:2,CF:5,MF:1,SB:0,CB:0,GK:0,SH:1}},
  mid:{n:'ミドルシューター',d:'遠くからのシュートが増え、威力も上がる',c:'#e2553d',w:{MF:4,WG:2,CF:2,SB:2,CB:1,GK:0,SH:3}},
  hed:{n:'空中戦の鬼',d:'ヘディングの競り合いとヘディングシュートに強くなる',c:'#e2553d',w:{CB:4,WG:0,CF:5,MF:1,SB:1,GK:0,SH:0}},
+ fin:{n:'冷静沈着',d:'前に守備がいない、キーパーとの1対1のシュートを決めやすくなる',c:'#e2553d',w:{GK:0,CB:0,SB:0,MF:1,WG:3,CF:4,SH:2}},
  fk:{n:'フリーキッカー',d:'フリーキックを任され、直接決める力が上がる',c:'#3a7bd5',w:{MF:4,SB:2,WG:2,CF:2,CB:1,GK:0,SH:2}},
  crs:{n:'クロスの名手',d:'クロスとコーナーキックの精度が上がる',c:'#3a7bd5',w:{SB:5,MF:3,WG:5,CF:0,CB:0,GK:0,SH:5}},
+ pk:{n:'PK職人',d:'PKを任され、決める力が上がる',c:'#3a7bd5',w:{GK:0,CB:1,SB:1,MF:3,WG:2,CF:3,SH:2}},
+ stp:{n:'セットプレー巧者',d:'コーナーキックからの空中戦とヘディングシュートに強くなる',c:'#3a7bd5',w:{GK:0,CB:4,SB:1,MF:1,WG:0,CF:3,SH:0}},
  run:{n:'裏への抜け出し',d:'相手の守備の裏へ走る回数が増え、動き出しも速くなる',c:'#f08c00',w:{WG:4,CF:5,MF:2,SB:1,CB:0,GK:0,SH:3}},
  drb:{n:'ドリブラー',d:'ドリブルで相手を抜きやすくなる',c:'#f08c00',w:{WG:6,CF:2,MF:3,SB:2,CB:0,GK:0,SH:4}},
+ kep:{n:'ボールキープ',d:'体をぶつけられてもボールを失いにくくなる',c:'#f08c00',w:{GK:0,CB:0,SB:1,MF:3,WG:2,CF:4,SH:2}},
+ dsh:{n:'快足',d:'走る速さが上がる',c:'#f08c00',w:{GK:0,CB:1,SB:3,MF:1,WG:3,CF:2,SH:3}},
  pas:{n:'司令塔',d:'パスの精度が上がり、カットされにくくなる',c:'#7b5cd6',w:{MF:6,CB:1,SB:1,WG:1,CF:1,GK:0,SH:3}},
+ thr:{n:'キラーパス',d:'相手の守備の裏へのスルーパスが通りやすくなる',c:'#7b5cd6',w:{GK:0,CB:0,SB:0,MF:5,WG:2,CF:1,SH:3}},
+ lng:{n:'ロングパス',d:'遠くの味方へのパスが正確になる',c:'#7b5cd6',w:{GK:1,CB:3,SB:3,MF:3,WG:0,CF:0,SH:1}},
  stl:{n:'ボールハンター',d:'ボールを奪う力とパスカットの力が上がる',c:'#2a9d8f',w:{MF:3,SB:3,CB:3,WG:1,CF:0,GK:0,SH:2}},
  wall:{n:'鉄壁',d:'シュートを体で止める力が上がる',c:'#2a9d8f',w:{CB:5,SB:2,MF:1,WG:0,CF:0,GK:0,SH:0}},
- sav:{n:'スーパーセーブ',d:'シュートとPKを止める力が上がる',c:'#2a9d8f',w:{GK:7,CB:0,SB:0,MF:0,WG:0,CF:0,SH:0}},
+ int:{n:'パスカット',d:'相手のパスを読んで奪いやすくなる',c:'#2a9d8f',w:{GK:0,CB:3,SB:3,MF:4,WG:0,CF:0,SH:1}},
+ mrk:{n:'密着マーク',d:'ドリブルで抜かれにくくなる',c:'#2a9d8f',w:{GK:0,CB:4,SB:5,MF:2,WG:0,CF:0,SH:1}},
+ cln:{n:'クリーンタックル',d:'ボールを奪いに行ったときのファウルが減る',c:'#2a9d8f',w:{GK:0,CB:3,SB:3,MF:3,WG:0,CF:0,SH:1}},
+ sav:{n:'スーパーセーブ',d:'シュートとPKを止める力が上がる',c:'#2a9d8f',w:{GK:12,CB:0,SB:0,MF:0,WG:0,CF:0,SH:0}},
+ rfx:{n:'驚異の反応',d:'近い距離からのシュートを止める力が上がる',c:'#2a9d8f',w:{GK:5,CB:0,SB:0,MF:0,WG:0,CF:0,SH:0}},
+ hib:{n:'ハイボール処理',d:'クロスやコーナーキックに飛び出して捕りやすくなる',c:'#2a9d8f',w:{GK:3,CB:0,SB:0,MF:0,WG:0,CF:0,SH:0}},
+ pks:{n:'PKストッパー',d:'PKを止める力が大きく上がる',c:'#2a9d8f',w:{GK:3,CB:0,SB:0,MF:0,WG:0,CF:0,SH:0}},
  clt:{n:'勝負強さ',d:'後半30分を過ぎた終盤に能力が上がる',c:'#d4a017',w:{GK:1,CB:1,SB:1,MF:1,WG:1,CF:1,SH:1}},
  gut:{n:'逆境の鬼',d:'チームが負けているとき能力が上がる',c:'#d4a017',w:{GK:1,CB:1,SB:1,MF:1,WG:1,CF:1,SH:1}},
+ srt:{n:'ロケットスタート',d:'前半と後半のそれぞれ最初の15分に能力が上がる',c:'#d4a017',w:{GK:1,CB:1,SB:1,MF:1,WG:1,CF:1,SH:1}},
  tgh:{n:'スタミナ自慢',d:'走り回っても試合の体力が減りにくい',c:'#6b8e23',w:{GK:0,CB:1,SB:2,MF:2,WG:1,CF:1,SH:2}},
  rec:{n:'回復力',d:'ハーフタイムの試合の体力の回復量が1.8倍',c:'#6b8e23',w:{GK:0,CB:1,SB:1,MF:1,WG:1,CF:1,SH:1}},
  grt:{n:'根性',d:'試合の体力が少なくなっても能力が落ちにくい',c:'#6b8e23',w:{GK:0,CB:1,SB:1,MF:1,WG:1,CF:1,SH:1}},
  cap:{n:'キャプテンシー',d:'ピッチにいると味方全員の試合の体力が減りにくい（チームで1人分まで）',c:'#e05297',w:{GK:1,CB:1,SB:1,MF:1,WG:1,CF:1,SH:1}},
  mood:{n:'ムードメーカー',d:'ピッチにいると味方全員の能力が少し上がる（チームで1人分まで）',c:'#e05297',w:{GK:1,CB:1,SB:1,MF:1,WG:1,CF:1,SH:1}}};
-const SKB={sht:9,mid:9,midW:1.7,hed:10,fk:14,crs:9,run:1.8,runV:.35,drb:9,pas:8,stl:8,wall:12,sav:8,clt:8,gut:7,mood:1,tgh:.7,rec:1.8,grt:.15,cap:.87};
+const SKB={sht:9,mid:9,midW:1.7,hed:10,fk:14,crs:9,run:1.8,runV:.35,drb:9,pas:8,stl:8,wall:12,sav:8,clt:8,gut:7,mood:1,fin:11,pk:22,stp:14,thr:10,lng:9,kep:9,dsh:1.04,int:11,mrk:10,cln:.35,rfx:12,rfxD:12,hib:45,pks:30,srt:7,tgh:.7,rec:1.8,grt:.15,cap:.87};
 const hs=(a,k)=>!!(a&&a.sk&&a.sk.includes(k));
 /* one random ability this player can still learn, weighted by position (stays inside SKMAX) */
 function rollSkill(p){
@@ -2715,14 +2732,14 @@ const capOn=(m,T)=>T.capt&&allA(T).some(x=>x.id===T.capt);
 const footV=(a,l)=>!a.lh?0:l<-HAND.at?HAND.r:l>HAND.at?HAND.l:0;
 /* the plain average of the abilities of side s (a, b or d) in the match-up kind */
 const a2=(a,kind,s='a')=>avg(MUX[kind][s].map(k=>a.e[k]));
-/* the same in the match right now: with the captain, tiredness and the two late-game abilities */
+/* the same in the match right now: with the captain, tiredness and the abilities for a time or a score */
 const mv=(a,kind,s,m)=>{/* m.ex: see limitEdge */const T=m.sides[a.t],O=m.sides[1-a.t],v=a2(a,kind,s);
-  return v+(a.id!==T.capt&&capOn(m,T)?CAPT.all:0)-Math.max(v,MSTA.ref)*fatP(a)*(hs(a,'grt')?SKB.grt:1)-(m.ex||0)*(a.t?-1:1)+(hs(a,'clt')&&m.clock>=HALF+1800?SKB.clt:0)+(hs(a,'gut')&&O.score>T.score?SKB.gut:0);};
+  return v+(a.id!==T.capt&&capOn(m,T)?CAPT.all:0)-Math.max(v,MSTA.ref)*fatP(a)*(hs(a,'grt')?SKB.grt:1)-(m.ex||0)*(a.t?-1:1)+(hs(a,'clt')&&m.clock>=HALF+1800?SKB.clt:0)+(hs(a,'gut')&&O.score>T.score?SKB.gut:0)+(hs(a,'srt')&&m.half<3&&m.clock<h0(m.half)+900?SKB.srt:0);};
 /* what each side brings to a match-up: abilities, skills, height, エース, the better foot. l: the lane he plays it from, -1 left to 1 right */
 const atkV=(a,kind,m,l=0)=>mv(a,kind,'a',m)+(MUA[kind]||0)+(kind==='crs'||kind==='sht'||kind==='mid'?footV(a,l):0)+(kind==='hed'?a.e.reach*.6:0)
-  +(a.id===m.sides[a.t].ace&&(kind==='sht'||kind==='mid'||kind==='hed')?ACE.sht:0)+(k=>hs(a,k)&&k!=='run'?SKB[k]:0)(kind==='lng'?'pas':kind==='con'?'drb':kind);
-const defV=(a,kind,m)=>mv(a,kind,'b',m)+(kind==='hed'?a.e.reach*.6+(hs(a,'hed')?SKB.hed:0):kind==='sht'||kind==='mid'?hs(a,'wall')?SKB.wall:0:hs(a,'stl')?SKB.stl:0);
-const gkV=(a,kind,m)=>mv(a,kind,'d',m)-(MUD[kind]||0)+a.e.reach*.35+(hs(a,'sav')?SKB.sav:0);
+  +(a.id===m.sides[a.t].ace&&(kind==='sht'||kind==='mid'||kind==='hed')?ACE.sht:0)+(k=>hs(a,k)&&k!=='run'?SKB[k]:0)(kind==='lng'?'pas':kind==='con'?'drb':kind)+(kind==='lng'&&hs(a,'lng')?SKB.lng:0)+(kind==='con'&&hs(a,'kep')?SKB.kep:0);
+const defV=(a,kind,m)=>mv(a,kind,'b',m)+(kind==='hed'?a.e.reach*.6+(hs(a,'hed')?SKB.hed:0):kind==='sht'||kind==='mid'?hs(a,'wall')?SKB.wall:0:(hs(a,'stl')?SKB.stl:0)+(kind==='pas'&&hs(a,'int')?SKB.int:0)+(kind==='drb'&&hs(a,'mrk')?SKB.mrk:0));
+const gkV=(a,kind,m)=>mv(a,kind,'d',m)-(MUD[kind]||0)+a.e.reach*.35+(hs(a,'sav')?SKB.sav:0)+(kind==='pk'&&hs(a,'pks')?SKB.pks:0);
 /* now and then compares what the two teams on the pitch really bring (abilities, skills, height, condition, tiredness) and
    gives half of the excess to each side (m.ex), so that the gap levels off at MB.lo behind and, with the tactic match-ups
    (MB.read) counted in, at MB.hi ahead. Small gaps stay as they are; who is good at what inside a team never changes */
@@ -2932,7 +2949,7 @@ function sys(m,txt){m.log.unshift({t:txt,sys:1});if(m.log.length>80)m.log.length
 const tense=m=>m.state==='play'&&(!!m.pks||m.half%2===0&&m.clock>=h1(m.half)-600&&Math.abs(m.sides[0].score-m.sides[1].score)<=1);
 
 /* ---------- running ---------- */
-const runV=a=>(5.3+a.e.spd/62)*(1-.18*fatP(a))*(a.pos==='GK'?.92:1);
+const runV=a=>(5.3+a.e.spd/62)*(1-.18*fatP(a))*(a.pos==='GK'?.92:1)*(hs(a,'dsh')?SKB.dsh:1);
 /* seconds a player needs to run d metres from a standstill */
 const runT=(a,d)=>{const v=runV(a),ta=v/13,da=v*ta/2;return d<=da?Math.sqrt(2*d/13):ta+(d-da)/v;};
 function setT(a,x,z,ur=0){a.tx=cl(x,-HL-2,HL+2);a.tz=cl(z,-HW-1.5,HW+1.5);a.ur=ur;}
@@ -3250,7 +3267,7 @@ function runs(m,t,bd){
 const pkd=(m,t)=>m.sides[t].tac.def==='park'&&dep(t,m.ball.x)<.45?.16:0;
 const PAS={in:.24,ic:.5,er:1.7};
 function pass(m,p,q,press,thr,hd){
-  const b=m.ball,t=p.t,D=dirT(t),d0=dist(p,q),v=atkV(p,d0>LNG?'lng':'pas',m),O=m.sides[1-t];
+  const b=m.ball,t=p.t,D=dirT(t),d0=dist(p,q),v=atkV(p,d0>LNG?'lng':'pas',m)+(thr&&hs(p,'thr')?SKB.thr:0),O=m.sides[1-t];
   let x=q.x+q.vx*.35+(thr?D*Math.min(6,2+d0*.22):q.pos==='CB'?0:D*Math.min(1.6,d0*.07)),z=q.z+q.vz*.35;
   /* never further from him than he can run while the ball is on its way */
   for(let i=0;i<8;i++){const l=Math.hypot(x-b.x,z-b.z);if(runT(q,Math.max(0,Math.hypot(x-q.x,z-q.z)-1.2))<=(l>22?l/14.5:l/(9.5+l*.32))+(thr?.3:.1))break;x+=(q.x-x)*.25;z+=(q.z-z)*.25;}
@@ -3270,12 +3287,12 @@ function pass(m,p,q,press,thr,hd){
 }
 /* a long ball up the field, to where a forward and a defender meet */
 function longBall(m,p){
-  const t=p.t,D=dirT(t),T=m.sides[t],c=T.fld.filter(q=>isF(q.pos)||isM(q.pos)).sort((a,b)=>(b.x-a.x)*D).slice(0,3),q=pick(c),b=m.ball;
-  const x=cl(q.x+D*2+(rnd()*2-1)*2.5,-HL+3,HL-3),z=cl(q.z+(rnd()*2-1)*2.5,-HW+2,HW-2),d=Math.hypot(x-b.x,z-b.z);
+  const t=p.t,D=dirT(t),T=m.sides[t],c=T.fld.filter(q=>isF(q.pos)||isM(q.pos)).sort((a,b)=>(b.x-a.x)*D).slice(0,3),q=pick(c),b=m.ball,er=hs(p,'lng')?1.2:2.5;
+  const x=cl(q.x+D*2+(rnd()*2-1)*er,-HL+3,HL-3),z=cl(q.z+(rnd()*2-1)*er,-HW+2,HW-2),d=Math.hypot(x-b.x,z-b.z);
   kact(m,p,.55,{pw:1},x,z);m.lp={t,id:p.id,at:m.simt};kick(m,p,'lng',{x,y:1.75,z},Math.max(1.1,d/16),{air:1,s:'hit',v:.6,f:{to:q.id,cv:(rnd()*2-1)*1.2}});
 }
 function crossB(m,p,bx,ck){
-  const t=p.t,D=dirT(t),b=m.ball,l=laneOf(t,p.z),v=atkV(p,'crs',m,l),q=wpick(bx.map(a=>[a,(isAce(m,a)?1.4:1)*(hs(a,'hed')?1.5:1)*(a.e.reach>4?1.3:1)]))[0],er=cl(3.4-v/32,.5,3.2);
+  const t=p.t,D=dirT(t),b=m.ball,l=laneOf(t,p.z),v=atkV(p,'crs',m,l),q=wpick(bx.map(a=>[a,(isAce(m,a)?1.4:1)*(hs(a,'hed')?1.5:1)*(ck&&hs(a,'stp')?1.5:1)*(a.e.reach>4?1.3:1)]))[0],er=cl(3.4-v/32,.5,3.2);
   /* the defender in front of him throws a leg at it */
   const w=ck?null:nearest(m.sides[1-t].fld.filter(z=>z.stun<=0&&(z.x-p.x)*D>-.6),p);
   if(w&&dist(w,p)<2.3&&rnd()<.34){kact(m,p,.6,{pw:1},w.x,w.z);act(w,'block',m,.5,{c:0});w.st.t++;freeB(m,D*(rnd()*13-3),Math.sign(p.z)*(2+rnd()*7),2);b.last=w.t;m.touch=[w.t,w.id];fx('bump',{v:.6,x:b.x,y:1,z:b.z});say(m,1-t,`${w.sn}がクロスを体で止めた！`);return;}
@@ -3290,7 +3307,9 @@ function crossB(m,p,bx,ck){
 const SH={on:.72,onk:.0125,ond:170,g:.61,gk:.0155,gd:74,blk:.3,blkd:170,hold:.52,ck:.7,head:-.08,pk:.76,pkd:240,fk:-.17};
 function shoot(m,p,kind,o={}){
   const t=p.t,D=m.pks?1:dirT(t),T=m.sides[t],O=m.sides[1-t],g=O.gk,gx=D*HL,b=m.ball,gd=Math.hypot(gx-b.x,b.z),l=laneOf(t,p.z),pk=kind==='pk';
-  const v=atkV(p,kind,m,l),gv=gkV(g,kind,m),hd=kind==='hed',fk=kind==='fk';
+  const hd=kind==='hed',fk=kind==='fk',
+    al=!pk&&!hd&&!fk&&hs(p,'fin')&&!O.fld.some(q=>(q.x-b.x)*D>0&&segD(q,b,{x:gx,z:0})<2),/* nobody but the keeper in front of him */
+    v=atkV(p,kind,m,l)+(al?SKB.fin:0)+(hd&&o.ck&&hs(p,'stp')?SKB.stp:0),gv=gkV(g,kind,m)+(!pk&&!fk&&gd<SKB.rfxD&&hs(g,'rfx')?SKB.rfx:0);
   if(!m.pks){T.sh++;p.st.s++;}
   let res='',bk=null;
   if(!pk&&!hd&&!fk)for(const q of O.fld){const d=dist(q,b);if(d<6.5&&d>.4&&segD(q,b,{x:gx,z:b.z*.15})<.85&&(!bk||d<dist(bk,b)))bk=q;}
@@ -3340,15 +3359,15 @@ function shotEnd(m,f){
 /* a ball in the air comes down: the one there first, or the two who go up for it */
 function aerial(m,f){
   const b=m.ball,t=f.t,e=f.b,near=T=>nearest(m.sides[T].fld.filter(a=>a.stun<=0&&a.y<.05),e),A=near(t),B=near(1-t),da=A?dist(A,e):9,db=B?dist(B,e):9,g=m.sides[1-t].gk,gx=goalX(t);
-  if(dist(g,e)<3.4&&Math.abs(e.x-gx)<6.5&&rnd()<cl(.35+(gkV(g,'hed',m)-50)/200,.2,.65)){act(g,'catch',m,.7,{c:0});g.vy=2.6;g.y=.01;say(m,1-t,`${g.sn}が飛び出してキャッチ！`);give(m,g,1.6);return;}
+  if(dist(g,e)<3.4&&Math.abs(e.x-gx)<6.5&&rnd()<cl(.35+(gkV(g,'hed',m)+(hs(g,'hib')?SKB.hib:0)-50)/200,.2,hs(g,'hib')?.85:.65)){act(g,'catch',m,.7,{c:0});g.vy=2.6;g.y=.01;say(m,1-t,`${g.sn}が飛び出してキャッチ！`);give(m,g,1.6);return;}
   if(da>2.6&&db>2.6){b.y=Math.max(BR,b.y);const u=.35;freeB(m,(f.b.x-f.a.x)/f.T*u,(f.b.z-f.a.z)/f.T*u,-1);return;}
   if(da<=2.6&&da<=db&&f.of&&f.of.includes(A.id))return offside(m,A);
   let w=da<=2.6?A:B;const cont=da<=2.6&&db<=2.6;let va=0,vb=0;
-  if(cont){va=atkV(A,'hed',m);vb=defV(B,'hed',m);w=rnd()<duel(f.k==='crs'?.36+(f.v-50)/320:.42,va-vb+(db-da)*7,120,.12,.8)?A:B;}
+  if(cont){va=atkV(A,'hed',m)+(f.ck&&hs(A,'stp')?SKB.stp:0);vb=defV(B,'hed',m)+(f.ck&&hs(B,'stp')?SKB.stp:0);w=rnd()<duel(f.k==='crs'?.36+(f.v-50)/320:.42,va-vb+(db-da)*7,120,.12,.8)?A:B;}
   [A,B].forEach(a=>{if(!a||dist(a,e)>2.6)return;near2(a,e.x,e.z,a===w?.8:.35);if(e.y>1.2){act(a,'head',m,.6,{c:0});a.y=.02;a.vy=a===w?2.9:2.3;}});
   if(w===A){
     const gd=Math.hypot(gx-e.x,e.z);
-    if(gd<12.5&&(f.k==='crs'||rnd()<.5)){b.y=Math.max(1.6,b.y);if(cont)B.stun=.5;return shoot(m,A,rnd()<.8?'hed':'sht');}
+    if(gd<12.5&&(f.k==='crs'||rnd()<.5)){b.y=Math.max(1.6,b.y);if(cont)B.stun=.5;return shoot(m,A,rnd()<.8?'hed':'sht',{ck:f.ck});}
     if(e.y>1.2&&rnd()<.45){const q=nearest(m.sides[t].fld.filter(a=>a!==A&&dist(a,A)>3&&dist(a,A)<16&&Math.abs(angD(Math.atan2(a.z-A.z,a.x-A.x),Math.atan2(A.hz,A.hx)))<1.7),A);if(q)return pass(m,A,q,2,0,1);}
     give(m,A,.3);A.one=gd<18?1:0;return;
   }
@@ -3372,7 +3391,7 @@ function tackles(m,o){
     if(!dq&&!(o.pc>1)&&(!m.jk||m.jk.id!==q.id||m.simt<m.jk.t)&&!q.go2)continue;
     if(!dq&&!(o.pc>1)&&!o.kk){const d=DU.t[0]+rnd()*DU.t[1];o.du={id:q.id,t:m.simt+d};o.fe=null;o.pc=.55;o.cd=Math.max(o.cd,d+.05);act(o,'duel',m,d);act(q,'duel',m,d);fx('bump',{v:.3,x:o.x,z:o.z});return;}
     const at=o.pc>1;o.du=null;
-    const T=m.sides[q.t],mk=at?'drb':'con',va=atkV(o,mk,m),vb=defV(q,mk,m),D=dirT(o.t),inBox=dep(o.t,o.x)>1-BOXD/(2*HL)&&Math.abs(o.z)<BOXW,r=rnd(),fl=DU.fl+(T.tac.def==='press'?.012:0);
+    const T=m.sides[q.t],mk=at?'drb':'con',va=atkV(o,mk,m),vb=defV(q,mk,m),D=dirT(o.t),inBox=dep(o.t,o.x)>1-BOXD/(2*HL)&&Math.abs(o.z)<BOXW,r=rnd(),fl=(DU.fl+(T.tac.def==='press'?.012:0))*(hs(q,'cln')?SKB.cln:1);
     o.safe=m.simt+.9;
     if(r<fl*(inBox?.32:1)){/* a foul */
       act(q,'slide',m,.8,{c:.1});act(o,'fall',m,1.3,{c:.15});q.stun=1.2;fx('whistle',{v:.8});fx('bump',{v:.6});
@@ -5662,7 +5681,7 @@ function shopView(){
   const cards=sh.cards.map((ck,i)=>{const pr=shopPrice(CPRICE[CD[ck].r]),sold=sh.sold.includes(i);return `<div class="sc2">${cardHTML(ck)}<button class="big" data-act="bcard" data-i="${i}" ${sold||S.money<pr?'disabled':''}>${sold?'購入済み':yen(pr)}</button></div>`;}).join('');
   const row=(l,btn)=>`<div class="sitem">${l}${btn}</div>`;
   const rels=(sh.rel||[]).map((rk,i)=>{const pr=shopPrice(RL[rk].p),sold=(sh.rsold||[]).includes(i)||has(rk);return row(`<div>${relicHTML(rk)}</div>`,`<button class="big" data-act="brel" data-i="${i}" ${sold||S.money<pr?'disabled':''}>${sold?'購入済み':yen(pr)}</button>`);}).join('')||'<p class="hint">今月のレリックの入荷はありません</p>';
-  const st=S.stab||'rel',bp=bookPrice(),books=(sh.bk||[]).map((sk,i)=>{const sold=(sh.bsold||[]).includes(i);return row(`<div><b>秘伝書「${SKL[sk].n}」</b><small>${SKL[sk].d}</small></div>`,`<button class="big" data-act="bbook" data-i="${i}" ${sold||S.money<bp?'disabled':''}>${sold?'購入済み':yen(bp)}</button>`);}).join('')||'<p class="hint">今月の秘伝書の入荷はありません</p>';
+  const st=S.stab||'rel',bp=bookPrice(),books=(sh.bk||[]).map((sk,i)=>{const sold=(sh.bsold||[]).includes(i);return row(`<div><b>${SKL[sk].n}</b><small>${SKL[sk].d}</small></div>`,`<button class="big" data-act="bbook" data-i="${i}" ${sold||S.money<bp?'disabled':''}>${sold?'購入済み':yen(bp)}</button>`);}).join('')||'<p class="hint">今月の秘伝書の入荷はありません</p>';
   const upr=shopPrice(UPI.c),left=S.players.filter(p=>!p.up).length;
   const mpr=shopPrice(MOTI.c);
   const items=`<p class="hint uph">能力アップは1人1つまで（あと${left}人）</p><div class="upg">`+SHOP.map(it=>`<button class="upi" data-act="buy" data-id="${it.k}" ${S.money<upr||!left?'disabled':''}>${SICO[it.k]}<b>${it.n}</b><small>${STN[it.k]} +${UPI.lv}</small><span>${yen(upr)}</span></button>`).join('')+`<button class="upi" data-act="bmot" ${S.money<mpr?'disabled':''}>${SICO.gift}<b>${MOTI.n}</b><small>モチベ 1段階アップ</small><span>${yen(mpr)}</span></button></div>`;
@@ -5678,7 +5697,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>ポジションはゴールキーパー（GK）・センターバック（CB）・サイドバック（SB）・ミッドフィルダー（MF）・サイドハーフ（SH）・ウイング（WG）・センターフォワード（CF）の7つです。SHは4-4-2と4-5-1、WGは4-3-3と3-4-3の両サイドで使います。部員にはポジションごとの適性（G〜S）があり、適性が低い場所では試合の能力が下がります。適性は「練習指示」で上げられます。総合値で大事な能力は、GKがディフェンスとテクニック、CBがディフェンスとパワー、SBがスピード・スタミナ・ディフェンス、MFがテクニックとスタミナ、SHがスピード・スタミナ・テクニック、WGがスピードとオフェンス、CFがオフェンスとパワーです。</li>
 <li>試合は45分ハーフの90分。同点なら延長戦（15分ハーフ）を行います。それでも同点なら、トーナメントの大会はPK戦で決着をつけ、県リーグと練習試合は引き分けです。画面では1試合が7分ほどで進み、速度を上げたり、前半終了や結果まで飛ばしたりもできます。</li>
 <li>試合では、別に「試合の体力」があります。試合開始時の体力はスタミナの値と同じで（スタミナ50なら50）、ピッチに立っている時間に応じて少しずつ減ります。MFとSBは減りが早く、GKはほとんど減りません。「ハイプレス」の間は減りが早くなります。最大の30%を切ると能力が少し、10%以下で10%、0になると30%下がります。ハーフタイムに、ピッチの選手は最大の10%ぶん回復します。疲れた選手は交代させましょう（1試合5人まで。一度退いた選手は戻れません）。</li>
-<li>部員は特殊能力（ストライカー・フリーキッカー・司令塔・鉄壁・スーパーセーブなど18種）を1人5つまで持てます。最初から持っている部員もいて、試合で活躍するとまれに新しく覚えます。ショップの秘伝書を買えば、選んだ部員に覚えさせられます（5つ持っている部員は1つ忘れて覚えます）。相手校の選手も、ランクが高いほど多く持っています。</li>
+<li>部員は特殊能力（ストライカー・フリーキッカー・司令塔・鉄壁・スーパーセーブなど32種）を1人5つまで持てます。最初から持っている部員もいて、試合で活躍するとまれに新しく覚えます。ショップの秘伝書を買えば、選んだ部員に覚えさせられます（5つ持っている部員は1つ忘れて覚えます）。相手校の選手も、ランクが高いほど多く持っています。</li>
 <li>部員にはモチベーション（低い・ふつう・高い・最高）があり、矢印のアイコンで表示します（下向きが低い、真上が最高）。モチベーションが高いほど練習の経験値が増え（低い -10%・ふつう ±0・高い +10%・最高 +20%）、試合が始まるときの調子もモチベーションから抽選されます（低い：絶不調〜普通、ふつう：不調〜好調、高い：普通〜絶好調、最高：好調か絶好調）。調子は試合での能力に効きます（絶好調 +3%・好調 +1.5%・不調 -4%・絶不調 -8%）。相手校の選手の調子は、試合ごとに絶不調〜絶好調から決まります。モチベーションはイベント・カード（ミニゲーム、試合観戦、地獄のシリーズなど）・ショップの差し入れ・試合の勝ち負けで上下します。上がったモチベーションはずっとは続かず、月が変わるたびに、半分くらいの確率でふつうへ一段階戻ります。選手の顔マークは、試合中は調子、それ以外はモチベーションを表します。</li>
 <li>レリック（部の備品）は持っているだけで効果が続きます。体力が減りにくい、経験値アップなど。ショップ・一部のイベント・大会優勝で手に入ります。</li>
 <li>練習のあとは監督の行き先を3か所から選びます。選手・マネージャー・先生・OBがいる場所ではイベントが起き、部員が2人いると、学年や性格で変わる会話が聞けます。誰もいない場所ではごくまれに珍しいことが起きます。そのあと、ときどきランダムイベント（合同練習、差し入れ、風邪の流行など）も起きます。</li>
