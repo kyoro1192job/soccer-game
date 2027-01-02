@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="切札サッカー部">
-<script>window.GVER='1/2 15:28';(()=>{
-const V='08bfd75339';let touched=false,found='',ready='',at=0,bar=null,later='';
+<script>window.GVER='1/2 16:55';(()=>{
+const V='2a79ac474e';let touched=false,found='',ready='',at=0,bar=null,later='';
 addEventListener('pointerdown',()=>{touched=true;},true);addEventListener('keydown',()=>{touched=true;},true);
 const mem=(k,v)=>{try{if(v!==undefined)sessionStorage.setItem(k,v);return sessionStorage.getItem(k);}catch(e){return null;}};
 /* the new page goes into the browser's store first, so the reload shows it; a server that still hands out the old one is asked again later */
@@ -505,13 +505,15 @@ body.inmatch .top{display:none}
 #msgs{position:fixed;inset:0;z-index:19;display:grid;align-items:end;justify-items:center;padding:0 12px max(12px,env(safe-area-inset-bottom));background:#000a;animation:msbg .25s ease-out;border:0;border-radius:0;box-shadow:none;transform:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;/* else a phone darkens the whole screen at every tap */-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}@keyframes msbg{from{background:#0000}}
 .mw{position:relative;display:block;width:min(620px,100%);padding:12px 40px 12px 20px;background:#0d3324;border-radius:4px;color:#fff;text-align:left;font-size:17px;font-weight:800;line-height:26px}
 .mw>span{display:block;height:182px;overflow:hidden}.mw>span>span{display:block}.dnw{color:#c0202a}.upw{color:#1b5fb8}.mw>i{position:absolute;right:14px;bottom:8px;font-style:normal;font-size:14px;animation:mwa .9s ease-in-out infinite}
-@media(orientation:landscape) and (max-height:600px){#msgs{padding-left:84px}}
-/* two players talking */
-.tkw{display:block;width:min(620px,100%)}.talk .mw{width:100%;padding:10px 40px 10px 20px;font-size:18px;line-height:28px}.talk .mw>span{height:84px}.talk .mw>b{display:block;height:24px;line-height:24px;font-size:16px;color:#ffd32a}.talk .mw>b.r{text-align:right;margin-right:-20px}.talk .mw small{font-size:12px;color:#fff;opacity:.8;margin-left:10px;font-weight:700}
-.talk .mw .nar{color:#cfe0d5}.talk .mw span.upw,.talk .mw span.dnw{display:inline}
-.tkf{position:relative;display:flex;justify-content:space-between;align-items:end;padding:0 18px}.tkf .fw{display:block;width:112px;height:112px;border-radius:4px 4px 0 0;overflow:hidden;background:#dfeae2;transition:filter .15s}.tkf .fw>*{display:block;width:100%;height:100%}.tkf .fw.off{filter:brightness(.45)}
-.tkf em{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-style:normal;font-size:14px;font-weight:800;color:#fff;background:#14543a;padding:3px 14px;border-radius:3px;white-space:nowrap}
-@media(max-width:560px){.talk .mw>span{height:112px}}
+@media(orientation:landscape) and (max-height:600px){#msgs,#talk{padding-left:84px}}
+/* a conversation */
+#talk{position:fixed;inset:0;z-index:19;display:grid;align-items:end;justify-items:center;padding:0 12px max(12px,env(safe-area-inset-bottom));background:#000a;animation:msbg .25s ease-out;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tkw{position:relative;width:min(680px,100%);background:#fff;border:3px solid #0d3324;border-radius:4px;overflow:hidden;color:var(--ink)}.tkw h2{margin:0;padding:3px 14px;background:#14543a;color:#fff;font-size:16px;line-height:24px;text-align:left}
+.tkl{height:212px;overflow:hidden;display:flex;flex-direction:column}.tkr{flex:none;display:flex;align-items:center;gap:10px;min-height:62px;padding:5px 40px 5px 12px;font-size:16px;line-height:22px;font-weight:700;text-align:left}.tkr+.tkr{border-top:2px solid #dbe5de}
+.tkr .fw,.tkr .face{flex:none;width:46px;height:46px}.tkr small{display:block;font-size:12px;line-height:16px;color:var(--mut)}.tkr small b{margin-right:6px;color:#14543a;font-size:13px}.tkco{background:#eef6f0}.tkm{color:#47584d}.tke{background:#fff4cf}
+.tkc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:8px 10px;border-top:2px solid #dbe5de}.tkc[hidden]{display:none}.tkc button{border:2.5px solid #14543a;border-radius:4px;background:#fff;color:var(--ink);min-height:50px;padding:4px 8px;font-size:15px;line-height:19px;font-weight:800}.tkc small{display:block;font-size:12px;line-height:15px;color:var(--mut)}
+.tkn{position:absolute;right:6px;bottom:4px;min-height:0;width:32px;height:28px;padding:0;border:0;background:none;box-shadow:none;color:#14543a;font-size:14px;animation:mwa .9s ease-in-out infinite}.locb small.fu{color:#c2410c;font-weight:800}
+@media(max-height:320px){.tkl{height:172px}}@media(orientation:portrait) and (max-width:600px){.tkl{height:330px}.tkc{grid-auto-flow:row}}
 /* the lines on the dark box need lighter colours than those on white */
 .mw .dnw{color:#ff9a94}.mw .upw{color:#8fd0ff}
 @keyframes mwa{50%{transform:translateY(4px)}}
@@ -732,7 +734,7 @@ html,body{overscroll-behavior:none}html,body,*{scrollbar-width:none}*::-webkit-s
 .mgs{display:flex;gap:4px;margin-left:auto;align-items:center}.mgs>small{font-size:10px;font-weight:800;color:var(--mut);white-space:nowrap}.vhd:has(.mgs) h2{white-space:nowrap;flex:0 0 auto}.mgb{display:flex;align-items:center;gap:4px;min-height:0;padding:1px 6px 1px 3px;background:none;border-radius:3px;text-align:left;line-height:1.15}.mgb .face{width:28px;height:28px}.mgb b,.mgb i{display:block;white-space:nowrap;font-size:12px;overflow:hidden;text-overflow:ellipsis}.mgb i{font-style:normal;font-size:10px;color:var(--mut)}.mgc{margin-right:6px}
 .lkcn{display:flex;align-items:center;gap:6px}.lkcn input{flex:1;min-width:0;width:100%;height:30px;padding:2px 8px;font-size:16px;font-weight:700;box-sizing:border-box}.cvh .ghost{margin-left:auto;flex:none;white-space:nowrap;min-height:0;padding:5px 12px;font-size:13px}
 @media(max-width:1000px){.mgs>small{display:none}}@media(max-width:780px){.mgs>small{display:none}.mgs{gap:3px}.mgb{padding:0 6px}.mgb span{display:none}}
-.evp{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;margin:4px 0}.evp small{display:block;font-size:12px;color:var(--mut)}
+
 .ptg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px;padding:6px 10px 0}
 .ptile{position:relative;display:grid;justify-items:center;gap:1px;background:var(--soft);border:3px solid transparent;border-radius:3px;padding:5px 2px 3px;font-weight:700;min-width:0}
 .sic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:3px;color:var(--tl)}
@@ -836,7 +838,7 @@ nav.bn button{font-size:12px;padding:2px}
 @media(orientation:portrait){.tourp .bracket li{padding:4px 2px}.tourp .bracket li span{font-size:12px;letter-spacing:-.08em}.tourp .vs small{font-size:12px;letter-spacing:-.06em}.ord:not(.prv) .otitle>b{font-size:12.5px;letter-spacing:-.07em}.prf .ofv{font-size:11.5px;letter-spacing:-.05em}.vhd:has(.pgr) .vtabs button{padding-inline:5px;font-size:13.5px;letter-spacing:-.06em}.prv .fc .fp,.prv .fc .fp .face{width:28px;height:28px}.prv .fc b{font-size:11px;line-height:1}.tourp .vs{grid-template-columns:minmax(0,1fr);gap:2px}.scards .cc{zoom:.68!important}.scards .big{font-size:12px;padding:6px 8px}}
 /* 自動プレイ: --vh is the height left above its strip at the bottom */
 :root{--vh:100dvh}body.au{--vh:calc(100dvh - 30px - env(safe-area-inset-bottom));--au:calc(30px + env(safe-area-inset-bottom))}
-body.au #modal,body.au #pdlg,body.au #msgs,body.au .mfull,body.au nav.bn{bottom:var(--au)}
+body.au #modal,body.au #pdlg,body.au #msgs,body.au #talk,body.au .mfull,body.au nav.bn{bottom:var(--au)}
 #aub{position:fixed;left:0;right:0;bottom:0;height:var(--au);padding:2px calc(6px + env(safe-area-inset-right)) calc(2px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));display:flex;gap:5px;align-items:stretch;background:#101a2c;color:#fff;z-index:35;font-size:12px}
 #aub button{padding:0 9px;font-size:12px;font-weight:800;line-height:1;border:0;border-radius:3px;background:#2b5f48;color:#fff;box-shadow:none;white-space:nowrap;min-height:0;transform:none}
 #aub u{text-decoration:none;white-space:pre}#aub button>*{pointer-events:none}#aub button span{display:inline-block;text-align:center}#aub [data-act=aps] span{min-width:4em}#aub [data-act=apv] span{min-width:1.5em}#aub [data-act=apm] span{min-width:7em}#aub .aut{position:relative;flex:1;min-width:0;display:flex;gap:8px;align-items:center;padding:0 8px;border-radius:3px;background:#143527;overflow:hidden;white-space:nowrap}#aub .aut>i{position:absolute;left:0;bottom:0;height:3px;background:#4fd1ff}#aub .aut em{font-style:normal;opacity:.85;overflow:hidden;text-overflow:ellipsis}
@@ -2415,178 +2417,1512 @@ function fxCard(){if(S.mute)return;try{ac();sfx('set',.6);}catch(e){}}
 
 /* ---------- after practice: where does the coach go? ---------- */
 const LOCS={
- kousha:{n:'校舎',w:'ppte'},shokudo:{n:'食堂',w:'ppme'},bushitsu:{n:'部室',w:'mmpe'},taiikukan:{n:'部活のピッチ',w:'ppme'},ground:{n:'グラウンド',w:'ppe'},
+ kousha:{n:'校舎',w:'ppmte'},shokudo:{n:'食堂',w:'ppme'},bushitsu:{n:'部室',w:'mmpe'},taiikukan:{n:'部活のピッチ',w:'ppme'},ground:{n:'グラウンド',w:'ppe'},
  tosho:{n:'図書室',w:'pee'},okujo:{n:'屋上',w:'pee'},shokuin:{n:'職員室',w:'tte'},komon:{n:'校門',w:'ooe'},hoken:{n:'保健室',w:'pe'},
 };
 const HINT={t:'顧問の先生がいるようだ',o:'OBがいるようだ',e:'誰もいない'};
 const NM=ps=>ps.map(shortNm).join('と');
 const xp=(ps,k,v)=>ps.forEach(p=>gainExp(p,k,v));
 const hpA=(ps,v)=>ps.forEach(p=>p.hp=cl(p.hp+v,0,HPMAX));
-const cdA=ps=>ps.forEach(p=>motUp(p));
-/* each entry: ps => [text, effect, effect text] */
-const PEV={
- kousha:[ps=>[`教室で${NM(ps)}が試験勉強をしている。`,()=>xp(ps,'tec',600),`${NM(ps)}のテクニック経験値アップ`],
-         ps=>[`廊下で${NM(ps)}がサッカーの話で盛り上がっている。`,()=>{xp(ps,'tec',400);cdA(ps);},`${NM(ps)}のテクニック経験値アップ・モチベーションアップ`]],
- shokudo:[ps=>[`${NM(ps)}が大盛りカツ丼をかき込んでいる。`,()=>{xp(ps,'pow',500);hpA(ps,1);},`${NM(ps)}のパワー経験値アップ・体力+1`],
-          ps=>[`${NM(ps)}が牛乳を一気飲みしている。`,()=>{xp(ps,'blk',500);xp(ps,'pow',300);},`${NM(ps)}のディフェンス・パワー経験値アップ`]],
- bushitsu:[ps=>[`${NM(ps)}が部室で試合のビデオを見て研究している。`,()=>xp(ps,'tec',700),`${NM(ps)}のテクニック経験値アップ`]],
- taiikukan:[ps=>[`${NM(ps)}が居残りでシュート練習をしている。`,()=>{xp(ps,'spi',800);hpA(ps,-1);},`${NM(ps)}のオフェンス経験値大アップ・体力-1`],
-            ps=>[`${NM(ps)}が1対1の守り方を確かめている。`,()=>xp(ps,'blk',700),`${NM(ps)}のディフェンス経験値アップ`]],
- ground:[ps=>[`${NM(ps)}が黙々と走り込みをしている。`,()=>{xp(ps,'sta',600);xp(ps,'spd',400);},`${NM(ps)}のスタミナ・スピード経験値アップ`]],
- tosho:[ps=>[`図書室で${NM(ps)}がサッカーの戦術本を読んでいる。`,()=>xp(ps,'tec',700),`${NM(ps)}のテクニック経験値アップ`]],
- okujo:[ps=>[`屋上で${NM(ps)}が夕日に向かって叫んでいる。`,()=>{xp(ps,'sta',800);cdA(ps);},`${NM(ps)}のスタミナ経験値アップ・モチベーションアップ`]],
- hoken:[ps=>[`保健室で${NM(ps)}が休んでいた。声をかけて励ました。`,()=>{hpA(ps,3);cdA(ps);},`${NM(ps)}の体力+3・モチベーションアップ`]],
-};
-const MEV={
- bushitsu:[()=>['マネージャーと部室の整理を行なった。',async()=>{await removeCard('部室の整理','好きなカードを1枚デッキから外せる（外さなくてもよい）');},'カードを任意で1枚削除']],
- shokudo:[()=>['マネージャーがはちみつレモンを作ってくれた。',()=>hpA(S.players,1),'全員の体力+1']],
- taiikukan:[()=>['マネージャーと新しい練習メニューを相談した。',async()=>{await cardReward('ev','新しい練習メニュー');},'カードを1枚獲得（3枚から選択）']],
- kousha:[()=>['マネージャーとスコアブックを見返した。',()=>xp([...S.players],'tec',300),'全員のテクニック経験値アップ']],
-};
-const TEV=[()=>['顧問の先生から指導のアドバイスをもらった。',async()=>{await cardReward('ev','顧問のアドバイス');},'カードを1枚獲得（3枚から選択）'],
- ()=>{const a=niceYen(R(30,60)*100*priceK());return ['顧問の先生が部費の追加を掛け合ってくれた。',()=>{S.money+=a;},`部費 +${yen(a)}`];}];
-const OEV=[()=>{const a=niceYen(R(20,40)*100*priceK());return ['OBが差し入れを持って顔を出してくれた。',()=>{S.money+=a;hpA(S.players,1);},`部費 +${yen(a)}・全員の体力+1`];},
- ()=>['OBが昔の練習方法を教えてくれた。',()=>{const k=pick(STK);xp([...S.players],k,500);},'全員のランダムな能力の経験値アップ']];
-/* ---------- two players talking ----------
-   TKS: the talks. rel: who they are to each other and who speaks first (js the younger, sj the older, eq the same year); at: the places it can happen (none: anywhere but the 保健室);
-   if: (a, b), a speaks first; w: how likely (1); n: what the coach sees; L: the lines in turn, each written for the six characters in the order of PERK (熱血 やんちゃ クール れいせい まじめ つよき);
-   Every line has to fit whatever of the six came before it.
-   ef: [who (0 a, 1 b, 2 both), what (an ability, key: the main one of his position, mo motivation, hp stamina), how much].
-   In the lines: {o} the other as the speaker calls him, {p} the speaker's position, {q} the other's, {t} the next tournament */
-const inXI=p=>XI().includes(p.id),tkMon=()=>today().m,tkTour=()=>{for(let i=0;i<5;i++){const d=SCH[S.hw+i];if(d&&d.t==='m'&&!TOURS[d.id].pm)return TOURS[d.id].n;}return '';},
-  sideOf=k=>k==='GK'?0:k==='CB'||k==='SB'?1:isM(k)?2:3;
-const TKS=[
- {id:'teach',rel:'js',at:['taiikukan','ground','bushitsu'],n:'練習が終わっても、2人はまだ帰らずに話している。',
-  L:[['{o}！ 俺にもっと教えてください！ 何本でもやります！','{o}、さっきのワザどうやったんすか？ こっそり教えてくださいよ。','{o}、さっきのプレーの狙いを聞いてもいいですか。','{o}、少しだけお時間をもらえますか。動き方で迷っていて。','{o}、今日の練習で3つ質問があります。ノートにまとめてきました。','{o}、俺に足りないものを、はっきり言ってください。'],
-     ['いい目してるな！ よし、暗くなるまで付き合うぞ！','しょうがねえなあ。ジュース1本で手を打ってやるよ。','……一度だけだ。よく見て、よく聞け。','あわてなくていいよ。順番に整理してみよう。','いい心がけだ。基本から1つずつ確認していこう。','いい度胸だ。泣き言は聞かないからな。'],
-     ['ありがとうございます！ 絶対ものにします！','やった！ 話が早くて助かります！','……なるほど。そういうことだったんですか。','すごく分かりやすいです。頭の中がすっきりしました。','今日のうちに、家で復習しておきます。','すぐに追いついてみせます。覚悟しておいてください。']],ef:[[0,'key',700],[1,'key',300]]},
- {id:'cheer',rel:'sj',if:(a,b)=>motOf(b)<1,w:5,at:['okujo','bushitsu','hoken','ground','komon'],n:'肩を落とした後輩に、先輩が声をかけている。',
-  L:[['どうした{o}！ 下を向いてたらボールは見えないぞ！','なんだよ{o}、しけた顔して。アイスでも食いに行くか？','……{o}。無理に話さなくていい。','{o}、最近あまり眠れていないんじゃないか？','{o}、調子の波は誰にでもある。自分も去年はそうだった。','{o}、そんな顔してると、ポジション取っちまうぞ。'],
-     ['すみません！ でも、声をかけてもらえて火がつきました！','見つかっちゃいましたか……。でも、ちょっと元気出ました！','……別に。でも、ありがとうございます。','はい……少し考えすぎていたみたいです。','ご心配をおかけしました。焦らず、できることから積み直します。','このくらい、なんてことないです。すぐに取り返しますから。'],
-     ['それでこそうちの部員だ！ 明日は一番に来いよ！','よし、元気が出たところで、寄り道して帰ろうぜ。','その顔なら大丈夫だ。また明日。','うん。困ったら、いつでも声をかけて。','それでいい。毎日の積み重ねは裏切らない。','その意気だ。やっと目つきが戻ったな。']],ef:[[1,'mo',2]]},
- {id:'aim',rel:'js',if:(a,b)=>!inXI(a)&&inXI(b)&&sideOf(a.pos)===sideOf(b.pos),w:2,at:['taiikukan','ground','bushitsu','shokudo'],n:'控えの後輩が、レギュラーの先輩に何か言っている。',
-  L:[['{o}！ 俺、先輩からレギュラーを取ります！ 本気です！','{o}、そろそろ席をゆずってくれてもいいんすよ？','{o}。次の試合、俺が出るつもりで準備しています。','{o}のプレー、毎日見て研究しています。いつか並びたくて。','{o}より30分早く来て練習することにしました。','{o}、そのユニフォーム、来月には俺が着てますよ。'],
-     ['おう、かかってこい！ 俺も全力で守るからな！','言うねえ。じゃあ寝坊グセを直してからにしな。','……口より先に、結果で見せろ。','いいね。そういう後輩がいると、僕も気が抜けないよ。','なら、自分も今より早く来よう。競争だな。','はっ、十年早い。……でも、そういうの嫌いじゃないぜ。'],
-     ['はい！ 明日も勝負お願いします！','へへっ、油断してると、ほんとに取っちゃいますからね。','望むところです。','はい。まずは一歩ずつ近づきます。','はい。明日からも、準備をおこたりません。','待ってる気はないんで。今年中に決めます。']],ef:[[0,'key',700],[0,'mo',1],[1,'key',300]]},
- {id:'last',rel:'sj',if:a=>a.grade===3&&tkMon()>=8,w:2,at:['okujo','komon','bushitsu','ground'],n:'引退の近づいた3年生が、後輩と並んで立っている。',
-  L:[['{o}、俺たちに残された時間は少ない。最後まで燃え尽きるぞ！','なあ{o}、オレがいなくなったら、さびしくて泣くだろ？','{o}。俺がいなくなったあとの部を、頼む。','早いものだね、{o}。入部した日が昨日のことみたいだ。','{o}、部の記録ノートは次から君に任せたい。','{o}、俺が抜けた穴は大きいぞ。埋められるか？'],
-     ['まだ終わらせません！ 一日でも長く一緒にやりましょう！','な、泣いてませんよ！ ……目にゴミが入っただけです。','……はい。任せてください。','先輩に教わったこと、ちゃんと次につなぎます。','はい。教わったことを、1つも無駄にしません。','安心してください。今よりもっと強い部にしてやりますよ。'],
-     ['その言葉だけで、あと百本は走れるな！','ははっ、じゃあ最後にドカンと、いいところを見せてやるよ。','それが聞けて安心した。','うん。君たちなら大丈夫だ。','ありがとう。これで最後の試合に集中できる。','スタンドから見ててやるからな。手を抜くなよ。']],ef:[[1,'key',800],[1,'mo',1],[0,'mo',1]]},
- {id:'april',rel:'sj',if:(a,b)=>b.grade===1&&tkMon()>=4&&tkMon()<=6,w:3,at:['bushitsu','shokudo','komon','kousha','ground'],n:'入部したばかりの1年生に、先輩が話しかけている。',
-  L:[['{o}！ 部活には慣れたか？ 声は出てるな！','よう{o}、もう部活には慣れたか？ 何でも聞けよ。帰りの近道とかな。','{o}。困っていることがあれば言え。','{o}、最初は疲れるだろう。無理はしていない？','{o}、練習の流れは、もう覚えたか？','{o}、もう音を上げてるんじゃないだろうな。'],
-     ['はい！ 毎日が楽しくて仕方ないです！','慣れました！ 部室で昼寝できるくらいです！','今のところ、特にありません。','ありがとうございます。少しずつ慣れてきました。','はい。忘れないように、毎日ノートに書いています。','まさか。物足りないくらいです。'],
-     ['いい返事だ！ その元気がチームの力になる！','よし、帰りに近道を教えてやる。監督には内緒な。','そうか。……パスの受け方はいい。続けろ。','それならよかった。水分はこまめに取るんだよ。','感心だな。来年は、君が1年生に教える番だ。','その調子だ。明日から、もっときつくなるぞ。']],ef:[[1,'mo',1],[1,'sta',500]]},
- {id:'meal',rel:'js',at:['shokudo'],n:'山盛りのごはんを前に、2人が向かい合っている。',
-  L:[['{o}！ どっちが多く食べられるか勝負しましょう！','{o}、その唐揚げ1個もらっていいっすか？','{o}、いつも同じものを食べていますね。','{o}、よくかんで食べたほうが体にいいそうですよ。','{o}、試合の前は、ごはんを多めにするといいそうです。','{o}、俺、体重を5キロ増やします。当たり負けしたくないんで。'],
-     ['よし！ どんどん食え！ 食べるのも練習のうちだ！','お前と食うと、いつもにぎやかだな。ほら、これもやるよ。','……好きにしろ。冷めるぞ。','はは、そうだね。まずはしっかり食べようか。','体づくりは食事からだ。残さず食べよう。','しゃべってないで食え。残したら俺がもらうぞ。'],
-     ['はい！ おかわりお願いします！','へへっ、いただきます！','……いただきます。','はい。なんだか、ほっとしますね。','はい。明日から、食べた物も記録してみます。','誰が残すもんですか。ごはん、大盛りで！']],ef:[[2,'pow',500],[2,'hp',1]]},
- {id:'capt',rel:'sj',if:a=>S.capt===a.id,w:2,n:'キャプテンが、後輩と話しこんでいる。',
-  L:[['{o}、チームに足りないものは何だと思う？ 遠慮なく言え！','{o}、キャプテンって地味な仕事ばっかりでさあ。ちょっと知恵を貸してくれよ。','{o}。お前から見て、今のチームはどうだ。','{o}、みんなが言いにくいこと、何かないかな。','{o}、チームをもっと良くしたい。意見を聞かせてくれ。','{o}、今のチームに足りないものを言ってみろ。遠慮はいらねえ。'],
-     ['声です！ 苦しい時間に、もっと声を出しましょう！','明るさじゃないっすか？ みんな真面目すぎるんすよ。','守備の切り替えが、半歩遅いです。','何でも言い合える時間があると、みんな助かると思います。','はい。後半の運動量を、数字で見えるようにしたいです。','相手をのみこむ迫力です。俺が見せてやりますよ。'],
-     ['その通りだ！ 明日の練習で、お前が手本になれ！','なるほどな。そういうのが聞きたかったんだよ、助かる。','……同じことを考えていた。明日、全員に話す。','教えてくれてありがとう。明日みんなで話してみるよ。','いい意見だ。さっそく明日から取り入れよう。','上等だ。言ったからには、お前もやれよ。']],ef:[[1,'key',600],[1,'mo',1]]},
- {id:'ace',rel:'js',if:(a,b)=>S.ace===b.id,w:2,at:['taiikukan','ground','bushitsu','okujo'],n:'後輩が、エースの先輩をつかまえて質問している。',
-  L:[['{o}！ エースって、どうしたらなれるんですか！','{o}、シュートを打つ前、何考えてるんすか？ やっぱモテたいとか？','{o}。大事な場面で、どうして落ち着いていられるんですか。','{o}は、外したときにどうやって気持ちを切り替えていますか？','{o}、エースとして、毎日続けていることはありますか。','{o}、エースの座は俺がもらいます。何をすればいいですか。'],
-     ['最後まで絶対にあきらめないことだ！ それだけだ！','簡単だよ。ゴールのすみっこだけ見て、楽しく打つ。それだけ。','……特別なことはしていない。人より多く打っただけだ。','外した理由を1つだけ覚えて、あとは忘れることかな。','1日100本のシュートだ。今日は残り18本、一緒に打つか？','俺より多く点を取ってみろ。話はそれからだ。'],
-     ['はい！ 俺もやります！ 今からやります！','なんだ、それならオレにもできそうっす！','……覚えておきます。','はい。明日から試してみます。','ありがとうございます。今日から始めます。','なら話は早い。すぐに追い抜きますよ。']],ef:[[0,'spi',700],[0,'mo',1]]},
- {id:'gen',rel:'js',if:(a,b)=>a.gen&&!b.gen,w:3,at:['taiikukan','ground','bushitsu'],n:'天才と呼ばれる後輩のプレーを見て、先輩が足を止めた。',
-  L:[['{o}！ 見てましたか！ 考える前に体が動いたんです！','{o}、今の見ました？ なんか、やったらできちゃいました。','{o}。……そんなに見られると、やりにくいです。','{o}、ボールの転がる先が、何となく分かるんです。','{o}、自分はまだ基本ができていません。見てもらえますか。','{o}、俺、もう負ける気がしないんですけど。'],
-     ['すごいな！ よし、俺はその倍走って追いかけるぞ！','ずるいぞお前！ コツを教えろ、コツを！','……大したものだ。だが、試合は1人では勝てない。','君のプレーは、見ていて楽しいよ。焦らず伸ばしていこう。','その力に毎日の基本が加われば、誰にも止められないな。','大したやつだ。だが、まだ俺のほうが強い。今からやるか？'],
-     ['はい！ 一緒に上を目指しましょう！','へへっ、ほめられると伸びるタイプなんで！ もっとお願いします！','分かっています。先輩のパスがあってこそです。','ありがとうございます。先輩の動きも、いつも参考にしています。','ありがとうございます。明日も基本から始めます。','俺はまだまだ上に行きます。ついてきてください。']],ef:[[1,'mo',1],[1,'key',600],[0,'key',300]]},
- {id:'rival',rel:'eq',if:(a,b)=>a.pos===b.pos,w:2,at:['taiikukan','ground','bushitsu','komon'],n:'同じポジションの2人が、並んで話している。',
-  L:[['{o}、{p}の一番は俺だ！ ……って言いたいけど、お前すごいよな！','{o}、{p}同士さあ、今日はどっちがカッコよかった？','{o}。今日の1対1、よかった。……次は負けない。','{o}、同じ{p}だから、君の工夫がよく分かるよ。','{o}、自分と君の今月の記録を比べてみた。ほぼ互角だ。','{o}、{p}は俺1人で十分だと思わないか？'],
-     ['お前がいるから燃えるんだ！ 明日も勝負だ！','まあ、オレのほうがちょっとだけカッコいいけどな。','……お前がいるから、手を抜けない。','僕も君の動きをこっそりまねしているんだ。いい刺激になるよ。','来月は、差をつけるつもりでやらせてもらう。','最後に選ばれるのは俺だ。悪いな。'],
-     ['よし！ 負けたほうがグラウンド3周な！','言うじゃん。じゃあ明日の紅白戦で、パン1個かけようぜ。','……望むところだ。','それじゃあ、いいところを半分ずつ交換しよう。','いいだろう。月末に、また見せ合おう。','言ったな。明日の紅白戦で決めようぜ。']],ef:[[2,'key',600],[2,'mo',1]]},
- {id:'next',rel:'eq',if:()=>!!tkTour(),w:2,at:['bushitsu','komon','okujo','ground','kousha'],n:'近づいてきた試合のことを、2人で話している。',
-  L:[['{o}！ もうすぐ{t}だ！ 体が熱くて眠れないぞ！','{o}、もうすぐ{t}だな。点取ったら、どんなポーズする？','{o}。{t}の相手、もう調べたか。','{o}、{t}が近いね。緊張していない？','{o}、{t}までの練習計画を立て直した。あとで見てくれ。','{o}、{t}は全部勝つぞ。異論はないな。'],
-     ['おう！ じっとしていられないな！ もうひとっ走りしてこよう！','オレはもう、点を取ったあとのことしか考えてないぜ。','……相手の映像は見た。左サイドが空く。','少し緊張するね。でも、ここまでやってきたことは消えないよ。','疲れを残さないように、休む日も決めておこう。','負ける気がしねえな。全部勝つぞ。'],
-     ['おう！ 最後に立ってるのは俺たちだ！','よーし、{t}の主役はオレがもらった！','……ああ。準備は、できている。','そうだね。いつも通りにやろう。','そうだな。あとは、準備した通りにやるだけだ。','それでこそだ。']],ef:[[2,'key',600],[2,'mo',1]]},
- {id:'tired',rel:'eq',if:(a,b)=>b.hp<=3,w:4,at:['hoken','bushitsu','ground','komon'],n:'疲れた様子の部員を、仲間が気づかっている。',
-  L:[['{o}、足が止まってるぞ！ ……って、顔色悪いじゃないか！','{o}、今日はゾンビみたいに走ってたぞ。','{o}。今日はもう上がれ。','{o}、少し横になったほうがいい。','{o}、この1週間の練習量は多すぎる。計算した。','{o}、ふらふらじゃねえか。意地を張るな。'],
-     ['まだやれる！ ……いや、正直ちょっときつい。','へへ、足が言うこと聞かなくてさ……。ちょっとだけ、おんぶして。','……見抜かれていたか。','ありがとう。自分では気づかなかったよ。','計画を守ろうとして、無理をしていたかもしれない。','平気だって。……でも、今日だけは言うことを聞いてやる。'],
-     ['休むのも練習だ！ 明日また一緒に走ろう！','ほら、カバン持ってやるから帰るぞ。','……荷物は持つ。行くぞ。','ちゃんと食べて、早く寝るんだよ。','休みも計画に入れておこう。書き足しておく。','よし。倒れられたら、張り合いがなくなるからな。']],ef:[[1,'hp',3],[1,'mo',1]]},
- {id:'study',rel:'eq',at:['tosho','kousha'],n:'教科書を広げた2人が、何やら話している。',
-  L:[['{o}！ 追試になったら試合に出られないぞ！ 気合いで覚えるんだ！','{o}……頼む、ノート見せて。一生のお願い。','{o}。ここ、答えが1つずれている。','{o}、この公式、シュートの角度に似ていると思わない？','{o}、1日20分ずつやれば、十分間に合う。','{o}、次のテストは俺が勝つ。覚悟しとけ。'],
-     ['おう！ この単語、10回書いたら覚えた気がする！','オレのノート見る？ 後ろ半分、全部フォーメーションだけど。','……ここ、さっきから解けない。教えてくれ。','こうして並んで勉強するのも、たまにはいいね。','部活と同じだな。毎日続けるのが一番早い。','赤点なんか取ってたまるか。試合に出られなくなる。'],
-     ['よし、この調子で最後までやるぞ！ ……あっ、声が大きいって怒られた。','なあ、休憩にしない？ まだ5分しかたってないけど。','……静かにやるぞ。','サッカーの本も1冊借りていこうか。','では、明日も同じ時間にここで。','点数の低いほうが、明日のボール磨きな。']],ef:[[2,'tec',600]]},
- {id:'dream',rel:'eq',at:['okujo','komon'],n:'夕焼けを見ながら、2人が将来の話をしている。',
-  L:[['{o}、俺は絶対に日本一になる！ 笑いたきゃ笑え！','{o}、オレが有名になったら、サイン第1号をやるよ。','{o}。俺は、卒業してもサッカーを続ける。','{o}、僕は大人になっても、ずっとボールをけっていたいんだ。','{o}、自分は将来、指導者になりたいんだ。','{o}、俺はプロになる。今のうちに言っておく。'],
-     ['いいな！ 俺も一緒に連れていけ！','じゃあ今のうちに、サインもらっとくか。あとで高く売るから。','……お前なら、できるかもな。','10年後に集まったら、きっと今日の話をするよ。','目標があるのはいいことだ。自分も負けずに努力する。','じゃあ俺は、お前の一番のライバルになってやる。'],
-     ['よし、約束だ！ この夕日に誓うぞ！','ははっ、今の話、ちゃんと覚えとけよ！','……そうか。','うん。そのためにも、今を大事にしよう。','ありがとう。まずは次の試合からだな。','ははっ。面白くなってきたな。']],ef:[[2,'key',500],[2,'mo',1]]},
- {id:'why',rel:'js',at:['okujo','komon','kousha','shokudo'],n:'後輩が、先輩に何かをたずねている。',
-  L:[['{o}！ {o}がサッカーを始めたきっかけって何ですか！','{o}、なんでサッカー部にしたんすか？ やっぱモテるから？','{o}。サッカーを続けている理由を、聞いてもいいですか。','{o}は、どうしてサッカーを始めたんですか？','{o}、サッカーを始めた理由を、参考に聞かせてください。','{o}、なんでサッカーなんです？ 俺は一番になるためですけど。'],
-     ['テレビで見た逆転ゴールだ！ あの日から、ずっと燃えてる！','給食のおかわりをかけて勝負したら、ハマっちまってさ。','……兄貴に勝ちたかった。それだけだ。','近所の公園で、知らない子がボールを貸してくれたんだ。','小学校の先生に、毎日続けられることを探せと言われてな。','一番人が多いスポーツで、一番になりたかった。それだけだ。'],
-     ['いい話ですね！ 俺も負けないくらい燃えます！','へえー！ 今度みんなにも聞いて回ろうっと。','……話してくれて、ありがとうございます。','すてきですね。聞けてよかったです。','なるほど。自分も、初心を忘れないようにします。','いいですね。俺も、もっと上を目指したくなりました。']],ef:[[2,'key',500],[0,'mo',1]]},
- {id:'test',rel:'sj',at:['tosho','kousha'],n:'机に向かう後輩のところへ、先輩がやって来た。',
-  L:[['{o}！ 勉強か！ 何事も全力、いいことだ！','お、{o}、えらいじゃん。オレなんて教科書どこやったかな。','{o}。勉強か。……邪魔したな。','{o}、がんばっているね。分からないところはない？','{o}、試験の範囲は確認したか？ 早めに始めるといい。','{o}、赤点で試合に出られません、なんて言うなよ。'],
-     ['はい！ サッカーも勉強も、全力でいきます！','もう限界っす……。文字が全部ボールに見えてきました。','もう少しで終わります。そのあと、ボールをけりに行きます。','ありがとうございます。ここだけ、教えてもらえますか。','計画通りに進んでいます。今日はあと2ページです。','勉強でも、誰にも負ける気はないですよ。'],
-     ['よし！ 終わったら一緒に走ろう！','じゃあ、終わったら何か食って帰ろうぜ。','……終わったら声をかけろ。付き合う。','あまり根を詰めないようにね。','その調子だ。文武両道でいこう。','よし。さっさと片づけて、グラウンドに来い。']],ef:[[1,'tec',700]]},
- {id:'boss',rel:'eq',at:['shokudo','kousha','bushitsu','komon'],n:'2人が小声で、監督のうわさ話をしている。',
-  L:[['{o}！ 監督って、心の中は誰よりも熱いと思わないか！','{o}、監督のものまねするから見てて。「うむ、よし、走れ」。','{o}。監督は、思ったより細かく見ているぞ。','{o}、監督って、声をかけるタイミングが絶妙だよね。','{o}、監督の指示を全部書き留めたら、ノートが3冊になった。','{o}、監督はまだ、俺の本当の実力に気づいてないな。'],
-     ['分かる！ だから俺たちも、熱くならないとな！','やべ、後ろに本人がいたら……いないよな？','……ああ。信じてついていけば、間違いない。','うん。ちゃんと見てくれている感じがするよ。','期待に応えたいな。まずは明日の練習からだ。','なら、次の試合で驚かせてやろうぜ。'],
-     ['よし！ 監督を日本一にするぞ！','ははっ、聞かれてたら明日は走りこみだな。','……まあ、本人の前では言わないがな。','ふふ、後ろで聞いていたりしてね。','ああ。まずは一勝だ。','ああ。明日から、目を離せなくしてやる。']],ef:[[2,'mo',1],[2,'key',400]]},
- {id:'video',rel:'eq',at:['bushitsu','tosho'],n:'2人が試合の映像を見ながら話している。',
-  L:[['{o}、ここだ！ ここで全員が走ってる！ 熱いな！','{o}、見ろよ、オレの髪型、映像だとイマイチだな。','{o}。3秒戻してくれ。','{o}、この場面、相手はどこを見ているんだろう。','{o}、失点の場面を全部書き出してみた。','{o}、ここで俺に出せば1点だった。見ろ。'],
-     ['俺もこの一歩が出せるようになりたい！ もう1回見よう！','あっ、オレ映ってる！ ……前髪がはねてるけど。','……逆サイドが空いている。ここだ。','相手は、ボールばかり見ているね。裏を取れそうだ。','奪われたあとの戻りが遅いな。ここは直せる。','次に同じ場面が来たら、俺が決める。'],
-     ['何回でも見るぞ！ そして明日まねしよう！','なあ、もう1回見よう。今度はスローで！','……ああ。次は、そこを突く。','うん、試してみる価値がありそうだね。','よし、明日の練習で試してみよう。','見てろよ。次の試合で見せてやる。']],ef:[[2,'tec',700]]},
- {id:'pk',rel:'eq',if:(a,b)=>a.pos!=='GK'&&b.pos==='GK',w:3,at:['taiikukan','ground'],n:'ゴール前で、キーパーとPKの勝負が始まりそうだ。',
-  L:[['{o}！ PK1本勝負だ！ 全力で来い、俺も全力で行く！','{o}、オレのPK、止められるもんなら止めてみな。右にけるから。','{o}。5本、付き合ってくれ。','{o}、けるときの癖が出ていないか、見てほしいんだ。','{o}、PKを50本、左右に分けて練習したい。','{o}、お前からは一生点を取れる気がする。'],
-     ['来い！ この手で全部はじき返してやる！','いいけど、止めたらジュースな。','……いいだろう。1本も入れさせない。','うん、いいよ。軸足の向きも見ておくね。','付き合おう。自分も反応の記録を取りたい。','10本けっても入らねえよ。まとめて止めてやる。'],
-     ['くーっ、止められた！ もう1本！','うわっ、なんで分かるんだよ！ 手品か？','……読まれていたか。もう1本。','すごいね、全部読まれている。勉強になるよ。','止められた理由が分かった。もう10本、頼む。','……今のは、たまたまだ。もう1回立て。']],ef:[[0,'spi',600],[1,'blk',600]]},
-];
-/* talks of one pair of characters, both of the same year: P: the two; L: [who, line], who 2: the coach. Q: the coach has to say something: q the question, o: [his words, the lines after it, ef] */
-const TKP=[
- {id:'p1',P:['hot','cool'],at:['taiikukan','ground','bushitsu'],n:'何やら言い合う声が聞こえてきた。',L:[[0,'{o}！ なんで最後まで追いかけなかった！'],[1,'……追っても届かない。戻ったほうが早い。'],[0,'届かなくても追うんだよ！ 気持ちの問題だ！'],[1,'気持ちで足は速くならない。']],
-  Q:{q:'2人がこちらを見ている。何と言う？',o:[['追う気持ちが、次の一歩を速くする',[[0,'監督！ その通りです！ ほら見ろ！'],[1,'……一歩目だけは、意識してみます。']],[[0,'mo',1],[2,'sta',700]]],['戻る判断も、立派な守備だ',[[1,'……そういうことだ。'],[0,'むう……じゃあ俺は、全力で戻る！']],[[1,'mo',1],[2,'blk',700]]]]}},
- {id:'p2',P:['naughty','serious'],at:['bushitsu','kousha','shokudo'],n:'腕を組んだ部員と、目をそらす部員がいる。',L:[[1,'{o}、片づけの当番を、また忘れただろう。'],[0,'忘れてない、忘れてない。明日の自分に任せただけ。'],[1,'それを忘れたと言うんだ。3回目だぞ。']],
-  Q:{q:'2人がこちらを見ている。何と言う？',o:[['当番は守ろう。今から一緒にやろうか',[[0,'うへえ、監督まで……。はいはい、やりますよ！'],[1,'自分も手伝います。早く終わらせましょう。']],[[2,'sta',700],[1,'mo',1]]],['競争にしたらどうだ？ 早いほうが勝ち',[[0,'おっ、そういうのなら得意！ よーい、ドン！'],[1,'待て、ずるいぞ！ ……負けるものか！']],[[2,'spd',700],[0,'mo',1]]]]}},
- {id:'p3',P:['hot','bold'],at:['taiikukan','ground'],n:'グラウンドの真ん中で、2人がにらみ合っている。',L:[[0,'{o}！ 次のフリーキックは俺がける！'],[1,'寝言は寝て言え。俺がけるに決まってるだろ。'],[0,'なら、ここで勝負だ！'],[1,'いいぜ。あとで泣くなよ。']],
-  Q:{q:'今にもボールをけりそうだ。どうする？',o:[['気がすむまで勝負させる',[[0,'はあ、はあ……お前、やるな！'],[1,'はっ……お前もな。明日、もう1回だ。']],[[2,'pow',900],[2,'hp',-1],[2,'mo',1]]],['助け合う形を考えさせる',[[1,'……俺がける振りをして、お前が打つ？'],[0,'それだ！ 相手は絶対に引っかかる！']],[[2,'tec',800]]]]}},
- {id:'p4',P:['cool','calm'],at:['tosho','okujo','bushitsu'],n:'2人とも黙ったまま、盤の上の磁石を動かしている。',L:[[1,'{o}、ここにもう1人いたら、どうする？'],[0,'……逆に出す。'],[1,'やっぱり。僕もそう思った。'],[0,'お前とは、話が早い。'],[1,'ほとんど話していないけどね。']],ef:[[2,'tec',700],[2,'mo',1]]},
- {id:'p5',P:['bold','calm'],at:['komon','bushitsu','ground'],n:'帰り支度をしながら、2人が話している。',L:[[0,'{o}、お前はなんでいつもニコニコしてられるんだ。'],[1,'怒っても、ボールは戻ってこないからね。'],[0,'……俺にはまねできねえな。'],[1,'君の負けん気に、みんな助けられているよ。'],[0,'……そ、そういうことを真顔で言うな。']],ef:[[2,'key',500],[0,'mo',1]]},
- {id:'p6',P:['hot','naughty'],at:['ground','komon','shokudo'],n:'大きな笑い声が聞こえてきた。',L:[[1,'{o}、校門まで競争しようぜ。負けたらパンおごりな。'],[0,'受けて立つ！ よーい……あっ、もう走ってる！'],[1,'作戦、作戦！ サッカーは頭のスポーツだからな！'],[0,'待てーっ！ 絶対に抜いてやる！']],ef:[[2,'spd',700],[2,'mo',1]]},
- {id:'p7',P:['serious','bold'],at:['taiikukan','bushitsu','ground'],n:'練習の記録を見ながら、2人が話している。',L:[[0,'{o}、今週の走る量が予定の8割しかない。'],[1,'俺は本番で12割出すからいいんだよ。'],[0,'本番で出る力は、練習で出した力だけだ。'],[1,'……くそ、言い返せねえ。今から残りの2割、走ってくる。'],[0,'付き合おう。自分も、あと少し走りたかった。']],ef:[[2,'sta',800]]},
- {id:'p8',P:['cool','naughty'],at:['shokudo','okujo','kousha'],n:'片方だけが、楽しそうにしゃべり続けている。',L:[[1,'{o}ってさ、笑うことあるの？'],[0,'……ある。'],[1,'いつ？ どこで？ オレ、見たことないんだけど。'],[0,'お前が空振りして、転んだとき。'],[1,'見てたのかよ！ しかも笑ってたのかよ！']],ef:[[2,'mo',1],[2,'tec',400]]},
- {id:'p9',P:['serious','calm'],at:['tosho','kousha','bushitsu'],n:'2人が、1冊のノートをはさんで座っている。',L:[[0,'{o}、自分はどうしても試合で体が固くなる。'],[1,'準備をしすぎているのかもしれないね。'],[0,'しすぎる……考えたこともなかった。'],[1,'試合の前に、1回だけ深呼吸。それで十分だよ。'],[0,'……よし。それもノートに書いておこう。']],ef:[[0,'mo',1],[2,'key',600]]},
- {id:'p10',P:['hot','serious'],at:['ground','taiikukan'],n:'ボールを片づけながら、2人が話している。',L:[[0,'{o}！ 理屈じゃなくて、心で走るんだ！'],[1,'心拍数なら測っている。今日は平均162だ。'],[0,'そうか！ つまり、燃えてるってことだな！'],[1,'……まあ、間違ってはいない。']],ef:[[2,'sta',700],[2,'mo',1]]},
-];
-const TKRT=.85;/* how often two players who are together are heard talking; else one of PEV happens */
-/* picks a talk for the players ps at the place k: {T, ab: the two in the order they speak}, or null. Those heard lately (S.tk) come last */
-function talkFor(ps,k){
-  const [x,y]=ps,L=[],ok=T=>T.at?T.at.includes(k):k!=='hoken';if(!x||!y)return null;
-  TKS.forEach(T=>{if(!ok(T))return;[[x,y],[y,x]].forEach(([a,b])=>{const d=a.grade-b.grade;if((T.rel==='eq'?d===0:T.rel==='js'?d<0:d>0)&&(!T.if||T.if(a,b)))L.push({T,ab:[a,b],w:T.w||1});});});
-  if(x.grade===y.grade)TKP.forEach(T=>{if(ok(T))[[x,y],[y,x]].forEach(ab=>{if(ab[0].per===T.P[0]&&ab[1].per===T.P[1])L.push({T,ab,w:7});});});
-  const R_=S.tk||[],N=L.filter(q=>!R_.includes(q.T.id)),C=N.length?N:L;if(!C.length)return null;
-  let r=rnd()*C.reduce((s,q)=>s+q.w,0);return C.find(q=>(r-=q.w)<0)||C[0];
+/* ---------- conversations ----------
+   # [@id] places who when [story]: a talk at those places (LOCS; * = anywhere but 保健室). who: 1 one player (a), s an older (a) and a younger one (b), e two of the same year,
+   m a manager, t the teacher, o a former player. when (- always), see TKIF: mo/nm months, not these months; g/gb the year of a/b; pos/posb; pos2 the same position; nk a is no keeper; per/pb personality;
+   st/sb starter; mt/mtb motivation; hb stamina of b; gen/genb; ace; cap captain; lw the last match, a few weeks ago at most, was won (1) or lost (0); nt a tournament is near; al a former player of ours
+   (S.alu); yr the coach's year at least.
+   ! key: the talk of a random event (EVS), whose effect the event itself brings.
+   Then one line for each thing said: a b m t o, c the coach, k the captain, x a stranger, n what happens. {a} {b} {o} {O}: names (O the school of the last match), {T} the next tournament, {I} "I" of the one who speaks.
+   >what the coach answers|effect[|id] and the lines that follow it; or = effect [>id] at the end. id: the talk (@id) that goes on with the same people some turns later (S.tk.f).
+   effects (tkFx): an ability (key: the main one of the position) and hundreds of experience, mot, hp1, rm / card (a card less / more), yen<from><to> (hundreds); A in front: the whole team */
+const TKTX=`# kousha 1 -
+n 教室で{a}がノートを広げている。
+c テスト勉強か。進んでいるか？
+a 数学が全然です。練習のあとだと眠くて…。
+>朝の10分だけやってみろ|sta6
+a 朝なら目も覚めてますね。走る前に始めてみます。
+>わからない所を先生に聞こう|tec6
+a 聞けばよかったんですね。フォームを直すときと同じだ。
+# kousha 1 mo=5,7,10,12,2
+n {a}が赤いペンだらけの答案を見つめている。
+a 監督…あと3点で平均だったんです。
+c 前回は何点だった？
+a 前回より15点上がってます。
+c なら伸びている。あと3点は次で取れるな。
+a はい。1点の重さは、試合でよく知ってますから。
+= key6
+# kousha 1 nm=8
+n 廊下の窓から、{a}がピッチをじっと見ている。
+c まだ授業が残っているだろう。
+a わかってます。でも、早くボールを蹴りたくて。
+c その気持ちは取っておけ。放課後に全部出せばいい。
+a はい！ 今日は最初から全開で行きます。
+= spi4 mot
+# kousha s -
+n {a}が{b}に教科書の問題を教えている。
+b {a}先輩、ここの式がわからないんです。
+a 先にここを計算するんだ。順番を決めれば迷わない。
+b あ、解けました！ 止めてから蹴るのと同じですね。
+a そういうこと。次の問題は自分でやってみて。
+= tec6
+# kousha s -
+n 廊下で{b}が{a}を呼び止めている。
+b {a}先輩、昨日のパスの話、もう一回聞いていいですか？
+a いいよ。どこが引っかかった？
+b 受ける前の体の向きです。いつもゴールに背を向けちゃって。
+a もらう前に、半身になってごらん。今日の練習で一緒に確かめよう。
+b お願いします！
+= tec4 mot
+# kousha e -
+n {a}と{b}が黒板にピッチの図を描いている。
+a この裏に出されたら、どっちが追う？
+b {I}たちの真ん中か。いつも見合っちゃうんだよな。
+a じゃあ、先に声を出した方が行こう。もう一人は後ろで待つ。
+b 決まり。今日の練習で試そう。
+c いい相談だ。終わったら黒板は消しておけよ。
+= blk6
+# kousha e -
+a {b}、この前貸したノート、返してもらってないんだけど。
+b あ、ごめん！ かばんに入れっぱなしだ。
+a 今日の小テスト、そこから出るんだよ。
+b じゃあ、休み時間に一緒に見よう。問題を出し合えば早い。
+a それ、いいな。負けた方がボール磨きな。
+= tec6
+# kousha s g=3
+b {a}先輩は、進路ってもう決めてるんですか？
+a まだ迷ってる。でも、サッカーは続けたいと思ってるよ。
+b じゃあ、いつか先輩と対戦するかもしれないんですね。
+a そのときは手加減しないよ。
+b その前に、今のチームで勝ちましょう！
+= key6
+# shokudo 1 -
+n {a}が大盛りのカツ丼を前に手を合わせている。
+c よく食べるな。それで何杯目だ？
+a まだ一杯目です。おかわりは別腹なので。
+c 食べるのも練習のうちだ。よくかめよ。
+a はい！ しっかり食べて、当たり負けしない体を作ります。
+= pow5 hp1
+# shokudo 1 -
+n {a}が牛乳を一気に飲み干した。
+c いい飲みっぷりだな。
+a 背を伸ばしたいんです。あと5センチあれば、ヘディングで勝てるので。
+>よく寝るのも大事だぞ|pow5 hp1
+a じゃあ、今日は早く寝ます。夜更かしはやめます。
+>先に跳んで、場所を取ってみろ|blk5 pow3
+a 高さより早さですね。それなら今日からできます。
+# shokudo 1 per=serious,calm,cool
+n {a}が定食の小鉢を、ひとつずつ確かめている。
+c 何を見ているんだ？
+a 栄養のバランスです。最近、後半に足が止まるので。
+c 自分で考えたのか。えらいな。
+a 足りないのは野菜でした。もう一品足してきます。
+= sta5 hp1
+# shokudo s mo=7,8,9
+b {a}先輩、それだけで足りるんですか？
+a 今日は食欲がなくてね。夏バテかな。
+b じゃあ、この唐揚げを一つどうぞ。食べないと倒れますよ。
+a 後輩に心配されるとは。ありがとう、いただくよ。
+b もう一つどうぞ。{a}先輩がいないと困りますから。
+= pow5 hp1
+# shokudo s -
+n {a}が、{b}のトレーにおかずを分けている。
+b えっ、いいんですか、{a}先輩？
+a 昨日、最後まで走って戻ってくれたからね。
+b 見ててくれたんですね。
+a もちろん。次の練習も頼むよ。
+b はい！ 何回でも戻ります！
+= sta5 mot
+# shokudo e -
+a {b}、ご飯の大盛り、どっちが早く食べ終わるか勝負だ。
+b 昨日も同じこと言って、むせてただろ。
+a 今日は作戦がある。よくかんで食べる。
+b それ、もう早食いじゃないよ。
+n 結局、二人はゆっくり味わって完食した。
+= pow5 sta3
+# shokudo e -
+a 最後の焼きそばパン、{b}に取られたか…。
+b 半分いる？ 一人だと多いし。
+a いいのか？ じゃあ、牛乳は{I}が出すよ。
+b なら交渉成立。食べたらすぐ練習だ。
+= pow5 hp1
+# shokudo s -
+b {a}先輩って、試合の前は何を食べるんですか？
+a うどんかな。消化がいいし、体も温まる。
+b 勝つためにカツ丼、じゃないんですか？
+a 一度やって、走ったらお腹が重くなったんだ。
+b 経験者の言葉ですね…。{I}もうどんにします。
+= sta5 hp1
+# bushitsu 1 -
+n {a}が部室で、試合の映像を何度も巻き戻している。
+c 何か気になるのか？
+a この失点です。一歩目が遅れてるんですけど、理由がわからなくて。
+>足をよく見てみろ|spd7
+a …かかとに体重が乗ってます。これじゃ出遅れるはずだ。
+>相手の軸足をよく見てみろ|blk7
+a 蹴る前に、もう向きが決まってる。ここを見れば読めますね。
+# bushitsu 1 st=1
+n {a}が部室でスパイクのひもを通し直している。
+c ずいぶん履き込んだな。
+a もうつま先が破れそうです。でも、初めて試合に出た日の靴で。
+c 思い出は棚に置いて、足は新しい靴で守れ。
+a そうですね。この靴は、お守りにします。
+= spd7
+# bushitsu 1 -
+n 散らかった部室で、{a}がひとりでボールを磨いている。
+c 当番だったか？
+a いえ。なんだか、触っていると落ち着くんです。
+c ボールを大事にする人のところに、ボールは集まるものだ。
+a じゃあ、あと10個磨きます。
+= tec7
+# bushitsu 1 -
+n {a}が、スパイクの裏の泥を歯ブラシで落としている。
+c 丁寧だな。毎日やっているのか？
+a この前、泥が詰まったまま走って、切り返しですべったんです。
+c 気付いてから変えたなら、それでいい。
+a はい。足元が軽いと、一歩目まで軽い気がします。
+= spd7
+# bushitsu s g=2,3
+n {b}が部室の奥で、古い試合の映像を見つけた。
+b {a}先輩、これ、前の試合ですよね。映ってます！
+a うわ、恥ずかしいな。このころはトラップがひどかった。
+b 本当だ。今と全然違いますね。どうやって直したんですか？
+a 毎日100回、壁に当てて止めた。それだけだよ。
+b {I}も今日から100回やります。
+= tec7
+# bushitsu s -
+b {a}先輩、すみません。先輩のタオルを間違えて使ってました…。
+a ああ、だから見つからなかったのか。
+b 洗って返します。本当にすみません！
+a 正直に言ってくれたからいいよ。その代わり、今日は1対1の相手をして。
+b はい、何本でも付き合います！
+= blk4 mot
+# bushitsu e -
+n {a}と{b}が、作戦ノートをのぞき込んでいる。
+a 裏に抜ける動きを増やしたいけど、パスと合わないんだよな。
+b 合図を変えてみる？ 声だと相手にもばれるし。
+a じゃあ、手で出そう。下を指したら足元、前を指したら裏。
+b 覚えやすい。今日、十回合わせてみよう。
+= spi7
+# bushitsu e lw=0
+n {a}と{b}が、黙って試合の記録を見ている。
+a …{O}戦、あの失点がもったいなかった。
+b 奪われたあと、みんな足が止まってる。
+a 本当だ。じゃあ、すぐ追いかけていれば防げたってことか。
+b 次は止めよう。今日からその練習だ。
+c 負けた試合から、ちゃんと持ち帰ってきたな。
+= blk7
+# taiikukan 1 -
+n 照明が半分落ちたピッチに、シュートの音が響いている。
+c まだ残っていたのか、{a}。
+a あと10本だけ。今、いい感じなんです。
+>よし、パスを出してやる|spi8 hp-1
+a 本当ですか！ 一本も無駄にしません！
+>いい感じのまま終わろう|tec6
+a …確かに、疲れて崩すよりいいですね。感覚を覚えて帰ります。
+# taiikukan 1 pos=GK
+n {a}がゴール前で、横っ跳びを繰り返している。
+c ずいぶん泥だらけだな。
+a 手の先までは届くんです。でも、はじき切れなくて。
+c 跳ぶ前に、小さく一歩踏み出してみろ。
+a 一歩…あっ、今のは手のひらに当たりました！
+= blk7
+# taiikukan 1 pos=GK
+n {a}が、キーパーグローブの指先をじっと見ている。
+a 監督。味方への指示って、どう出せば伝わりますか？
+c 昨日は何と言っていた？
+a 「危ない！」です。…何が危ないか、わからないですね。
+c 名前と、する事だけ言えばいい。
+a 「7番、右！」みたいに。よし、やってみます。
+= blk7
+# taiikukan 1 pos=CB
+n {a}がペナルティエリアで、跳んでは首をひねっている。
+c ヘディングの練習か。
+a 高さは足りてるのに、競り負けるんです。
+c 落ちる場所に先に入れ。跳ぶのはそのあとだ。
+a 先に場所を…あっ、今のは真ん中に当たりました！
+= pow7
+# taiikukan 1 pos=CB,SB
+n {a}が、コーンを相手に一歩ずつ下がる練習をしている。
+c 抜かれるのが怖いか？
+a はい。つい足を出して、かわされるんです。
+c 足を出すのは、相手がボールを離した瞬間だけでいい。
+a …待つのも守備なんですね。我慢してみます。
+= blk7
+# taiikukan 1 pos=SB,SH
+n {a}がタッチライン沿いを、何度も往復している。
+c 上がったあと、戻るのがきついだろう。
+a はい。でも、自分が上がると前の選手が楽そうなんです。
+c よく見ているな。毎回でなくていい。ここという時を選べ。
+a 選んで、全力で上がる。…それなら最後まで持ちそうです。
+= sta7
+# taiikukan 1 pos=MF
+n {a}がコーンの間へ、パスを通し続けている。
+c 何本通った？
+a 20本中、13本です。距離が伸びると、少しずれて。
+c 受ける仲間の顔を思い浮かべて蹴ってみろ。
+a …通った。コーンじゃなくて、人に出すんですね。
+= tec7
+# taiikukan 1 pos=WG,SH
+n {a}が、コーンを並べてドリブルをしている。
+c 速いな。だが、ずっと同じ速さだ。
+a 全速力じゃ、だめなんですか？
+c 一度ゆっくりになってから行け。相手は止まりかけが一番弱い。
+a ゆっくり…今！ わ、全然違います！
+= spd7
+# taiikukan 1 pos=CF
+n {a}がゴールの前で、シュートを外して天を見上げた。
+c 力が入りすぎているぞ。
+a 決めなきゃって思うと、上に飛んでいくんです。
+c ゴールの隅に、そっとパスを出すつもりで蹴ってみろ。
+a パスのつもりで…入った。音もしないくらい、静かに。
+= spi7
+# taiikukan 1 st=0
+n {a}が、片付けた後のゴールをひとりで見ている。
+a 監督。{I}は、どうすれば試合に出られますか？
+>まず武器を一つ作ろう|key7
+a 一つでいいなら…自分の得意なことで勝負します。見ててください。
+>今は守備が足りない|blk7
+a はっきり言ってもらえて助かります。明日から変えます。
+# taiikukan s -
+n {a}が{b}のドリブルの相手をしている。
+b くっ、また取られた。{a}先輩、どうして分かるんですか？
+a 抜く前に、行きたい方を見てるよ。
+b えっ、見てますか？
+a ばっちり。じゃあ次は、見た方と逆に行ってみて。
+b …抜けた！ もう一本お願いします！
+= spd8 hp-1
+# taiikukan s -
+b {a}先輩、ロングパスが途中で落ちちゃうんです。
+a ボールの真ん中を蹴ってるからだ。もう少し下に足を入れてみて。
+b こうですか？ …あ、きれいに伸びた。
+a その当たり方を、足が覚えるまで繰り返そう。
+b あと30本、蹴ってから帰ります！
+= tec7
+# taiikukan e -
+a {b}、先に3点取った方が勝ちな。
+b いいよ。負けた方がボール集めだ。
+n 2対2のまま、最後のシュートはポストに当たって外へ出た。
+a …今のは、引き分け？
+b 二人でボール集めだな。
+= sta6 spi3
+# taiikukan e -
+n {a}と{b}が、並んで守備の動きを合わせている。
+a 今、間が空いた。{b}、もう半歩寄れる？
+b 寄ると外が空きそうなんだ。声をかけてくれ。
+a わかった。「出る」って言ったら、中をしめて。
+b …ぴったりだ。通す場所がなくなった。
+= blk7
+# ground 1 -
+n 日が落ちたグラウンドを、{a}が走っている。
+c 今日は何周だ？
+a 数えるのをやめました。数えると、終わりを考えちゃうので。
+c 面白い走り方だな。足は痛くないか？
+a 平気です。最後の一周だけ、全力で行きます。
+= sta6 spd4
+# ground 1 per=naughty,bold,hot
+n {a}が、陸上部に短距離の勝負を挑んでいる。
+c 何をしているんだ。
+a スタートだけなら勝てると思ったんです。負けましたけど。
+c 何が違った？
+a 最初の三歩です。教えてもらったので、もう一回挑んできます！
+= spd7 sta3
+# ground 1 mo=12,1,2;g=2,3;yr=2
+n 冷たい風の中、{a}が白い息を吐いて走っている。
+c 冷えるだろう。今日は上がってもいいんだぞ。
+a 冬に走った分だけ、夏に動けるって聞いたので。
+c 誰が言ったんだ？
+a 監督です。去年、みんなの前で。
+c …そうだったな。よし、もう一周だけ見ていこう。
+= sta8 spd2
+# ground s -
+n {a}の後ろを、{b}が必死に追いかけている。
+b {a}先輩、ちょっと、速いです…！
+a 前を見て。下を向くと苦しくなるよ。
+b 前…あ、本当だ。少し楽になりました。
+a じゃあ、あそこの木まで並んで走ろう。
+b はい、最後まで付いていきます！
+= sta6 spd4
+# ground s -
+b {a}先輩、どうして雨の次の日も走るんですか？
+a 地面がやわらかいと、足に力がいるだろ。いい練習になるんだ。
+b なるほど…うわっ、すべった！
+a 言い忘れてた。白い線の上は、よくすべるよ。
+b 先に言ってください！
+= sta5 pow4
+# ground e -
+a {b}、あと何周だっけ。
+b さっきから、ずっと「あと一周」って言ってるよ。
+a だって、そっちがやめないから。
+b やめないなら、やめられないだろ。
+n 二人は顔を見合わせて笑い、もう一周走った。
+= sta8 spd2
+# ground e -
+n {a}と{b}が、坂道ダッシュのあと座り込んでいる。
+b 足が、もう自分のじゃない…。
+a 先週より2本多くできた。時計、見てみろよ。
+b 本当だ。しかも、2本目より最後の方が速い。
+a じゃあ、来週はあと2本増やそう。
+b 言うと思った。やるけどさ。
+= spd6 sta4
+# tosho 1 -
+n {a}が、図書室で分厚い本を読んでいる。
+c 珍しいな。何の本だ？
+a 体の動かし方の本です。股関節の仕組みが、絵で載ってて。
+c それで、何かわかったか？
+a 足先だけで蹴ってたみたいです。腰から振るのか…早く試したい。
+= pow7
+# tosho 1 per=hot,naughty,bold
+n {a}が、図書室の机で本を枕にして寝ている。
+c …{a}。よだれが付くぞ。
+a はっ！ 読んでました！ 最初の3ページは！
+c 何が書いてあった？
+a 「休むのも練習」です。だから、実践してました。
+c うまいことを言うな。残りは家で読め。
+= hp2 sta4
+# tosho s -
+b {a}先輩、この作戦の図、どう読むんですか？
+a 丸が選手で、矢印が動き。ほら、君はここ。
+b {I}が走ってるのに、パスは逆に出てますよ？
+a 君が相手を連れていくから、逆が空くんだ。大事な役だよ。
+b ボールに触らない人にも、仕事があるんですね。
+= tec7
+# tosho e -
+n {a}と{b}が、小声で言い合っている。
+a だから、ここは縦に速く行くべきだって。
+b いや、一回後ろに戻して、相手を動かす方がいい。
+c 二人とも、図書室だぞ。
+a すみません…。でも、どっちが正しいんですか？
+>相手の守り方を見て決めよう|tec7
+b なるほど。両方できれば、選べるってことか。
+>両方やって確かめてこい|spd4 tec4
+a よし、ピッチで決着だ。本を返したら行こう。
+# tosho e mo=5,7,10,12,2
+a {b}、赤点を取ったら補習で練習に出られないって。
+b 知ってる。だから今、必死なんだろ。
+a 歴史は{I}が教える。英語は頼んだ。
+b 任せろ。これで二人とも出られるな。
+= tec7
+# okujo 1 -
+n {a}が夕日に向かって叫んでいる。
+a 絶対にー、勝つぞー！
+c いい声だ。校門まで聞こえたぞ。
+a 監督！？ …聞いてたんですか。
+c その声を、ピッチでも出してくれ。
+a はい！ 試合ではもっと出します！
+= sta8 mot
+# okujo 1 mt=0
+n {a}が、ひとりで空をながめている。
+c 元気がないな。
+a 頑張ってるつもりなんですけど、うまくいかなくて。
+>できたことを一つ言ってみろ|key6 mot
+a …昨日、初めて逆足のパスが通りました。そっか、進んでるんだ。
+>今日は休んでいい|hp2 mot
+a 休んでいいって言われると、明日やりたくなりますね。
+# okujo 1 lw=1
+n {a}が屋上で、小さくガッツポーズをしている。
+c 見たぞ。{O}戦のことか？
+a はい。何回思い出しても、うれしくて。
+c いい勝ち方だった。次も見せてくれ。
+a 次は、もっと楽に勝てるようにします。
+= spi8 mot
+# okujo 1 lw=0
+n {a}が、手すりを強く握っている。
+a {O}戦、{I}のところから崩されました。
+c 一人で負けた試合なんてない。
+a …そうですね。でも、悔しいです。
+c その悔しさは捨てなくていい。明日の一歩目に使え。
+a はい。明日、一番にピッチへ行きます。
+= blk8 mot
+# okujo s -
+n {a}と{b}が、並んで町をながめている。
+b {a}先輩は、試合で緊張しないんですか？
+a するよ。最初の笛が鳴る前は、いつも足が震えてる。
+b そう見えません…。どうしてるんですか？
+a 震えてるなって、笑うことにしてる。それだけで軽くなるんだ。
+b 次の試合で、{I}も笑ってみます。
+= key8 mot
+# okujo e -
+a {b}、全国の決勝って、どんな音がするんだろうな。
+b 歓声で、自分の声も聞こえないらしいよ。
+a じゃあ、もっと大きい声を出せばいい。
+b ここで練習する？ せーの…。
+n 二人の声が、夕方の空に重なった。
+= sta8 mot
+# hoken 1 -
+n {a}が保健室のベッドで横になっている。
+c 具合はどうだ？
+a ただの寝不足です。昨日、試合の映像を見ちゃって。
+c 熱心なのはいいが、寝るまでが練習だ。
+a はい…。今日は布団に入ってから考えるのをやめます。
+= hp3 mot
+# hoken 1 -
+n {a}が、足の指にテープを巻いてもらっている。
+a 軽く踏まれただけです。明日には動けますよ。
+c 無理に動かすと長引くぞ。今日できることは何だ？
+a 上半身は元気なので…体幹トレーニングなら。
+c それでいい。けがの日も、前には進める。
+= hp2 pow4
+# hoken s -
+n ベッドの{b}に、{a}が水を持ってきた。
+b {a}先輩…すみません、練習中に。
+a 謝らなくていいよ。自分も一年のころ、ここの常連だった。
+b 先輩もですか？
+a 無理の仕方を知らなかったんだ。水を飲んで、ゆっくり休んで。
+b はい。明日は、ちゃんと休憩も取ります。
+= hp3 mot
+# hoken s -
+n {a}が、{b}の足首に氷を当てている。
+b いてて…。{a}先輩、手当てに慣れてますね。
+a 自分でも何度もひねったからね。切り返すとき、つま先が外を向いてたよ。
+b 見てたんですか。次から、まっすぐ踏み込むようにします。
+a うん。痛みが引いたら、そこだけ一緒に練習しよう。
+= hp3 mot
+# hoken e -
+n {a}が、ベッドの{b}に授業のノートを渡している。
+b わざわざ来てくれたのか。
+a いないとパスの相手がいないんだよ。早く治せ。
+b 素直に心配だって言えばいいのに。
+a …心配した。だから寝てろ。
+b はいはい。明日は行くから。
+= hp3 mot
+# hoken e -
+a {b}、保健室で何してるんだ？
+b 体重を測りに来た。練習しても増えないんだよ。
+a 朝ごはん、食べてるか？
+b …時間がなくて、牛乳だけ。
+a それだ。明日から、おにぎりを一個足してみろよ。
+= hp2 pow3
+# * 1 per=hot
+a 監督！ 今日の練習、もう一本やりたかったです！
+c あれだけやって、まだ足りないのか。
+a 燃えてるうちに蹴らないと、もったいないので！
+c その火は消さずに、体だけ休ませてこい。
+a はい！ 心は燃やしたまま寝ます！
+= spi7
+# * 1 per=hot
+n {a}が、自分のほおを両手でたたいている。
+c 気合いが入っているな。何かあったか？
+a 昨日、途中で一回、追うのをやめたボールがあるんです。自分が許せなくて。
+c 気付けたなら十分だ。次に同じボールが来たら？
+a 最後まで追います！ 絶対に！
+= sta4 spd3
+# * 1 per=naughty
+n {a}が、何かを背中に隠した。
+c …今、何を隠した？
+a お菓子です。いや、でも、みんなの分もあります！
+c みんなの分があるなら、堂々と配ればいい。
+a 怒られると思ってました。じゃあ、監督も一つどうぞ！
+= pow5 mot
+# * 1 per=naughty
+a 監督、賭けをしませんか。明日、リフティングが100回続いたら、外周なしで。
+c いいだろう。続かなかったら？
+a …外周、2倍で。
+c 聞いたぞ。なら、今から練習した方がいいんじゃないか？
+a うわ、そうだ。行ってきます！
+= tec7
+# * 1 per=cool
+n {a}が、ひとりで小さなノートに書き込んでいる。
+c 何を書いているんだ？
+a …今日のパスミスの数です。昨日より3つ減りました。
+c 毎日つけているのか。
+a 感覚だけだと、自分に甘くなるので。
+c その目は、チームにも役立つ。今度みんなにも教えてくれ。
+= tec7
+# * 1 per=cool
+c {a}、最近調子がいいな。
+a 普通です。
+c そうか？ 昨日のパスカットは見事だった。
+a …あれは、少し、うまくいったと思います。
+c 顔が笑っているぞ。
+a 見間違いです。…明日も、奪います。
+= blk7
+# * 1 per=calm
+c 試合の前でも、いつも落ち着いているな。
+a 慌てても、ボールの速さは変わらないですから。
+c コツがあるのか？
+a 息を長く吐くだけです。そうすると、周りがよく見えます。
+c それを、焦っている仲間にも教えてやってくれ。
+a わかりました。声をかけてみます。
+= tec4 blk3
+# * 1 per=calm
+n {a}が、窓の外の雲をながめている。
+c 考え事か？
+a 雲、ゆっくりですけど、ちゃんと進んでるんですよね。
+c お前の成長と同じだな。
+a …ありがとうございます。じゃあ、このまま続けます。
+= sta7
+# * 1 per=serious
+a 監督、明日の練習の準備は終わりました。ほかにやることはありますか？
+c 今日はもう十分だ。自分の時間にしろ。
+a 自分の時間…。では、パスの練習をします。
+c それは自分の時間なのか？
+a はい。一番楽しいので。
+= sta4 tec3
+# * 1 per=serious
+n {a}が、きっちりたたんだビブスを抱えている。
+c 全員分か？
+a はい。そろっていると、気持ちもそろう気がして。
+c 一人で背負いすぎるなよ。
+a では、明日はみんなに声をかけて、一緒にやります。
+= key4 sta3
+# * 1 per=bold
+a 監督。{I}を、もっと難しい場面で使ってください。
+c 言うじゃないか。失敗したら？
+a 取り返します。その次の一本で。
+c その言葉、忘れるなよ。
+a 忘れません。言ったからには、やります。
+= spd4 spi3
+# * 1 per=bold;g=1,2
+n {a}が、全国の強豪校の写真を見ている。
+c 気になる相手がいるのか？
+a はい。全員、{I}より上手いです。今は。
+c 今は、か。
+a 来年の写真では、{I}が真ん中にいますから。
+= key7
+# * 1 g=3;mo=4,5,6,7,8,9
+a 監督。最後の年って、思ったより早いですね。
+c まだ終わっていないぞ。
+a はい。だから、一日も無駄にしたくなくて。
+>後輩に何を残したい？|sta7
+a …あきらめない姿です。言葉じゃなくて、背中で見せます。
+>自分のために戦え|spi7
+a そう言ってもらえると、楽になります。思い切りやります。
+# * 1 g=1;mo=4,5
+n {a}が、校内の地図を逆さに持っている。
+c 迷ったのか？
+a はい…。ピッチからなら、どこへでも行けるんですけど。
+c ピッチには迷わず行けるのか。
+a そこだけは、初日に覚えました！
+c なら大丈夫だ。案内するから、付いてこい。
+= sta4 mot
+# * 1 cap=1
+n キャプテンの{a}が、難しい顔をしている。
+a 監督、みんなの声が少し小さくなってる気がします。
+c お前はどうしたい？
+>一番に声を出して引っ張れ|sta7
+a 命令するより、先にやる。その方が自分らしいです。
+>一人ずつ話を聞いてみろ|tec7
+a 理由があるかもしれませんね。今日、全員と話してみます。
+# * 1 ace=1
+n エースの{a}が、ゴールの方をじっと見ている。
+c 何を考えている？
+a 点を取れなかった日のことです。エースなのにって、思われてるかなって。
+>次の一本で見返してやれ|spi7
+a …ですね。外した数より、次の一本です。
+>仲間に決めさせるのもエースだ|tec7
+a {I}に相手が寄れば、誰かが空く。そういう点の取り方もあるのか。
+# * 1 gen=1
+n {a}が、誰もいない場所へ何気なくボールを蹴った。
+c 今のは、どこを狙った？
+a 風に乗って、あの木の根元まで行く気がして。…あ、行きましたね。
+c その感覚は、教えて身に付くものじゃない。大事にしろ。
+a はい。でも、みんなに説明できるようにもなりたいです。
+= key7
+# taiikukan,ground,bushitsu e per=hot;pb=cool
+n 何やら言い合う声が聞こえてきた。
+a {b}！ なんで最後まで追いかけなかった！
+b …追っても届かない。戻った方が早い。
+a 届かなくても追うんだよ！ 気持ちの問題だ！
+b 気持ちで足は速くならない。
+>追う気持ちが、次の一歩を速くする|spd7 mot
+a 監督、その通りです！ ほら見ろ！
+b …一歩目だけは、意識してみます。
+>戻る判断も、立派な守備だ|blk7 mot
+b …そういうことだ。
+a むう…。じゃあ{I}は、全力で戻る！
+# bushitsu,kousha,shokudo e per=serious;pb=naughty
+a {b}、片づけの当番をまた忘れただろう。
+b 忘れてない、忘れてない。明日の自分に任せただけ。
+a それを忘れたと言うんだ。3回目だぞ。
+>当番は守ろう。私も手伝うぞ|sta7
+b うへえ、監督まで…。はいはい、やりますよ！
+a 自分も手伝います。早く終わらせましょう。
+>早く片づけた方が勝ち、でどうだ|spd7
+b おっ、そういうのなら得意！ よーい、ドン！
+a 待て、ずるいぞ！ …負けるものか！
+# taiikukan,ground e per=hot;pb=bold
+n ピッチの真ん中で、二人がにらみ合っている。
+a {b}！ 次のフリーキックは{I}が蹴る！
+b 寝言は寝て言え。{I}が蹴るに決まってるだろ。
+a なら、ここで勝負だ！
+>気がすむまで勝負してこい|pow8 hp-1 mot
+n 日が暮れるまで、ボールの音は止まらなかった。
+a はあ、はあ…お前、やるな！
+b お前もな。明日、もう1回だ。
+>二人で蹴る形を考えてみろ|tec8
+b …{I}が蹴るふりをして、お前が打つ？
+a それだ！ 相手は絶対に引っかかる！
+# tosho,okujo,bushitsu e per=calm;pb=cool
+n 二人とも黙ったまま、作戦盤の磁石を動かしている。
+a {b}、ここにもう1人いたら、どうする？
+b …逆に出す。
+a やっぱり。{I}もそう思った。
+b お前とは、話が早い。
+a ほとんど話していないけどね。
+= tec7 mot
+# komon,bushitsu,ground,kousha e per=bold;pb=calm
+n 帰り支度をしながら、二人が話している。
+a {b}、お前はなんでいつもニコニコしてられるんだ。
+b 怒っても、ボールは戻ってこないからね。
+a …{I}にはまねできないな。
+b 君の負けん気に、みんな助けられているよ。
+a …そ、そういうことを真顔で言うな。
+= key6 mot
+# ground,shokudo,kousha e per=naughty;pb=hot
+n 大きな笑い声が聞こえてきた。
+a {b}、校門まで競争しようぜ。負けたらパンおごりな。
+b 受けて立つ！ よーい…あっ、もう走ってる！
+a 作戦、作戦！ サッカーは頭のスポーツだからな！
+b 待てーっ！ 絶対に抜いてやる！
+= spd7 mot
+# taiikukan,bushitsu,ground e per=serious;pb=bold
+n 練習の記録を見ながら、二人が話している。
+a {b}、今週の走る量が予定の8割しかない。
+b 本番で12割出すからいいんだよ。
+a 本番で出る力は、練習で出した力だけだ。
+b …くそ、言い返せない。今から残りの2割、走ってくる。
+a 付き合おう。自分も、あと少し走りたかった。
+= sta8
+# shokudo,okujo,kousha e per=naughty;pb=cool
+n 片方だけが、楽しそうにしゃべり続けている。
+a {b}ってさ、笑うことあるの？
+b …ある。
+a いつ？ どこで？ {I}、見たことないんだけど。
+b お前が空振りして、転んだとき。
+a 見てたのかよ！ しかも笑ってたのかよ！
+= tec4 mot
+# tosho,kousha,bushitsu e per=serious;pb=calm
+n 二人が、1冊のノートをはさんで座っている。
+a {b}、自分はどうしても試合で体が固くなる。
+b 準備をしすぎているのかもしれないね。
+a しすぎる…考えたこともなかった。
+b 試合の前に、1回だけ深呼吸。それで十分だよ。
+a …よし。それもノートに書いておこう。
+= key6 mot
+# ground,taiikukan e per=hot;pb=serious
+n ボールを片づけながら、二人が話している。
+a {b}！ 理屈じゃなくて、心で走るんだ！
+b 心拍数なら測っている。今日は平均162だ。
+a そうか！ つまり、燃えてるってことだな！
+b …まあ、間違ってはいない。
+= sta7 mot
+# taiikukan,bushitsu,ground,shokudo s st=1;sb=0;pos2=1;nk=1
+b {a}先輩。{I}、先輩からレギュラーを取ります。本気です。
+a はっきり言うね。うれしいよ。
+b …怒らないんですか？
+a 追いかけてくる人がいると、足が速くなるんだ。明日、1対1をやろう。
+b はい！ 負けても、何回でも行きます！
+= key6 mot
+# taiikukan,ground,bushitsu e pos2=1;nk=1
+n 同じポジションの二人が、並んで話している。
+a {b}、今日の動き、どこで覚えたんだ？
+b 教えたら、{I}の出番が減るだろ。
+a じゃあ交換しよう。こっちは、体を入れるコツを教える。
+b …それは知りたい。わかった、乗った。
+= key7
+# taiikukan,ground e posb=GK;nk=1
+n ゴール前で、{a}と{b}がPKの勝負をしている。
+a {b}、5本付き合ってくれ。
+b いいよ。1本も入れさせないけど。
+n 5本のうち、3本が止められた。
+a …なんで分かるんだよ。
+b 蹴る前に、軸足のつま先が教えてくれるんだ。
+a 先に言えよ！ もう5本！
+= spi4 blk4
+# taiikukan,ground s posb=GK;nk=1
+n {b}が、{a}のシュートを続けて受けている。
+b {a}先輩、全部止められません…。
+a 前に出るのが遅いんだ。一歩出れば、ゴールが小さくなる。
+b 一歩…あっ、触れました！
+a その一歩、蹴る側はすごく嫌なんだよ。
+b いいことを聞きました！
+= blk4 spi4
+# taiikukan,ground,bushitsu s ace=1
+b {a}先輩。エースって、シュートの前に何を考えてるんですか？
+a 何も。考えるのは、外したあとかな。
+b 外したあとですか？
+a 理由を一つだけ覚えて、残りは忘れる。そうすると、また蹴れるんだ。
+b 一つだけ…。{I}、いつも十個くらい反省してました。
+= spi7
+# taiikukan,ground,bushitsu s genb=1
+n {b}のプレーを見て、{a}が足を止めた。
+a 今のパス、どうやって出したの？
+b えっと…ボールが、行きたがってる方に蹴りました。
+a …なるほど、全然わからない。でも、走る場所はわかった。
+b はい！ {a}先輩がそこにいると、もっと出しやすいです。
+= key7
+# bushitsu,shokudo,kousha,ground s gb=1;mo=4,5,6
+a {b}、部活にはもう慣れた？
+b はい…。でも、先輩たちの声が速くて、付いていけないときがあります。
+a 声が速い？
+b 「ワンツー」とか「スイッチ」とか、考えてる間に終わってるんです。
+a じゃあ、帰りに全部書いて渡すよ。{I}も一年のとき、同じだった。
+= tec5 mot
+# okujo,bushitsu,ground s g=3;mo=10,11,12,1
+n 3年生の{a}が、後輩の{b}と並んで立っている。
+a 入部した日が、昨日みたいだ。
+b やめてください。まだ終わってないですよ。
+a そうだね。じゃあ、残りの日も本気で走ろう。
+b はい。{a}先輩に教わったこと、{I}が次の一年に教えます。
+= key6 mot
+# okujo,bushitsu,hoken s mtb=0
+n 肩を落とした{b}に、{a}が声をかけている。
+a {b}、眠れてないだろう。
+b …わかりますか。ミスした場面が、何回も頭に出てくるんです。
+a その場面、{I}も見てたよ。{b}だけ、最後まで戻ってた。
+b …見ててくれたんですか。
+a 次に思い出すときは、そっちも一緒に思い出して。
+= hp1 mot
+# bushitsu,ground,hoken,kousha e hb=0,1,2,3
+a {b}、今日はもう上がった方がいい。
+b まだやれる。…いや、正直ちょっときつい。
+a 知ってる。さっきから靴ひもがほどけたままだ。
+b うわ、本当だ。全然気付かなかった。
+a 荷物は持つから、今日は早く帰って寝ろよ。
+= hp2
+# bushitsu,okujo,ground,kousha e nt=1
+n 近づいてきた試合のことを、二人で話している。
+a {b}、もうすぐ{T}だな。
+b うん。昨日、もう荷物をかばんに入れた。
+a 早すぎるだろ。…{I}は、靴を3回磨いたけど。
+b 人のこと言えないじゃないか。
+a 落ち着かないなら、ちょっと蹴りに行くか。
+= key6 mot
+# bushitsu,okujo,ground,shokudo s nt=1
+b {a}先輩、もうすぐ{T}ですね。何を準備すればいいですか？
+a いつもと同じものを、いつもと同じ順番で用意する。
+b 特別なことは、しないんですか？
+a 特別な日だからこそ、ね。いつも通りが一番強い。
+b わかりました。じゃあ、いつも通り一番に来ます！
+= key6 mot
+# bushitsu m -
+m 監督、部室のメニュー表がいっぱいなんです。
+c 確かに、どれをやるか迷うな。
+m 使っていないものを外しませんか？ 私も手伝います。
+c 助かる。一緒に見直そう。
+= rm
+# bushitsu m -
+n マネージャーが、床に練習メニューの紙を並べている。
+m 監督、この中で、今のみんなに合わないものってありますか？
+c いい質問だな。並べてみるとよくわかる。
+m 減らした分、一つひとつに時間をかけられますね。
+= rm
+# bushitsu m -
+n 部室の棚から、古いメニューの束が落ちてきた。
+m わっ！ …これ、いつのものでしょう。
+c ずいぶん前からためていたな。
+m この機会に整理しましょう。最後に決めるのは監督ですよ。
+= rm
+# shokudo m -
+m 監督、はちみつレモンを作ってみました。味見をお願いします。
+c …うん、ちょうどいい甘さだ。
+m よかった！ 昨日は酸っぱすぎて、みんなの顔がすごかったんです。
+c 今日は喜ぶぞ。配ってやってくれ。
+= Ahp1
+# shokudo m -
+m みんな、最近お昼を残しているんです。疲れているのかもしれません。
+c よく見ているな。何か食べやすいものはあるか？
+m おにぎりなら入ると思います。小さめにして、数を多くします。
+c よし、私も握るのを手伝おう。
+= Ahp1
+# shokudo m mo=6,7,8,9
+m 今日も暑かったですね。スポーツドリンク、もう空っぽです。
+c あれだけ作ったのに、もうか。
+m みんな、ちゃんと飲んでくれている証拠です。明日は倍にしますね。
+c 頼もしいな。氷は私が運ぼう。
+= Ahp1
+# shokudo m mo=11,12,1,2
+m ベンチコートの子が増えましたね。温かいスープを作ってみたんです。
+c これはありがたい。しょうがが入っているのか？
+m はい。飲んでから走ると、体が温まるのが早いそうです。
+c よし、練習の前にも配ってもらおう。
+= Ahp1
+# taiikukan m -
+m 監督、ほかの学校の練習を調べてみたんです。
+c いつの間に。何か面白いものはあったか？
+m はい、三つあります。うちに合いそうなものを選んでください。
+= card
+# taiikukan m -
+n マネージャーが、作戦ボードの裏に何か書いている。
+c それは、新しい練習か？
+m みんなの動きを見ていて、思いついたんです。素人の考えですけど…。
+c いや、よくできている。一つ試してみよう。
+= card
+# taiikukan m -
+m 監督、みんな同じ練習だと、後半に集中が切れていませんか？
+c 気付いていたか。変化がほしいところだ。
+m では、新しいメニューを一緒に考えましょう。候補はあります。
+= card
+# kousha m -
+m 監督、先週の記録をまとめました。
+c 見やすいな。…うちは、自陣でボールを失うことが多いのか。
+m はい。私が気になったのは、短いパスのミスです。
+c なるほど。みんなにも見せて、意識させよう。
+= Atec3
+# kousha m -
+n マネージャーが、教室でピッチの図に色を塗っている。
+c その色は何だ？
+m 青がボールを奪った場所、赤が奪われた場所です。
+c 前より青が増えているな。
+m そうなんです！ みんなに見せたら、もっと増えますよ。
+>つなぎ方の手本を見せよう|Atec3
+m では、明日の最初に時間を取っておきますね。
+>奪う場所をそろえよう|Ablk3
+m 図に線を引いて、みんなに配っておきます。
+# kousha m mo=4
+m 監督、新入部員の名前、もう覚えましたか？
+c …顔は覚えた。
+m それは、覚えていない人の言い方です。名札を作っておきました。
+c 助かる。これで、ちゃんと名前を呼んで教えられるな。
+= Atec3
+# kousha t -
+t ああ、監督。ちょうど探していたんです。
+c 何かありましたか？
+t 昔の教え子が、面白い練習をしているそうでね。資料をもらいました。
+c ありがたい。さっそく見せてください。
+= card
+# kousha t -
+t 監督、先日の練習を見て思ったんですが、少し単調ではないですか？
+c 実は、私も悩んでいたところです。
+t それなら、いくつか案があります。一つ試してみませんか。
+= card
+# kousha t -
+c 先生、ゴールネットがだいぶ破れてきまして…。
+t 知っていますよ。だから、学校に掛け合ってきました。
+c もうですか！？
+t 生徒の頑張りを見せたら、すぐに通りました。お礼は部員たちに。
+= yen3060
+# shokuin t -
+t 監督、これを見てください。部費の追加の書類です。
+c まさか、通ったんですか？
+t 三回断られましたがね。四回目で、校長が笑って判を押しました。
+c 先生の粘り勝ちですね。大切に使います。
+= yen3060
+# shokuin t -
+n 顧問の先生が、山のような答案から顔を上げた。
+t サッカー部の子、最近は授業中に寝なくなりましたよ。
+c それはよかった。きつく言っておいたので。
+t ごほうびに、私の秘蔵の練習帳をお見せしましょう。
+= card
+# shokuin t -
+t 監督は、どんなチームを作りたいんですか？
+c 最後の笛が鳴るまで、全員が走るチームです。
+t いい答えだ。それに合う練習を、一つ知っていますよ。
+= card
+# shokuin t -
+t 備品の申請書、数字が一つ違っていましたよ。
+c すみません、すぐ直します。
+t もう直しました。ついでに、少し多めに出しておきました。
+c 先生…。頭が上がりません。
+= yen3060
+# komon o -
+o お久しぶりです、監督。近くまで来たので、差し入れです。
+c 気を使わなくていいのに。部員たちが喜ぶよ。
+o 自分も、先輩の差し入れがうれしかったんです。今度は自分の番かなって。
+= yen2040 Ahp1
+# komon o -
+n 校門の前で、OBの{o}が大きな袋を抱えている。
+c その荷物はどうした？
+o 差し入れです。買いすぎて、もう腕が限界で…。
+c 現役のころより、力が落ちたんじゃないか？
+o 言わないでください！ 後輩には内緒ですよ。
+= yen2040 Ahp1
+# komon o -
+o ボールを蹴る音、ここまで聞こえますね。懐かしいな。
+c 寄っていくか？ 今の部員は元気だぞ。
+o じゃあ、昔きつかった練習を一つ、置いていきます。
+c みんなに恨まれるぞ。
+o 強くなってから感謝されますよ。自分もそうでしたから。
+= Arnd5
+# komon o -
+o 監督、今のチームはどうですか？
+c まだ荒いが、伸びしろはある。
+o なら、基本ですね。自分たちの代がやっていたメニュー、まだ使えますか？
+c もちろんだ。直接教えてやってくれ。
+= Arnd5
+# komon o al=1
+o 監督、覚えてますか？ {o}です。
+c 忘れるわけがないだろう。背が伸びたか？
+o もう伸びませんよ。でも、今もサッカーは続けています。
+c そうか。それを聞けたのが、一番の差し入れだ。
+o それだけじゃないですよ。はい、これ。みんなでどうぞ。
+= yen2040 Ahp1
+# komon o al=1
+n 卒業した{o}が、校門の前でピッチの方を見ている。
+c 入らないのか？
+o なんだか、もう自分の場所じゃない気がして。
+c 何を言う。お前が流した汗は、まだあのピッチに染みているぞ。
+o …じゃあ、少しだけ。後輩に教えたいことがあるんです。
+= Arnd5
+# taiikukan 1 nk=1 fka
+a 監督。{I}、新しいフリーキックに挑戦したいんです。
+c どんなキックだ？
+a 回転をかけずに、ゴール前で急に落ちるやつです。まだ、ほとんど枠に行きませんけど。
+>外れてもいい、思い切り蹴れ|spi6|fk1
+a はい！ まずは狙うことより、振り切ることですね。
+>足の当てる場所から固めよう|tec6|fk2
+a 当てる場所ですね。毎日50本、そこだけを見て蹴ります。
+# @fk1 taiikukan 1 -
+a 監督、この前のフリーキックの話なんですけど。
+c 思い切り蹴れと言ったやつか。どうだ？
+a 勢いは出てきました。でも、10本蹴って3本しか枠に行きません。
+c 前は何本だった？
+a …ゼロです。
+c なら、十分すぎる前進だ。次は助走の歩数をそろえてみろ。
+a 歩数ですか。よし、数えながらやってみます。
+= spi6 mot >fk3
+# @fk2 taiikukan 1 -
+a 監督、この前から、毎日同じ場所に当てる練習を50本続けてます。
+c ああ、フリーキックの話だな。続いているのか。
+a 今は、ボールがほとんど回らずに飛ぶようになりました。
+c もう土台はできた。次は、ゴールを狙って蹴ってみろ。
+a ついにですね。行きます！
+= tec6 mot >fk3
+# @fk3 taiikukan 1 -
+n ボールは壁の上を越え、ゴールの手前ですとんと落ちた。
+a 監督！ 今の、見ましたか！？
+c 見たぞ。最初は枠にも行かなかったキックだな。
+a はい。今日は10本中6本です。試合で蹴ってもいいですか？
+c もちろんだ。大事な場面で見せてくれ。
+a ありがとうございます。あのとき、止めずにいてくれて。
+= spi5 tec5 mot
+# taiikukan e - kra
+n {a}と{b}が、目を合わせずに片付けをしている。
+c 二人とも、何があった？
+a {b}が、{I}のパスに文句ばかり言うんです。
+b 文句じゃない。足元すぎるって言っただけだ。
+>二人でもう一度合わせてみろ|tec5|kr1
+a …わかりました。{b}、どのくらい前に出せばいいんだよ。
+b 一歩分。それだけでいい。
+>今日は帰って頭を冷やせ|hp1 tec4|kr2
+a …はい。お先に失礼します。
+b …お疲れさまです。
+# @kr1 * e -
+a 監督。この前、{b}に言われたパスの場所、合ってました。
+b 一歩前な。今は見なくても、そこに来るってわかるよ。
+c それはいいな。だが、ボールは見ておけ。
+a でも、本当にぴったりなんです。言ってもらってよかった。
+b {I}も、もっと早く普通に言えばよかった。ごめん。
+c いい二人組になってきたな。
+= tec6 mot
+# @kr2 * e -
+b 監督。この前は、見苦しいところを見せてすみませんでした。
+a 帰ったあと、{b}から電話が来たんです。
+c 何を話したんだ？
+a 最初は言い合いで、最後はずっとサッカーの話でした。
+b 2時間も。おかげで、パスを出す場所も決まりました。
+c 頭は冷えなかったようだが、まあいいだろう。
+= tec6 spi2 mot
+# * 1 - sla
+n {a}が、うつむいたまま荷物をまとめている。
+c 元気がないな。どうした？
+a 最近、何をやってもうまくいかないんです。向いてないのかなって。
+>始めたころの自分を思い出せ|key7|sl1
+a 始めたころ…。ボールがまっすぐ飛んだだけで、うれしかったです。
+>次の練習は私が付き合おう|tec5 hp1|sl2
+a いいんですか？ …じゃあ、お願いします。
+# @sl1 * 1 -
+a 監督。この前言われてから、昔の写真を見たんです。
+c 始めたころのか。どんな顔をしていた？
+a 下手なのに、ずっと笑ってました。
+c 今はどうだ？
+a 上手くなったのに、笑ってなかったです。だから、今日は笑ってやりました。
+c どうだった？
+a 久しぶりに、終わるのが早く感じました！
+= key6 mot
+# @sl2 * 1 -
+a 監督、この前は練習に付き合ってくれて、ありがとうございました。
+c あれから調子はどうだ？
+a 教わったとおりに顔を上げたら、急に周りが見えるようになりました。
+c 向いていないと言っていたのは、誰だったかな。
+a あれは…忘れてください！ もう言いません。
+= tec6 mot
+# ground s - prm
+b {a}先輩！ {I}、先輩に足の速さで勝ったことが一度もないです。
+a じゃあ、次に会ったときに、ピッチの端から端まで勝負しよう。
+b 本当ですか？ 監督、証人になってください！
+>いいだろう。しっかり走り込め|spd6|pr1
+b 毎日、走ってきます！ {a}先輩、覚悟してください。
+>勝つには出だしが大事だぞ|spd6|pr2
+b 出だしですね。こっそり練習しておきます。
+a 全部聞こえてるよ。
+# @pr1 * s -
+b 監督、この前の勝負、さっき{a}先輩と走りました！
+c おお、どうだった？
+b 半歩、届きませんでした…。毎日走ったのに。
+a でも、最後は足音が真横で聞こえたよ。正直、焦った。
+b 本当ですか！ じゃあ、次は勝てますね！
+c 負けて笑えるなら、次は近いな。
+= spd6 sta2 mot
+# @pr2 * s -
+a 監督。この前の足の勝負、負けました。
+b 出だしだけで勝ちました！ 監督の言ったとおりです！
+a 途中で追いつくつもりが、そのまま逃げ切られてね。
+c 後輩に負けた気分はどうだ？
+a 悔しいです。でも、ちょっとうれしいかな。次は負けないよ。
+b また練習しておきます！
+= spd6 sta2 mot
+# * 1 - bra
+a 監督、うちの弟がサッカーを始めたんです。
+c そうか。兄の影響だな。
+a でも、リフティングが2回しか続かなくて泣いてるらしくて。何て言えばいいですか？
+>1回ごとに手で取らせてみろ|tec6|br1
+a なるほど。できる所から始めればいいんですね。
+>一緒に蹴ってやれ|key6|br2
+a {I}がですか？ …今度の休みに、公園に連れて行きます。
+# @br1 * 1 -
+a 監督、弟のリフティング、10回続きました！
+c 手で取る所から始めたのか。
+a はい。1回蹴って取る、2回蹴って取る。そうやって増やしたんです。
+c 教えるのがうまいじゃないか。
+a 教えながら、自分のボールの触り方の悪い所にも気付きました。
+= tec6 mot
+# @br2 * 1 -
+a この前の休み、弟と公園でボールを蹴ってきました。
+c 弟さんは泣きやんだか？
+a はい。今度は、帰りたくないって泣いてました。
+c それは困ったな。
+a 「兄ちゃんみたいになりたい」って言われたんです。もっと頑張らないと。
+= key7 mot
+# tosho 1 mo=5,7,10,12,2 exa
+n {a}が、英語の単語帳とにらみ合っている。
+a 監督、次の英語だけは、本当に自信がないんです。
+c あと何日ある？
+a 3日です。
+>毎日少しずつ、全部さらえ|sta6|ex1
+a 全部ですか…。走り込みだと思ってやります。
+>出そうな所に絞れ|blk6|ex2
+a 相手のパスを読むのと同じですね。山を張ります。
+# @ex1 * 1 -
+a 監督、この前の英語、返ってきました！
+c 顔を見ればわかる。よかったんだな。
+a 平均より上です！ 全部さらっておいて、助かりました。
+c 走り込みだと思ってやったのか？
+a はい。最後の一周がきついところまで、そっくりでした。
+= sta5 mot
+# @ex2 * 1 -
+a 監督、この前の英語なんですけど…。
+c その顔は、外したか。
+a いえ、山は当たりました。でも、つづりを間違えました。
+c 読みは良かったのに、仕上げでミスか。
+a 試合と同じですね。最後まで丁寧に、です。赤点ではなかったですよ！
+= spi6
+# kousha e mo=9,10,11 bna
+n {a}と{b}が、廊下でひそひそ話している。
+c 何の相談だ？
+a 文化祭で、二人で漫才をやるんです。
+b でも、つっこむ間が合わなくて。監督、どう思います？
+>ワンツーと同じで、相手を見ろ|tec6|bn1
+a 相手を見る…。{b}、次は目を見て言うから。
+>とにかく数をこなせ|sta6|bn2
+b じゃあ、帰り道で10回やろう。
+a 電車の中はやめよう。
+# @bn1 * e -
+b 監督、漫才、やってきました！
+c 聞いたぞ。ピッチまで笑い声が届いていた。
+a 相手の目を見たら、間がぴったり合ったんです。
+b ワンツーと同じって、本当でしたね。
+c なら、次は試合で息の合ったところを見せてくれ。
+= tec6 mot
+# @bn2 * e -
+a 監督、この前の漫才、終わりました。
+c 数はこなしたのか？
+b 50回はやりました。本番は、{a}が一番大事な所を忘れましたけど。
+a その「忘れた顔」が、一番受けたんです。
+c 何がうまくいくか、わからないものだな。
+b 練習したから、慌てずに続けられたんですよ。
+= sta6 mot
+# ground 1 - cta
+n {a}の足元で、小さな猫が鳴いている。
+c その猫はどうした？
+a さっきからずっと付いてくるんです。首輪があるから、迷子かなって。
+>飼い主を探してやれ|sta6|ct1
+a はい。町内をひと回りしてきます！
+>張り紙を作ってみるか|tec6|ct2
+a 絵は苦手ですけど…やってみます。
+# @ct1 * 1 -
+a 監督、この前の猫、飼い主が見つかりました！
+c 町内をひと回りすると言っていたな。
+a 三周しました。最後の家のおばあさんが、泣いて喜んでくれて。
+c いいことをしたな。いい走り込みにもなった。
+a それで、次の試合を見に来てくれるそうです。負けられませんね。
+= sta6 mot
+# @ct2 * 1 -
+a 監督、この前の猫の張り紙、すぐに電話が来ました。
+c おお、絵が上手く描けたのか。
+a それが、「この犬、うちの猫かもしれません」って言われて…。
+c …犬に見えたのか。
+a でも、ちゃんと帰れたので、いいんです！
+= tec6 mot
+# * s g=3;mo=4,5,6,7,8,9 caa
+n {a}が、{b}に古いすね当てを渡している。
+b え、これ、{a}先輩が大事にしてるやつじゃないですか。
+a もう一つあるからね。次に大きな試合に出たら、付けてくれ。
+b {I}、まだ試合に出られるかも、わからないのに…。
+>先輩の目を信じてみろ|key7|ca1
+b …はい。似合う選手になってみせます。
+>付けるために練習しよう|pow4 tec3|ca2
+b はい！ 今日から、これを目標にします。
+# @ca1 * s -
+b 監督、{a}先輩のすね当て、部屋に飾ってあるんです。
+a 飾らないで、使ってほしいんだけどな。
+b だって、まだもったいなくて。でも、昨日ちょっとだけ付けてみました。
+c どうだった？
+b 背中を押されてる感じがしました。もう、いつでも出られます！
+a いい顔になったね。渡してよかった。
+= key7 mot
+# @ca2 * s -
+n {b}のソックスから、見覚えのあるすね当てがのぞいている。
+a あれ、もう使ってるんだ。
+b 大きな試合まで待てなくて。練習も、全部本番のつもりでやることにしたんです。
+c どうりで最近、いい動きをするわけだ。
+a うかうかしてると、自分の場所を取られそうだな。
+b 取りに行きます！
+= pow4 tec4 mot
+# taiikukan,ground 1 nk=1 wfa
+n {a}が、何度も蹴り方を変えて首をかしげている。
+a 監督。利き足じゃない方だと、全然飛ばないんです。
+c 試合でも、持ち替えている間に寄せられていたな。
+a はい。やっぱり、両足で蹴れた方がいいですよね？
+>毎日、歯みがきの時間に慣らせ|tec6|wf1
+a 歯みがき中に、足の裏で転がす…。それなら続けられそうです。
+>今日から逆足だけで練習しよう|spi6|wf2
+a 全部ですか！？ …わかりました、やってみます！
+# @wf1 taiikukan,ground 1 -
+a 監督、逆足の歯みがき練習、ずっと続いてます。
+c どうだ、変わったか？
+a 家の床がへこんで、母に怒られました。
+c …それは私の責任だな。
+a でも、逆足でもぴたっと止まるようになったんです。見てください！
+= tec6 mot
+# @wf2 taiikukan,ground 1 -
+a 監督。逆足だけで練習したら、最初の日は一本も入りませんでした。
+c そうだろうな。今日はどうだ？
+a さっき、初めて逆足で決めたんです。キーパーも驚いてました。
+c 相手からすれば、止める方向が二つになったわけだ。
+a もう、持ち替えなくていいんですね。シュートが早く打てます！
+= spi6 mot
+# taiikukan,bushitsu 1 pos=GK gka
+n ゴールキーパーの{a}が、ひとりで下を向いている。
+a 監督。キーパーって、止めても当たり前で、入れば自分のせいなんですね。
+c …そう思わせてしまったか。
+>お前が止めた数を、私は数えている|blk7|gk1
+a 数えてくれてるんですか。…何本か、聞いてもいいですか？
+>後ろから見える景色を教えてくれ|tec7|gk2
+a 景色ですか？ そういえば、全員の背中が見えるのは{I}だけですね。
+# @gk1 * 1 -
+a 監督、この前教えてもらった数、部屋に貼ってあります。
+c 止めた数か。今はどうなっている？
+a 自分でも数え始めました。入れられた日も、止めた数はゼロじゃないんです。
+c そうだ。一本ごとに、チームは救われている。
+a 次の試合も、その数を増やしてきます。
+= blk6 mot
+# @gk2 * 1 -
+a 監督、この前の「景色」の話、ずっと考えてました。
+c 何か見えたか？
+a みんなの背中で、疲れてる人がわかるんです。だから、その人の名前を呼ぶようにしました。
+c そうしたら？
+a 呼ばれた人が、親指を立ててくれました。前より、ひとりじゃない気がします。
+= blk6 mot
+# kousha m - mga
+m 監督、ちょっと相談してもいいですか？
+c どうした、改まって。
+m 私、試合中に何もできていない気がして。もっと役に立ちたいんです。
+>相手の動きを記録してくれ|Ablk3|mg1
+m それならできます！ 専用のノートを作りますね。
+>みんなへの声かけを頼む|Asta3|mg2
+m 声かけ…。よし、一人ずつ、よく見てみます。
+# @mg1 kousha,shokudo,bushitsu,taiikukan m -
+m 監督、この前お話しした、相手の記録のノートです。
+c これは…もう半分も埋まっているのか。
+m 練習試合も、全部書きました。相手の得意な攻め方が見えてきたんです。
+c これはチームの宝だ。みんなにも配ろう。
+m 役に立てて、うれしいです。次の一冊も用意しておきますね。
+= Ablk4
+# @mg2 kousha,shokudo,bushitsu,taiikukan m -
+m 監督、この前から、毎日一人ずつに声をかけているんです。
+c みんなの様子はどうだ？
+m 疲れている人ほど、「大丈夫」って早く答えるんですよ。
+c それは私も気付かなかったな。
+m だから、早く答えた人には、先に休憩してもらっています。
+= Ahp1 Asta2
+! gift
+n 練習が終わるころ、OBが両手に袋をさげてやって来た。
+o おつかれさま！ 冷たいうちに、みんなで飲んで。
+a ありがとうございます！ ちょうど、のどがからからでした。
+o よく走っていたからね。見ていて、自分も走りたくなったよ。
+! gift
+m 監督、OBの{o}さんから荷物が届いています。
+c ずいぶん大きいな。中身は何だ？
+m おにぎりの具です。しかも、30人分。
+c …今日は、全員で握るところからだな。
+! gift
+o 近くで仕事だったんです。これ、みんなでどうぞ。
+c 肉まんか。まだ温かいな。
+a {o}先輩、いただきます！
+o 走った分だけ、うまいぞ。自分もそうだった。
+! donate
+o 監督、OB会で集めたお金です。受け取ってください。
+c こんなに…。本当にいいのか？
+o みんな、最近の活躍がうれしいんですよ。新しいボールにでも使ってください。
+c 大切に使わせてもらう。みんなによろしく伝えてくれ。
+! donate
+n 職員室に、OB会からの封筒が届いていた。
+t 監督、手紙も入っていますよ。「後輩たちに、いい練習を」と。
+c ありがたい話です。
+t 返事は、いい試合で返しましょう。
+! menu
+t 監督、昨日の夜、眠れなくてね。
+c 何か心配ごとですか？
+t いえ、練習の案を思いついて、止まらなくなったんです。見てください。
+c …全部で12枚もある。まず、三つに絞りましょう。
+! menu
+t 昔のノートを読み返したら、いい練習が見つかりました。
+c 先生が現役のころの、ですか？
+t ええ。今の子たちにも、きっと合いますよ。どれがいいでしょう。
+! joint
+n 強豪校に招かれて、一緒に練習することになった。
+a 監督、向こうの選手、準備運動から動きが違います。
+c よく見ておけ。盗めるものは、全部盗んで帰ろう。
+a はい！ …もう、一つ見つけました。
+! joint
+n 強豪校との合同練習が終わり、帰りのバスの中。
+a …全然、かないませんでした。
+c 何が一番違うと思った？
+a パス一本を、絶対に雑にしないんです。明日から真似します。
+c それが、今日一番のみやげだな。
+! cold
+m 監督、{a}くんと{b}くんが熱を出しました。
+c 二人ともか。昨日、寒そうにしていたからな。
+m 今日は帰ってもらいました。ほかのみんなには、手洗いを呼びかけます。
+c 頼む。無理をしないように、私からも伝えておく。
+! cold
+n {a}と{b}が、そろってせきをしている。
+a すみません、監督。うつしたの、自分だと思います…。
+b いや、自分が先だったかも。
+c どちらでもいい。二人とも、今日は帰って寝なさい。
+! cold1
+n {a}が、赤い顔で練習に来た。
+c 待て、熱があるんじゃないか？
+a 大丈夫です。少しぼーっとするだけで。
+c それを、大丈夫じゃないと言うんだ。今日は帰って寝なさい。
+! yes
+n {a}が、鼻歌を歌いながら準備体操をしている。
+c 何かいいことがあったか？
+a …聞いてくれますか。好きな子に、告白したんです。
+c それで、返事は？
+a 「試合、応援に行くね」って！ 監督、今日は何周でも走れます！
+! yes
+m 監督、{a}くん、さっきからずっと笑っています。
+c 練習中もか？
+m 告白が成功したみたいです。シュートを外しても笑っていました。
+c …今日は、少し多めに走らせておこう。
+! no
+n {a}が、ボールを抱えたまま座っている。
+c どうした、{a}。
+a …振られました。「サッカーばっかりだから」って。
+c そうか。今日は、好きなだけ蹴っていくか？
+a はい…。ちょっと、ボールに当たらせてください。
+! no
+a 監督。恋って、PKより難しいですね。
+c …だめだったのか。
+a はい。全力で蹴って、見事に止められました。
+c 蹴らなければ、点にはならない。よく挑戦したな。
+! policy
+k 監督、これからの練習のことで相談があります。
+c 聞こう。みんなの意見もまとめてきたのか？
+k はい。でも、三つに割れてしまって。監督の考えを聞かせてください。
+>攻撃を磨こう|Aspi6
+k わかりました。攻めて勝つチームにします！
+>守備を固めよう|Ablk6
+k はい。簡単には点をやらないチームになります。
+>基本を大事にしよう|Atec6
+k 一番地味で、一番効きますね。みんなに伝えます。
+! policy
+k 監督、次の大会までに、チームの武器を一つ決めませんか？
+c いい考えだ。お前はどう思う？
+k みんなが同じ方を向けるなら、何でも力になると思います。
+>ゴールを奪う力だ|Aspi6
+k 決まりですね。明日から、いつもより多くシュートを打ちます。
+>全員での守備だ|Ablk6
+k 前の選手も一緒に守るんですね。相手が嫌がるチームにします。
+>正確なパスだ|Atec6
+k ボールを失わないチームは強いですよね。丁寧にやります。
+! tidyc
+m 監督、練習メニューが増えすぎて、みんな迷っています。
+c 何から手を付けるか、選べなくなっているのか。
+m はい。思い切って、一つ減らしませんか？
+! tidyc
+m この一か月で、一度も使っていないメニューがありました。
+c そんなに細かく記録していたのか。
+m マネージャーですから。外すかどうか、見てもらえますか？
+! legend
+n ピッチのそばに、見覚えのある老人が立っている。
+c まさか…あの名コーチの！？
+x ほう、いい声を出すチームだ。つい足が止まってしまったよ。
+c お願いします。一つだけ、教えていただけませんか。
+x 一つだけだぞ。よく聞きなさい。
+! stranger
+n 見知らぬ人が、フェンスの向こうで練習を見ていた。
+a 監督、あの人、ずっとうなずいてましたよ。
+c 声をかけてみるか。…おや、もういない。
+a 何者だったんでしょう…。明日も来ますかね？
+! stranger
+n 散歩中の人が、フェンスの外から練習を見ている。
+m 監督、あの方、さっきから拍手してくれています。
+c 誰かのおじいさんかな。
+m 帰り際に「また来るよ」って。ファンが一人、増えましたね。
+! stay
+n 片付けのあと、{a}だけがまだピッチに残っている。
+c もう遅いぞ。まだやるのか？
+a 監督、待ってください。今、何かつかめそうなんです。
+n 次の一本は、今までで一番きれいな音がした。
+a …これだ。体が勝手に動きました！
+! stay
+a 監督、昨日の夜、急にわかったんです。
+c 何がだ？
+a 力を入れる所と、抜く所です。見ていてください。
+c …別人みたいな動きだな。その感覚を、忘れるなよ。
+a 忘れないように、もう100回やってから帰ります！
+! relob
+o 監督、みんなの代から預かってきたものがあるんです。
+c 預かってきた？
+o 自分たちが、卒業するときに買ったものです。今のチームに使ってほしくて。
+c ありがとう。棚にしまわずに、ちゃんと使わせてもらうよ。
+! relob
+n 卒業生から、小さな包みと手紙が届いた。
+m 「いつも応援しています」って書いてあります。
+c 忘れずにいてくれるのは、うれしいものだな。
+m 監督、早く開けてみましょう！
+! cleanr
+n 部員みんなで、部室の大掃除をしている。
+a 監督！ ロッカーの裏から、何か出てきました！
+c これは…昔の先輩が使っていたものだな。
+a まだきれいです。使わせてもらっていいですか？
+c ああ。きっと、その方が喜ぶ。
+! clean
+n 部員みんなで、部室の大掃除をしている。
+a 監督、{b}のソックスが3足も出てきました。
+b しかも、全部片方だけなんです…。
+c もう片方も探してこい。
+n ソックスは見つからなかったが、部室はすっきりした。
+! clean
+m 部室の窓、やっと外が見えるようになりました。
+c ずっと曇りガラスだと思っていたよ。
+m ただの汚れです、監督。
+c …これからは、毎月やろう。
+! ways
+n 帰り道で、{a}と{b}が並んで歩いている。
+b {a}先輩、あの信号まで、ボールを落とさずに行けますか？
+a 道では蹴らないよ。危ないからね。
+b …そうでした。じゃあ、しりとりにします。サッカーの言葉だけで。
+a いいよ。じゃあ、「シュート」。
+b と、と…「トラップ」！
+= tec6 mot
+! ways
+n コンビニの前で、{a}が{b}に肉まんを半分渡した。
+b いいんですか、{a}先輩？
+a 一人だと多いから。それに、今日の最後のダッシュ、よかったよ。
+b …あれ、本当は吐きそうでした。
+a 知ってる。だから半分にしておいた。
+= sta6 mot
+! waye
+n 帰り道で、{a}と{b}が足を止めた。
+a {b}、あの公園、まだゴールがあるんだな。
+b 小学生のとき、毎日あそこで蹴ってた。
+a …一本だけ、蹴っていく？
+b 一本で終わったこと、ないだろ。
+= spi6 mot
+! waye
+n 夕焼けの帰り道を、{a}と{b}が歩いている。
+a 10年後も、みんなでサッカーしてるかな。
+b {I}は太って、キーパーをやってるかも。
+a それでも、{b}のゴールには本気で蹴るよ。
+b 今の、約束な。
+= key6 mot`;
+const TALKS=[],TKEV={},TKID={};
+{let q=null,cur=null,n=0;
+  for(const l of TKTX.split('\n')){const r=l.slice(2);
+    if(l[0]==='#'||l[0]==='!'){q={L:[],C:[],ef:'',nx:'',i:n++,o:[]};cur=q.L;
+      if(l[0]==='!'){(TKEV[r]=TKEV[r]||[]).push(q);continue;}
+      const w=r.split(' ');if(w[0][0]==='@'){q.id=w.shift().slice(1);TKID[q.id]=q;}
+      q.at=w[0].split(',');q.r=w[1];q.o=w[2]==='-'?[]:w[2].split(';').map(x=>{const [k,v]=x.split('=');return [k,v.split(',')];});q.st=(w[3]||'').slice(0,2);TALKS.push(q);}
+    else if(l[0]==='>'){const [t,ef,nx]=l.slice(1).split('|');q.C.push({t,ef,nx,L:cur=[]});}
+    else if(l[0]==='='){const [ef,nx]=r.split(' >');q.ef=ef;q.nx=nx;}
+    else cur.push([l[0],r]);}}
+const tkS=()=>S.tk&&S.tk.s?S.tk:S.tk={s:[],f:[],d:[]};/* s: the talks there have been, latest last; f: the ones to be continued {i, p ids, t when}; d: the stories each player has had */
+const tkPos=()=>S.year*96+S.hw,lastM=()=>{const r=(S.mrec||[])[(S.mrec||[]).length-1];return r&&tkPos()-(r.y*96+r.hw)<=6?r:null;};
+const tkTour=()=>{for(let i=0;i<5;i++){const d=SCH[S.hw+i];if(d&&d.t==='m'&&!TOURS[d.id].pm)return TOURS[d.id].n;}return '';};
+const TKIF={mo:()=>today().m,g:c=>c.a.grade,gb:c=>c.b.grade,pos:c=>c.a.pos,posb:c=>c.b.pos,pos2:c=>+(c.a.pos===c.b.pos),nk:c=>+(c.a.pos!=='GK'),per:c=>c.a.per,pb:c=>c.b.per,st:c=>+XI().includes(c.a.id),sb:c=>+XI().includes(c.b.id),
+  mt:c=>motOf(c.a),mtb:c=>motOf(c.b),hb:c=>Math.floor(c.b.hp),gen:c=>+!!c.a.gen,genb:c=>+!!c.b.gen,ace:c=>+(S.ace===c.a.id),lw:()=>{const r=lastM();return r&&!r.d?r.w:-1;},nt:()=>+!!tkTour(),cap:c=>+(S.capt===c.a.id),al:c=>+!!c.o.al};
+const tkOk=(q,c)=>q.o.every(([k,v])=>k==='nm'?!v.includes(String(today().m)):k==='yr'?S.year>=+v[0]:v.includes(String(TKIF[k](c))));
+/* one of the talks that fit: a new one if there is any, else the one heard longest ago; those with a condition come twice as often, those for two characters even more */
+function tkPick(L){const s=tkS().s,n=L.filter(q=>!s.includes(q.i));if(!n.length)return L.reduce((a,b)=>s.indexOf(b.i)<s.indexOf(a.i)?b:a);
+  const w=q=>q.o.some(x=>x[0]==='pb')?5:q.o.length?2:1;let r=rnd()*n.reduce((a,q)=>a+w(q),0);return n.find(q=>(r-=w(q))<0)||n[0];}
+const tkSeen=q=>{const k=tkS();k.s=k.s.filter(i=>i!==q.i);k.s.push(q.i);};
+/* a talk for those in c; two of the same year may change places (a, b) for it */
+function tkFind(at,r,c){const k=tkS(),sw={a:c.b,b:c.a},ok=(q,c)=>tkOk(q,c)&&!(q.st&&k.d.includes(q.st+c[r==='m'?'m':'a'].id));
+  const q=tkPick(TALKS.filter(q=>!q.id&&q.r===r&&(q.at.includes(at)||q.at[0]==='*'&&at!=='hoken')&&(ok(q,c)||r==='e'&&ok(q,sw))&&!(q.st&&(k.f.length>3||k.f.some(f=>f.i.slice(0,2)===q.st)))));
+  if(r==='e'&&(!ok(q,c)||rnd()<.5&&ok(q,sw)))Object.assign(c,sw);return q;}
+const memb=id=>P(id)||S.mgrs.find(m=>m.id===id);
+/* the teacher is always the same one; a former player is one of ours if there are any of the last six years */
+const tkT=()=>S.adv=S.adv||{name:pick(SUR),face:genFace(2)};
+function tkO(){const L=(S.alu||[]).filter(a=>a.f&&S.year-a.y<=6);if(!L.length)return {name:pick(SUR),face:genFace()};const a=pick(L);return {name:a.n,face:a.f,al:1};}
+const capOf=()=>P(S.capt)||S.players.reduce((a,b)=>b.grade*100+b.spi>a.grade*100+a.spi?b:a);
+/* how the others call somebody: the family name, or the first name when two have the same one */
+const callNm=p=>{const [f,g]=p.name.split(' ');return g&&shortNm(p)===p.name?g:f;};
+const IPRO={calm:'僕',serious:'自分',naughty:'オレ'};
+const tkTx=(t,c,by)=>t.replace(/\{(\w)\}/g,(x,k)=>k==='I'?IPRO[(c[by]||{}).per]||'俺':k==='O'?(lastM()||{}).o||'':k==='T'?tkTour():callNm(c[k]));
+const tkWho=(k,c)=>{const p=c[k];return k==='c'?[coachPic(46),S.coach.name,'監督']:k==='m'?[mgrPic(p,46),p.name,'マネージャー']:k==='t'?[portrait(p.face,'#5b6b5a',46),p.name,'顧問の先生']:k==='o'?[portrait(p.face,'#6d5a86',46),p.name,'OB']
+  :k==='x'?[portrait(p.face,'#4a4a4a',46),'名コーチ','']:[face(p,46),shortNm(p),k==='k'?'キャプテン':p.grade+'年'];};
+/* the effects of a talk. Gives the words for them [what goes up, for whom], and with go does them (f: what is left to do after the talk) */
+const tkPs=c=>[c.a,c.b].filter(Boolean);
+function tkFx(ef,c,go){
+  const ps=tkPs(c),W=[],A=[];let f=null;
+  for(let e of ef.split(' ').filter(Boolean)){
+    const all=e[0]==='A';if(all)e=e.slice(1);const q=all?[...S.players]:ps,w=all?A:W,m=/^([a-z]+)(-?\d*)$/.exec(e),k=m[1],v=+m[2];
+    if(k==='key'){const n=q.map(p=>STN[KEYST[p.pos][0]]),s=n.every(x=>x===n[0])?n[0]:'得意な能力';w.push([s,`${s}${s===n[0]?'':'の'}経験値${v>7?'大':''}アップ`]);if(go)q.forEach(p=>gainExp(p,KEYST[p.pos][0],v*100));}
+    else if(STN[k]){w.push([STN[k],`${STN[k]}経験値${v>7?'大':''}アップ`]);if(go)xp(q,k,v*100);}
+    else if(k==='hp'){const h=`体力${v>0?'+':''}${v}`;w.push([h,h]);if(go)hpA(q,v);}
+    else if(k==='mot'){w.push(['モチベーション','モチベーションアップ']);if(go)q.forEach(p=>motUp(p));}
+    else if(k==='rnd'){w.push(['','ランダムな能力の経験値アップ']);if(go)xp(q,pick(STK),v*100);}
+    else if(k==='yen'){const a=niceYen(R(+m[2].slice(0,2),+m[2].slice(2))*100*priceK());W.push(['',`部費 +${yen(a)}`]);if(go)S.money+=a;}
+    else if(k==='card'){W.push(['','カードを1枚獲得（3枚から選択）']);f=()=>cardReward('ev','新しい練習メニュー');}
+    else if(k==='rm'){W.push(['','カードを1枚外せる']);f=()=>removeCard('メニューの整理','好きなカードを1枚デッキから外せる（外さなくてもよい）');}
+  }
+  const j=i=>[W.length?(ps.length&&i?NM(ps)+'の':'')+W.map(x=>x[i]).join('・'):'',A.length?(i?'全員の':'全員 ')+A.map(x=>x[i]).join('・'):''].filter(Boolean).join('・');
+  return {t:j(1),s:j(0),f};
 }
-const famN=p=>p.name.split(' ')[0];
-function talkTx(t,a,b){return t.replace(/\{(.)\}/g,(_,c)=>c==='o'?famN(b)+(b.grade>a.grade?'先輩':''):c==='p'?POS[a.pos]:c==='q'?POS[b.pos]:tkTour());}
-/* does what a talk brings, and returns it in words */
-function talkEf(ef,ab){
-  const W=[[],[]],put=(i,t)=>W[i].push(t);
-  ef.forEach(([w,k,v])=>(w>1?[0,1]:[w]).forEach(i=>{const p=ab[i];
-    if(k==='mo'){if(motUp(p,v))put(i,'モチベーションアップ');}
-    else if(k==='hp'){const o=p.hp;p.hp=cl(p.hp+v,0,HPMAX);if(p.hp!==o)put(i,`体力${p.hp>o?'+':'-'}${Math.abs(p.hp-o)}`);}
-    else{const s=k==='key'?KEYST[p.pos][0]:k;gainExp(p,s,v);put(i,`${STN[s]}経験値アップ`);}}));
-  const [A,B]=W.map(l=>l.join('・'));
-  return A&&A===B?[`${NM(ab)}：${A}`]:[A,B].map((t,i)=>t&&`${shortNm(ab[i])}：${t}`).filter(Boolean);
-}
-async function runTalk(q,pl){
-  const {T,ab}=q,[a,b]=ab,say=L=>L.map(([w,t])=>w>1?[2,t]:[w,talkTx(t,ab[w],ab[1-w])]),L=T.P?say(T.L):T.L.map((l,i)=>[i%2,talkTx(l[PERK.indexOf(ab[i%2].per)]||l[3],ab[i%2],ab[1-i%2])]);
-  S.tk=[...(S.tk||[]),T.id].slice(-8);
-  const tell=watchUps();let ef=T.ef,more=[];
-  await showTalk(pl,ab,[[-1,T.n],...L]);
-  if(T.Q){const o=T.Q.o[await ask(`<h2>${pl}</h2><p>${T.Q.q}</p>`,T.Q.o.map((o,i)=>({t:o[0],v:i})),'tkq')];more=[[2,o[0]],...say(o[1])];ef=o[2];}
-  const fx=talkEf(ef,ab);
-  save();render();
-  if(more.length||fx.length)await showTalk(pl,ab,[...more,...(fx.length?[[-2,fx]]:[])]);
-  addLog(`${pl}：${NM(ab)}が話していた`);save();
-  await tell();
-}
+/* shows a talk at the bottom of the screen: a tap adds the next thing said under the others (the oldest go), holding runs through them as in showMsgs, up to a choice or the end */
+function talk(title,q,c){return new Promise(done=>{
+  tkSeen(q);const el=document.createElement('div'),back=document.activeElement;el.id='talk';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
+  el.innerHTML=`<div class="tkw"><h2>${esc(title)}</h2><div class="tkl" aria-live="polite"></div><div class="tkc" hidden></div><button type="button" class="tkn" aria-label="次へ">▼</button></div>`;
+  const box=el.querySelector('.tkl'),cb=el.querySelector('.tkc'),nb=el.querySelector('.tkn'),Q=q.L.map(x=>[...x]);let tm=0,held=0,end=0,ch=null,ask1=q.C.length>0,f=null;
+  const put=(h,cls)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=h;box.append(d);while(box.scrollHeight>box.clientHeight+1&&box.children.length>1)box.firstChild.remove();};
+  const line=([k,t])=>{const x=esc(tkTx(t,c,k));if(k==='n'){put(x,'tkr tkm');return;}const [pic,nm,sub]=tkWho(k,c);put(`<span class="fw">${pic}</span><span><small><b>${esc(nm)}</b>${sub}</small>${x}</span>`,'tkr'+(k==='c'?' tkco':''));};
+  const stop=()=>{clearTimeout(tm);tm=0;},snd=(n,v)=>{if(!S.mute){ac();sfx(n,v);}};
+  const fin=(ef,nx)=>{if(nx)tkS().f.push({i:nx,p:(c.m?[c.m]:tkPs(c)).map(p=>p.id),t:tkPos()});if(q.st)tkS().d.push(q.st+(c.m||c.a).id);
+    if(ef){const r=tkFx(ef,c,1);f=r.f;Q.push(['=',r.t]);}save();};
+  const next=()=>{
+    if(ask1&&!Q.length){if(!cb.hidden)return;stop();nb.hidden=true;cb.hidden=false;cb.innerHTML=q.C.map((o,i)=>`<button type="button" data-i="${i}">${esc(tkTx(o.t,c,'c'))}<small>${esc(tkFx(o.ef,c).s)}</small></button>`).join('');return;}
+    if(!Q.length){if(!end&&!ch&&q.ef){end=1;fin(q.ef,q.nx);}else{stop();removeEventListener('blur',stop);snd('ui',.7);el.remove();if(back&&back.isConnected)back.focus({preventScroll:true});done(f);return;}}
+    const l=Q.shift();if(box.children.length)snd('text',1);
+    if(l[0]==='=')put(`効果：${esc(l[1]).replace(/体力\+\d+|モチベーションアップ|部費 \+[^・]+/g,'<span class="upw">$&</span>').replace(/体力-\d+/g,'<span class="dnw">$&</span>')}`,'tkr tke');else line(l);};
+  cb.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();ch=q.C[+b.dataset.i];ask1=false;cb.hidden=true;nb.hidden=false;nb.focus({preventScroll:true});line(['c',ch.t+(/[。？！]$/.test(ch.t)?'':'。')]);snd('text',1);Q.push(...ch.L.map(x=>[...x]));fin(ch.ef,ch.nx);};
+  const run=()=>{held=1;if(!Q.length&&(ask1||end||ch)){if(ask1)next();stop();return;}next();tm=setTimeout(run,MSGT[1]*2);};
+  el.onpointerdown=e=>{held=0;if(e.button||e.target.closest('.tkc'))return;stop();tm=setTimeout(run,MSGT[0]);};
+  el.onpointerup=el.onpointercancel=el.onpointerleave=stop;el.oncontextmenu=e=>e.preventDefault();addEventListener('blur',stop);
+  el.onclick=e=>{e.stopPropagation();if(held){held=0;return;}next();};
+  document.body.append(el);nb.focus({preventScroll:true});next();
+});}
 function locOptions(){
   const ks=shuffle(Object.keys(LOCS)).slice(0,3);
   /* who is there is settled now, so that the choice can show them; nobody is in two places */
-  const pl=shuffle([...S.players]),mg=shuffle([...S.mgrs]);
-  return ks.map(k=>{const ty=pick(LOCS[k].w.split('')),who=ty==='p'?pl.splice(0,rnd()<.35?1:2):ty==='m'?mg.splice(0,1):[];return {k,ty:'pm'.includes(ty)&&!who.length?'e':ty,who};});
+  const pl=shuffle([...S.players]),mg=shuffle([...S.mgrs]),K=tkS(),now=tkPos();
+  /* a talk to be continued, half of the time: those people wait at one of the three places */
+  K.f=K.f.filter(f=>TKID[f.i]&&f.p.every(memb)&&now-f.t<48);K.d=K.d.filter(x=>memb(+x.slice(2)));
+  const fu=rnd()<.5&&K.f.find(f=>now-f.t>=2);let fk='';
+  if(fu){const at=TKID[fu.i].at,ok=k=>at[0]==='*'?k!=='hoken'&&LOCS[k].w.includes('p'):at.includes(k);fk=ks.find(ok);if(!fk)ks[0]=fk=pick(Object.keys(LOCS).filter(ok));
+    for(const L of [pl,mg])for(const id of fu.p){const i=L.findIndex(p=>p.id===id);if(i>=0)L.splice(i,1);}}
+  return ks.map(k=>{if(k===fk)return {k,ty:TKID[fu.i].r==='m'?'m':'p',who:fu.p.map(memb),fu};const ty=pick(LOCS[k].w.split('')),who=ty==='p'?pl.splice(0,rnd()<.5?1:2):ty==='m'?mg.splice(0,1):[];return {k,ty:'pm'.includes(ty)&&!who.length?'e':ty,who};});
 }
 /* remembers the club as it is now. Calling the result later gives what has changed since as lines for showMsgs; up1: none unless an ability went up */
 function watchChg(){
@@ -2599,28 +3935,29 @@ function watchChg(){
 function watchUps(){const w=watchChg();return async()=>{const ms=w(1);if(ms.length)await showMsgs(ms);};}
 async function goOut(){
   const ops=locOptions();
-  const v=await ask('<h2>練習後、どこへ行く？</h2><p class="hint">監督の行き先を選ぶと、その場所でイベントが起きることがあります。</p>',ops.map((o,i)=>({t:`<b>${LOCS[o.k].n}</b><span class="lwb">${o.who.length?`<span class="lwh">${o.who.map(p=>`<span>${o.ty==='m'?mgrPic(p,52):face(p,52)}<em>${esc(shortNm(p))}</em></span>`).join('')}</span>${o.ty==='m'?'<small>マネージャー</small>':''}`:`<small>${HINT[o.ty]}</small>`}</span>`,v:i,cls:'locb t-'+o.ty})),'locs');
-  const o=ops[v],L=LOCS[o.k].n;let ev=null;
-  if(o.ty==='p'&&o.who.length>1&&rnd()<TKRT){const q=talkFor(o.who,o.k);if(q){await runTalk(q,L);return;}}
-  if(o.ty==='p')ev=pick(PEV[o.k]||PEV.kousha)(o.who);
-  else if(o.ty==='m')ev=pick(MEV[o.k]||MEV.kousha)();
-  else if(o.ty==='t')ev=pick(TEV)();
-  else if(o.ty==='o')ev=pick(OEV)();
-  else if(rnd()<.1){
-    const r=rnd();
-    if(r<.35&&unownedRelics().length){const k=pick(unownedRelics().filter(x=>RL[x].r<3).length?unownedRelics().filter(x=>RL[x].r<3):unownedRelics());ev=[`${L}には誰もいない…と思ったら、隅に古い箱が置いてあった。`,()=>{gainRelic(k);},`レリック「${RL[k].n}」（${RL[k].d}）を獲得`];}
-    else if(r<.35+RARE.coach)ev=[`${L}で、引退した名コーチにばったり出会った！`,async()=>{await cardReward('rare','名コーチの秘伝メニュー');},'レアカードを1枚獲得（3枚から選択）'];
-    else{const a=niceYen(R(80,150)*100*priceK());ev=[`${L}で、落とし物を届けたお礼に寄付をいただいた。`,()=>{S.money+=a;},`部費 +${yen(a)}`];}
+  const v=await ask('<h2>練習後、どこへ行く？</h2><p class="hint">監督の行き先を選ぶと、その場所でイベントが起きることがあります。</p>',ops.map((o,i)=>({t:`<b>${LOCS[o.k].n}</b><span class="lwb">${o.who.length?`<span class="lwh">${o.who.map(p=>`<span>${o.ty==='m'?mgrPic(p,52):face(p,52)}<em>${esc(shortNm(p))}</em></span>`).join('')}</span>${o.ty==='m'?'<small>マネージャー</small>':''}`:`<small>${HINT[o.ty]}</small>`}${o.fu?'<small class="fu">話の続き</small>':''}</span>`,v:i,cls:'locb t-'+o.ty})),'locs');
+  const o=ops[v],L=LOCS[o.k].n,tell=watchUps();let c={},q=null;
+  if(o.ty!=='e'){
+    if(o.ty==='p'){const w=[...o.who];if(!o.fu)w.sort((a,b)=>b.grade-a.grade);c={a:w[0],b:w[1]};}
+    else c=o.ty==='m'?{m:o.who[0]}:o.ty==='t'?{t:tkT()}:{o:tkO()};
+    if(o.fu){q=TKID[o.fu.i];const f=tkS().f;f.splice(f.indexOf(o.fu),1);}
+    else q=tkFind(o.k,o.ty!=='p'?o.ty:!c.b?'1':c.a.grade===c.b.grade?'e':'s',c);
+    const f=await talk(L,q,c);if(f)await f();
+    addLog(`${L}：${o.ty==='t'?'顧問の先生':o.ty==='o'?'OB':NM(o.who)}と話した`);
+  }else{
+    let ev=null;
+    if(rnd()<.1){
+      const r=rnd();
+      if(r<.35&&unownedRelics().length){const u=unownedRelics(),k=pick(u.filter(x=>RL[x].r<3).length?u.filter(x=>RL[x].r<3):u);gainRelic(k);ev=[`${L}には誰もいない…と思ったら、隅に古い箱が置いてあった。`,`レリック「${RL[k].n}」（${RL[k].d}）を獲得`];}
+      else if(r<.35+RARE.coach)ev=[`${L}で、引退した名コーチにばったり出会った！`,'レアカードを1枚獲得（3枚から選択）',()=>cardReward('rare','名コーチの秘伝メニュー')];
+      else{const a=niceYen(R(80,150)*100*priceK());S.money+=a;ev=[`${L}で、落とし物を届けたお礼に寄付をいただいた。`,`部費 +${yen(a)}`];}
+    }
+    if(!ev){await ask(`<h2>${L}</h2><p>${L}には誰もいなかった。静かな時間を過ごした。</p>`,[{t:'OK'}]);return;}
+    save();render();
+    await ask(`<h2>${L}</h2><p>${esc(ev[0])}</p><p class="eff">効果：${esc(ev[1]).replace(/部費 \+[^・]+/g,'<span class="upw">$&</span>')}</p>`,[{t:'OK'}]);
+    if(ev[2])await ev[2]();
+    addLog(`${L}：${ev[0]}`);
   }
-  if(!ev){await ask(`<h2>${L}</h2><p>${L}には誰もいなかった。静かな時間を過ごした。</p>`,[{t:'OK'}]);return;}
-  const [txt,fn,eff]=ev;
-  const async_=fn.constructor.name==='AsyncFunction',tell=watchUps();
-  if(!async_)fn();
-  save();render();
-  const mg=o.ty==='m'&&o.who[0];
-  await ask(`<h2>${L}</h2>${mg?`<div class="evp">${mgrPic(mg,56)}<span><small>マネージャー ${mg.grade}年</small>${esc(mg.name)}</span></div>`:''}<p>${esc(txt)}</p><p class="eff">効果：${esc(eff).replace(/体力-\d+/g,'<span class="dnw">$&</span>').replace(/体力\+\d+|モチベーションアップ|部費 \+[^・]+/g,'<span class="upw">$&</span>')}</p>`,[{t:'OK'}]);
-  if(async_)await fn();
-  addLog(`${L}：${txt}`);
   save();render();
   await tell();
 }
@@ -2642,24 +3979,6 @@ function chgMsgs(T){
 /* shows them at the bottom of the screen: a tap adds the next line below the others (the oldest move out at the top), holding runs through them. Holding stops at the last line, so that one tap closes it.
    MSGT: ms until a press counts as holding, then ms for each line */
 const MSGT=[350,90];
-/* a talk, in the same kind of window: the two with their faces, one line at a time. L: [who, line]; who 0, 1: the two, 2: the coach, -1: what the coach sees, -2: what it brings (a list) */
-function showTalk(pl,ab,L){return new Promise(done=>{
-  const el=document.createElement('button'),back=document.activeElement;el.type='button';el.id='msgs';el.className='talk';
-  el.innerHTML=`<span class="tkw"><span class="tkf">${ab.map((p,i)=>`<span class="fw">${face(p,112)}</span>`).join('')}<em>${esc(pl)}</em></span><span class="mw" aria-live="polite"><b></b><span></span><i>▼</i></span></span>`;
-  const fs=el.querySelectorAll('.fw'),nm=el.querySelector('.mw>b'),tx=el.querySelector('.mw>span');let at=0,tm=0,held=0;
-  const last=()=>at>=L.length,next=()=>{
-    if(at&&!S.mute){ac();sfx(last()?'ui':'text',last()?.7:1);}
-    if(last()){stop();removeEventListener('blur',stop);el.remove();if(back&&back.isConnected)back.focus({preventScroll:true});done();return;}
-    const [w,t]=L[at++],p=ab[w];fs.forEach((f,i)=>f.classList.toggle('off',w>=0&&w!==i));
-    nm.className=w===1?'r':'';nm.innerHTML=p?`${esc(p.name)}<small>${p.grade}年　${PL(p.pos)}　${PERS[p.per]?PERS[p.per].n:''}</small>`:w===2?`${esc(S.coach.name)}<small>監督</small>`:'';
-    tx.className=w===-1?'nar':'';tx.innerHTML=w===-2?t.map(x=>`<span>${esc(x).replace(/体力-\d+/g,'<span class="dnw">$&</span>').replace(/体力\+\d+|[^：・]+経験値アップ|モチベーションアップ/g,'<span class="upw">$&</span>')}</span>`).join(''):esc(w<0?t:`「${t}」`);},
-    run=()=>{held=1;if(last()){stop();return;}next();tm=setTimeout(run,MSGT[1]*4);},stop=()=>{clearTimeout(tm);tm=0;};
-  el.onpointerdown=e=>{if(e.button)return;held=0;stop();tm=setTimeout(run,MSGT[0]);};
-  el.onpointerup=el.onpointercancel=el.onpointerleave=stop;el.oncontextmenu=e=>e.preventDefault();addEventListener('blur',stop);
-  el.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(!e.repeat||!last())next();};el.onkeyup=e=>e.preventDefault();
-  el.onclick=e=>{e.stopPropagation();if(held){held=0;return;}next();};
-  document.body.append(el);el.focus({preventScroll:true});next();
-});}
 function showMsgs(ms){return new Promise(done=>{
   const el=document.createElement('button'),back=document.activeElement;el.type='button';el.id='msgs';el.innerHTML='<span class="mw" aria-live="polite"><span></span><i>▼</i></span>';
   const box=el.querySelector('.mw>span'),n=ms.length;let at=0,tm=0,held=0;
@@ -2700,28 +4019,27 @@ async function endTurn(){
   busy=false;render();
   await monthPick();
 }
-/* random events at the end of a practice turn (chance RNDEV), each as likely. They return the text to show, '' when they showed their
+/* random events at the end of a practice turn (chance RNDEV), each as likely: a talk (TKEV), then what it brings. They return the text to show, '' when they showed their
    own dialog, or null when they cannot happen now (then another one does) */
 const RNDEV=.15;
+const evTalk=(key,title,c={})=>talk(title,tkPick(TKEV[key]),c),any1=()=>pick([...S.players]);
 const EVS=[
- async()=>{S.players.forEach(p=>p.hp=Math.min(HPMAX,p.hp+1));return 'OBから差し入れ！ 全員の体力 +1';},
- async()=>{const a=niceYen(R(10,30)*100*priceK());S.money+=a;return `OB会から ${yen(a)} の寄付をいただいた`;},
- async()=>{await cardReward('ev','顧問の先生が新しい練習メニューを考えてくれた');return '';},
- async()=>{const k=pick(STK);[...S.players].forEach(p=>gainExp(p,k,600));return `強豪校との合同練習で${STN[k]}を学んだ（全員 経験値+600）`;},
- async()=>{const ps=shuffle([...S.players]).slice(0,2);ps.forEach(p=>{p.hp=Math.max(0,p.hp-2);motDn(p);});return ps.length?`風邪が流行… ${ps.map(p=>p.name).join('・')}の体力とモチベーションが落ちた`:'';},
- async()=>{const p=pick([...S.players]);if(!p)return '';const n=p.name.split(' ')[0];
-   if(rnd()<.5){p.mot=3;return `${n}が告白に成功したようだ。${n}のモチベーションが最高になった。`;}
-   return motDn(p)?`${n}が告白に失敗したようだ。${n}のモチベーションが一段階下がった。`:`${n}が告白に失敗したようだ。${n}は気丈にふるまっている。`;},
- async()=>{const v=await ask('<h2>練習方針の相談</h2><p>キャプテンが練習方針について相談に来た。</p>',[{t:'攻撃を磨こう（全員オフェンス+600）',v:'spi'},{t:'守備を固めよう（全員ディフェンス+600）',v:'blk'},{t:'基本が大事（全員テクニック+600）',v:'tec'}]);[...S.players].forEach(p=>gainExp(p,v,600));return `方針が決まり、全員の${STN[v]}が伸びた`;},
- async()=>{if(S.deck.length<=6)return null;await removeCard('練習メニューの見直し','マネージャーが練習メニューを整理しようと提案してきた。外すカードを1枚選べる');return '';},
- async()=>{if(rnd()<RARE.coach){await cardReward('rare','伝説の名コーチが練習を見に来た！ 秘伝のメニューを1つ教えてくれる');return '';}return '見知らぬ人が練習を見学していった…';},
- async()=>{const p=pick([...S.players]);if(!p)return '';STK.forEach(k=>gainExp(p,k,500));return `${p.name}が居残り練習で何かをつかんだ（全能力 経験値+500）`;},
+ async()=>{await evTalk('gift','OBの差し入れ',{o:tkO(),m:pick(S.mgrs),a:any1()});hpA(S.players,1);return 'OBから差し入れ！ 全員の体力 +1';},
+ async()=>{await evTalk('donate','OB会からの寄付',{o:tkO(),t:tkT()});const a=niceYen(R(10,30)*100*priceK());S.money+=a;return `OB会から ${yen(a)} の寄付をいただいた`;},
+ async()=>{await evTalk('menu','顧問の先生の提案',{t:tkT()});await cardReward('ev','顧問の先生が新しい練習メニューを考えてくれた');return '';},
+ async()=>{await evTalk('joint','強豪校との合同練習',{a:any1()});const k=pick(STK);xp([...S.players],k,600);return `強豪校との合同練習で${STN[k]}を学んだ（全員 経験値+600）`;},
+ async()=>{const ps=shuffle([...S.players]).slice(0,2);if(!ps[0])return null;await evTalk(ps[1]?'cold':'cold1','風邪が流行…',{a:ps[0],b:ps[1],m:pick(S.mgrs)});ps.forEach(p=>{p.hp=Math.max(0,p.hp-2);motDn(p);});return `風邪が流行… ${ps.map(shortNm).join('・')}の体力とモチベーションが落ちた`;},
+ async()=>{const p=any1();if(!p)return null;const n=shortNm(p),ok=rnd()<.5;await evTalk(ok?'yes':'no',ok?'いいことがあった日':'恋の相談',{a:p,m:pick(S.mgrs)});
+   if(ok){p.mot=3;return `${n}のモチベーションが最高になった。`;}
+   return motDn(p)?`${n}のモチベーションが一段階下がった。`:`${n}は気丈にふるまっている。`;},
+ async()=>{await evTalk('policy','練習方針の相談',{k:capOf()});return '';},
+ async()=>{if(S.deck.length<=6)return null;await evTalk('tidyc','練習メニューの見直し',{m:pick(S.mgrs)});await removeCard('練習メニューの見直し','マネージャーの提案で、練習メニューを整理する。外すカードを1枚選べる');return '';},
+ async()=>{if(rnd()<RARE.coach){await evTalk('legend','名コーチの来訪',{x:{name:'',face:genFace(2)}});await cardReward('rare','伝説の名コーチが、秘伝のメニューを1つ教えてくれる');}else await evTalk('stranger','見知らぬ見学者',{a:any1(),m:pick(S.mgrs)});return '';},
+ async()=>{const p=any1();if(!p)return null;await evTalk('stay','居残り練習',{a:p});STK.forEach(k=>gainExp(p,k,500));return `${p.name}が居残り練習で何かをつかんだ（全能力 経験値+500）`;},
+ async()=>{if(!unownedRelics().some(k=>RL[k].r<3))return null;await evTalk('relob','OBからの贈り物',{o:tkO(),m:pick(S.mgrs)});return relicEvent('OBからの贈り物','卒業生が部に記念の品を贈ってくれた！',2);},
+ async()=>{const [a,b]=shuffle([...S.players]);if(!b)return null;const r=rnd()<.5&&unownedRelics().some(k=>RL[k].r<3);await evTalk(r?'cleanr':'clean','部室の大掃除',{a,b,m:pick(S.mgrs)});return r?relicEvent('部室の大掃除','昔の先輩が残した品が出てきた！',2):'';},
+ async()=>{const [a,b]=shuffle([...S.players]);if(!b)return null;const s=a.grade!==b.grade,c=s&&a.grade<b.grade?{a:b,b:a}:{a,b};await evTalk(s?'ways':'waye','帰り道',c);return '';},
 ];
-EVS.push(
- async()=>{const q=talkFor(shuffle([...S.players]),'komon');if(!q)return null;await runTalk(q,'帰り道');return '';},
- async()=>relicEvent('OBからの贈り物','卒業生が部に記念の品を贈ってくれた！',2),
- async()=>{if(rnd()<.5)return relicEvent('部室の大掃除','部室を掃除していたら、昔の先輩が残した品が出てきた！',2);return '部室を大掃除してすっきりした';}
-);
 async function runEvent(){
   const tell=watchUps();let t=null;
   for(const f of shuffle([...EVS])){t=await f();if(t!=null)break;}
@@ -5815,7 +7133,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>部員は特殊能力（ストライカー・フリーキッカー・司令塔・鉄壁・スーパーセーブなど32種）を1人5つまで持てます。最初から持っている部員もいて、試合で活躍するとまれに新しく覚えます。ショップの秘伝書を買えば、選んだ部員に覚えさせられます（5つ持っている部員は1つ忘れて覚えます）。相手校の選手も、ランクが高いほど多く持っています。</li>
 <li>部員にはモチベーション（低い・ふつう・高い・最高）があり、矢印のアイコンで表示します（下向きが低い、真上が最高）。モチベーションが高いほど練習の経験値が増え（低い -10%・ふつう ±0・高い +10%・最高 +20%）、試合が始まるときの調子もモチベーションから抽選されます（低い：絶不調〜普通、ふつう：不調〜好調、高い：普通〜絶好調、最高：好調か絶好調）。調子は試合での能力に効きます（絶好調 +3%・好調 +1.5%・不調 -4%・絶不調 -8%）。相手校の選手の調子は、試合ごとに絶不調〜絶好調から決まります。モチベーションはイベント・カード（ミニゲーム、試合観戦、地獄のシリーズなど）・ショップの差し入れ・試合の勝ち負けで上下します。上がったモチベーションはずっとは続かず、月が変わるたびに、半分くらいの確率でふつうへ一段階戻ります。選手の顔マークは、試合中は調子、それ以外はモチベーションを表します。</li>
 <li>レリック（部の備品）は持っているだけで効果が続きます。体力が減りにくい、経験値アップなど。ショップ・一部のイベント・大会優勝で手に入ります。</li>
-<li>練習のあとは監督の行き先を3か所から選びます。選手・マネージャー・先生・OBがいる場所ではイベントが起き、部員が2人いると、学年や性格で変わる会話が聞けます。誰もいない場所ではごくまれに珍しいことが起きます。そのあと、ときどきランダムイベント（合同練習、差し入れ、風邪の流行など）も起きます。</li>
+<li>練習のあとは監督の行き先を3か所から選びます。選手・マネージャー・先生・OBがいる場所では会話が始まり（返事を選ぶと、伸びる能力や後日の話の続きが変わることがあります）、誰もいない場所ではごくまれに珍しいことが起きます。そのあと、ときどきランダムイベント（合同練習、差し入れ、風邪の流行など）も起きます。</li>
 <li>1年目の4月が終わると、カード「練習試合」がデッキに加わります。使うとその日は練習の代わりに練習試合ができます。練習試合の相手は、自校の戦力と比べて格下・普通・格上の3校から選べ、勝ったときの経験値は格上なら×1.5、格下なら×0.8になります。</li>
 <li>8月と3月の合宿はエネルギー4・経験値2倍。</li>
 <li>県大会のライバル15校の強さは、ゲーム開始時に選んだ都道府県で変わります（難易度★1〜5）。★が多いほどランクの高い学校が増え、予選を勝ち抜くのが難しくなります。</li><li>3年ごと（4年目・7年目・10年目…）の4月に、学校を別の都道府県へ移転できます。部員・カード・部費・学校ランク・記録はそのままで、ライバル15校が移転先の難易度の新しい学校に変わります。移転しないこともできます。</li><li>1年の流れ：4月〜10月に県リーグ（8校、全7節）、5月末〜6月に夏の全国大会予選、7月末〜8月に夏の全国大会、10月末〜11月に新春全国大会予選、12月に冬の全国大会（県リーグの優勝校が出場）、年末年始に新春全国大会、1月後半に世界大会、2月に新人戦（1・2年生の県大会）。8月・2月・3月には練習試合があります。勝つと試合ボーナス（練習試合は半額）。</li><li>県リーグは8校の総当たりで、負けても7試合すべて戦います。勝点は勝ち3・引き分け1で、順位は「記録」画面でも見られます。ほかの県の大会は16校のトーナメントです。</li><li>県リーグ・夏の全国大会予選・新春全国大会予選で優勝すると、それぞれ冬の全国大会・夏の全国大会・新春全国大会に出場できます（全国の16校のトーナメントで、相手は中堅〜名門の学校）。新春全国大会で優勝すると世界大会に出場できます（世界16か国のU-18代表のトーナメントで、相手は名門ばかりで、新春全国大会より手ごわい）。全国大会と世界大会は賞金とランクポイントが大きく、出場しない年は練習の日になります。</li>
@@ -6264,11 +7582,12 @@ function auAgain(){auMark();AU.on=1;AU.ps=AU.res=0;auSave();TS.auo=0;S.tab='home
 /* back to the real game. Only when nothing is under way that would go on with S (auTick sees to that) */
 function auLeave(){
   if(!busy&&modalEl.hidden)auSave();
-  clearTimeout(auT);AU.on=AU.ps=AU.quit=AU.res=0;AU.q=null;document.getElementById('msgs')?.remove();modalEl.hidden=true;modalEl.innerHTML='';mcb=[];closePlayer();
+  clearTimeout(auT);AU.on=AU.ps=AU.quit=AU.res=0;AU.q=null;auMs()?.remove();modalEl.hidden=true;modalEl.innerHTML='';mcb=[];closePlayer();
   S=BK;BK=null;busy=false;MP=TSEL=MSEL=CSEL=null;kitUse();TS.auo=1;render();scrollTo(0,0);
 }
 /* the match may be watched from now on, or no longer */
 function auSw(){const m=S&&S.match;if(m&&modalEl.hidden){if(auSee(m)&&m.state==='play'&&!m.speed&&!MP&&!AU.ps)m.speed=AU.c.p;render();}auBar();fpGo();}
+const auMs=()=>document.getElementById('msgs')||document.getElementById('talk');
 const auNext=d=>{clearTimeout(auT);auT=setTimeout(auTick,d);};
 function auPause(on){AU.ps=on?1:0;AU.q=null;document.querySelectorAll('.aup').forEach(e=>e.classList.remove('aup'));if(S&&S.match&&S.match.state==='play'){const m=S.match;if(on){if(m.speed){m.lspd=m.speed;m.speed=0;}}else{MP=null;m.opz=0;m.speed=m.speed||m.lspd||AU.c.p;}}
   if(!on){closePlayer();if(!S.match)S.tab='home';S.sel=null;if(modalEl.hidden)render();auNext(300);}else if(S&&S.match&&modalEl.hidden)render();fpGo();auBar();}
@@ -6278,7 +7597,7 @@ function auTick(){
   if(!AU.on||!S||!S.au)return;
   let d=AUS[AU.c.s][1];
   try{
-    const mo=!modalEl.hidden&&mcb.length,ms=document.getElementById('msgs');
+    const mo=!modalEl.hidden&&mcb.length,ms=auMs();
     if(AU.quit){if(mo||ms||!busy){auLeave();return;}auNext(50);return;}
     if(AU.ps)return;
     const k=auStep(mo,ms);d*=k;
@@ -6290,7 +7609,7 @@ function auStep(mo,ms){
   if(AU.q){const {sel,n}=AU.q,e=document.querySelector(sel);AU.q=null;
     if(e&&!e.disabled){e.classList.remove('aup');e.click();if(n>1)auWant(sel,'',n-1);AU.er=0;return .7;}
     return .1;}
-  if(ms){AU.say=ms.className==='talk'?'部員の会話':'カードの結果';for(let i=AU.c.s===3?6:1;i--&&ms.isConnected;)ms.click();return .4;}
+  if(ms){const tk=ms.id==='talk';AU.say=tk?'部員との会話':'練習の結果';for(let i=AU.c.s===3?6:1;i--&&ms.isConnected;){const b=tk&&ms.querySelectorAll('.tkc:not([hidden]) button');(b&&b.length?pick([...b]):ms).click();}return tk?.8:.4;}
   if(mo){
     if(AU.md!==mcb){AU.md=mcb;const q=c=>modalEl.querySelector(c);AU.say=q('.nws')?'大会のニュース':q('.mres')?'試合の結果':'できごと';return q('.nws')?2:1;}/* time to read it */
     const i=auPick();auWant(`#modal [data-act="mb"][data-i="${i}"]`,'',mcb[i]&&mcb[i].two?2:1);return .7;}
