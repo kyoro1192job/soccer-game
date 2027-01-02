@@ -11,9 +11,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="サッカー部監督">
-<script>window.GVER='1/2 14:36';(()=>{
-const V='fec0ffe621';let touched=false,found='',ready='',at=0,bar=null,later='';
+<meta name="apple-mobile-web-app-title" content="切札サッカー部">
+<script>window.GVER='1/2 15:02';(()=>{
+const V='863f28ec4f';let touched=false,found='',ready='',at=0,bar=null,later='';
 addEventListener('pointerdown',()=>{touched=true;},true);addEventListener('keydown',()=>{touched=true;},true);
 const mem=(k,v)=>{try{if(v!==undefined)sessionStorage.setItem(k,v);return sessionStorage.getItem(k);}catch(e){return null;}};
 /* the new page goes into the browser's store first, so the reload shows it; a server that still hands out the old one is asked again later */
@@ -57,7 +57,7 @@ setInterval(()=>{if(!document.hidden)check();},3e5);
 setInterval(()=>{if(ready||bar)show();},1000);
 })();
 </script>
-<title>ピッチの頂へ 高校サッカー部監督記</title>
+<title>切札サッカー部 ピッチの頂へ</title>
 <meta name="claude:search" content="高校サッカー部の監督になって3学年の部員を育て、県の頂点、全国、世界を目指す育成シミュレーション。練習はデッキ構築型のカードで、試合は3Dで観戦しながら作戦・交代・陣形で采配する。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -422,7 +422,7 @@ body.inmatch{overflow:hidden}
 .box .row{margin-top:14px;justify-content:flex-end}
 /* title */
 .title{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);min-height:100vh;display:grid;align-content:center;gap:16px;padding:24px 16px 40px}
-.title h1{font-size:clamp(40px,11vw,64px);margin:0;text-align:center}@media(orientation:landscape){.title h1{text-align:left}}
+.title h1{font-size:clamp(40px,11vw,64px);margin:0;text-align:center;line-height:1.06;white-space:nowrap}.title h1 small{display:block;font-size:.4em;letter-spacing:.06em}@media(orientation:landscape){.title h1{text-align:left}}
 .title svg.hero{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .tlk{min-height:36px;padding:4px 6px;background:none;color:var(--tl);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:13px}.ttl b{margin-right:5px}.ttl b:not(:first-child){margin-left:8px}.tform h2{font-size:15px;margin:0}
@@ -486,7 +486,7 @@ body.inmatch .top{display:none}
 .btns{gap:6px}.btns button{min-height:40px;padding:6px}
 .res{padding:10px}.res h2{font-size:28px;margin-bottom:4px}
 .title{min-height:var(--vh);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:8px 20px;padding:6px calc(16px + env(safe-area-inset-right)) 6px calc(16px + env(safe-area-inset-left))}
-.title h1{font-size:54px;align-self:end;color:#fff;padding:0 0 10px 4px}
+.title h1{font-size:54px;align-self:end;color:#fff;padding:0 0 19px 4px}
 .tform{grid-column:2;grid-row:1;padding:10px 16px 6px;gap:5px}.tf2>div{gap:1px}.tf2 input,.tf2 .pkb{height:36px;min-height:0}.tform>.ghost,.tform>.big{min-height:0;padding:7px}.ttl{flex-wrap:nowrap;white-space:nowrap;justify-content:space-between;gap:0}.ttl b{font-size:11.5px}.ttl b:not(:first-child){display:none}.tcont p:not(.ts){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tform details summary{min-height:24px}.tlk{min-height:30px;padding:2px 3px;font-size:12px}.ttl .tlk{font-size:11.5px;letter-spacing:-.06em}.tform .tcont .big{padding:8px 26px;font-size:16px}.tform h2{font-size:14px}
 .tcont{gap:4px;padding-bottom:8px}.tcont p{font-size:12px}.tcont .ts{font-size:14px}.tcont .row{gap:6px;margin:0}.tcont button{min-height:0;padding:6px 9px;font-size:12.5px;box-shadow:none;white-space:nowrap}
 }
@@ -831,7 +831,7 @@ nav.bn button{font-size:12px;padding:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(orientation:landscape) and (max-height:420px){.prv .fc .fp,.prv .fc .fp .face{width:22px;height:22px}.prv .fc b{font-size:9px;line-height:1.1}.prv .fc .fr{font-size:8.5px}.prv .fc .rk{font-size:9px}.prv .fc{gap:0;padding:0}.prv .fc .md{width:13px;height:13px;font-size:8px}}
 /* what gives way on narrow, on very low and on upright screens */
-@media(orientation:landscape) and (max-width:740px){.hs .rlb{display:none}.vtabs button{padding:4px 9px;font-size:14px}.scards .cc{zoom:.74}.scards .big{padding:4px 8px;font-size:12px}.sitem{gap:5px}.s2r .sitem .big{padding:4px 6px;font-size:12px}.prf button,.prf .big{padding:6px 11px;font-size:13px;white-space:nowrap}.prf .ofv{padding:0;font-size:11.5px}.prf .ofv span{display:none}.cvh h2{font-size:14px!important}.title h1{font-size:42px}.tform{padding-inline:10px}.tf2 label{font-size:11.5px;letter-spacing:-.04em}.tf2 input,.tf2 .pkb{padding-inline:6px;font-size:16px}.pfn{font-size:11px;letter-spacing:-.03em;white-space:nowrap}.ttl{flex-wrap:wrap;justify-content:flex-start;gap:0 4px}.ttl b:not(:first-child){display:block}.ttl .tlk{min-height:22px}}
+@media(orientation:landscape) and (max-width:740px){.hs .rlb{display:none}.vtabs button{padding:4px 9px;font-size:14px}.scards .cc{zoom:.74}.scards .big{padding:4px 8px;font-size:12px}.sitem{gap:5px}.s2r .sitem .big{padding:4px 6px;font-size:12px}.prf button,.prf .big{padding:6px 11px;font-size:13px;white-space:nowrap}.prf .ofv{padding:0;font-size:11.5px}.prf .ofv span{display:none}.cvh h2{font-size:14px!important}.title h1{font-size:40px}.tform{padding-inline:10px}.tf2 label{font-size:11.5px;letter-spacing:-.04em}.tf2 input,.tf2 .pkb{padding-inline:6px;font-size:16px}.pfn{font-size:11px;letter-spacing:-.03em;white-space:nowrap}.ttl{flex-wrap:wrap;justify-content:flex-start;gap:0 4px}.ttl b:not(:first-child){display:block}.ttl .tlk{min-height:22px}}
 @media(orientation:landscape) and (max-height:340px){.prv .fc .fp,.prv .fc .fp .face{width:20px;height:20px}.prv .fc b{font-size:10px}.fin .res.win h2,.res h2{font-size:26px}.mcenter{padding-top:40px}.res{padding:6px}.res p{margin:2px 0;font-size:14px}.mvp{margin:2px 0}.tform h2,.tcont p:not(.ts,.tno){display:none}.tform{gap:3px;padding-block:6px 2px}.tform .tcont .big{padding:5px 22px}.tcont{padding-bottom:5px;gap:2px}.tlk{min-height:26px}.tf2 input,.tf2 .pkb{height:32px}}
 @media(orientation:portrait){.tourp .bracket li{padding:4px 2px}.tourp .bracket li span{font-size:12px;letter-spacing:-.08em}.tourp .vs small{font-size:12px;letter-spacing:-.06em}.ord:not(.prv) .otitle>b{font-size:12.5px;letter-spacing:-.07em}.prf .ofv{font-size:11.5px;letter-spacing:-.05em}.vhd:has(.pgr) .vtabs button{padding-inline:5px;font-size:13.5px;letter-spacing:-.06em}.prv .fc .fp,.prv .fc .fp .face{width:28px;height:28px}.prv .fc b{font-size:11px;line-height:1}.tourp .vs{grid-template-columns:minmax(0,1fr);gap:2px}.scards .cc{zoom:.68!important}.scards .big{font-size:12px;padding:6px 8px}}
 /* 自動プレイ: --vh is the height left above its strip at the bottom */
@@ -916,7 +916,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:landscape) and (max-width:900px) and (max-height:600px){.fpk{grid-template-columns:repeat(3,minmax(0,1fr))}.fpr .pkb{width:8.4em}}
 @media(orientation:landscape) and (max-width:740px){.fpr .pkb{width:7.4em}.fpn small{letter-spacing:-.05em}.sd.sd{font-size:11.5px;letter-spacing:-.06em}.upi{gap:0 5px}.upi b{font-size:12px;letter-spacing:-.04em;white-space:nowrap}.upi span{padding:3px 6px 5px;font-size:12px}}
 .tlist.nar .ptile .fp :is(.fr,.rk){font-size:10px;line-height:13px;padding:0 2px}.tlist.nar .ptile :is(.fp .md,.tgn){top:15px;width:14px;height:14px}
-@media(orientation:landscape) and (max-height:600px) and (max-width:900px){.pfn{font-size:11px;letter-spacing:-.03em;white-space:nowrap}.tform .tcont .big{padding-inline:16px}.tcont .row{flex-wrap:nowrap}.title h1{font-size:46px;white-space:nowrap}}@media(orientation:landscape) and (max-width:740px){.title h1{font-size:42px}}
+@media(orientation:landscape) and (max-height:600px) and (max-width:900px){.pfn{font-size:11px;letter-spacing:-.03em;white-space:nowrap}.tform .tcont .big{padding-inline:16px}.tcont .row{flex-wrap:nowrap}.title h1{font-size:46px;white-space:nowrap}}@media(orientation:landscape) and (max-width:740px){.title h1{font-size:40px}}
 .ptile small:has(.tsk i:nth-child(4)){letter-spacing:-.5px}.tsk:has(i:nth-child(4)){gap:1px;margin-left:1px}.tsk:has(i:nth-child(4)) i{width:4px;height:4px;margin:0}
 /* the new players: four in a row, every word in full */
 .frg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}.box.fresh .frg{grid-row:4;min-height:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start}
@@ -932,7 +932,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:landscape){.tside .sta{grid-template-columns:minmax(0,1fr) 18px 27px;gap:3px 2px;padding:2px}.tside .sta>span{font-size:11.5px;letter-spacing:-.07em}.tside .sta .sic{margin-right:1px}.tside .sta em{font-size:15px;letter-spacing:-.04em}.tside .sta small{font-size:9.5px;letter-spacing:-.05em}}
 @media(orientation:landscape) and (max-width:740px){.scs .sic{width:1em;height:1em;margin:0}.scs small{letter-spacing:-.13em!important}}
 @media(orientation:landscape) and (max-height:340px){.tdet{gap:3px}.tdet .ph .fw,.tdet .ph .fw .face{width:28px;height:28px}.phn{gap:0}.phn>b{font-size:15px}.ova small{display:none}.dsm{padding:2px 0}.dsm>span{gap:0}.sta{padding:1px 4px;gap:1px 3px}.stg{gap:1px 4px}.sta .rk{line-height:15px}.sta em{font-size:14px}.sta .sbr{height:4px}.dl2{gap:1px}.tdet .lkb{padding:1px 8px}}
-@media(min-height:601px) and (orientation:landscape){.dpage{grid-template-columns:repeat(auto-fill,102px);gap:10px}.tdet .ph{gap:6px}.phn small{letter-spacing:-.05em}}
+@media(min-height:601px) and (orientation:landscape){.title h1{text-align:center;margin-bottom:34px}.dpage{grid-template-columns:repeat(auto-fill,102px);gap:10px}.tdet .ph{gap:6px}.phn small{letter-spacing:-.05em}}
 @media(orientation:landscape) and (max-width:740px){.ttl .tlk:has(+b){margin-right:60px}.ttl b:not(:first-child){margin-left:0}.pfn.pfn{font-size:10.5px;letter-spacing:-.07em}.tform .tcont .big.big{padding-inline:12px}.tourp .vs small{font-size:12px;letter-spacing:-.06em}.lkt button,.lkk button{font-size:10.5px;letter-spacing:-.09em}}
 </style>
 </head>
@@ -5973,7 +5973,7 @@ function titleView(){
   <path d="M66 268V118H400V268H372L352 146H114L94 268z" fill="#ffffff26"/>${N.map(k=>ln(114+238*k,146,94+278*k,256,1.4,'#ffffffb0')).join('')}${N.slice(0,9).map(k=>ln(114-20*k*1.75,146+110*k*1.75,352+20*k*1.75,146+110*k*1.75,1.4,'#ffffffb0')).join('')}${N.filter((_,i)=>i%2).map(k=>ln(66+48*k,112+34*k,66+28*k,268-12*k,1.4,'#ffffffb0')+ln(400-48*k,112+34*k,400-28*k,268-12*k,1.4,'#ffffffb0')).join('')}
   <path d="M66 270V112H400V270" fill="none" stroke="#0d332440" stroke-width="13"/><path d="M66 268V112H400V268" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
   <g transform="translate(276 134) rotate(-14 38 38) scale(3.300)">${BALLI.replace(/<\/?svg[^>]*>/g,'')}</g>
-  </svg><h1>ピッチの頂へ</h1>
+  </svg><h1>切札サッカー部<small>ピッチの頂へ</small></h1>
   <form class="tform" id="tf">${tcont()}${TS.sv?'<h2>はじめから</h2>':''}<div class="tf2"><div><label for="school">学校名</label><input type="text" id="school" maxlength="12" value="${esc(TS.nm||schoolName())}" required></div><div><label for="pref">都道府県・難易度</label><button class="pkb" type="button" id="pref" data-act="pfo">${prefLb()}</button></div><div><label for="coach">監督名</label><input type="text" id="coach" maxlength="12" value="${esc(TS.cn||coachName())}" autocomplete="off"></div></div><p class="pfn" id="pfn">${prefNote(TS.pf)}</p>
   <button class="${TS.sv?'ghost':'big'}" type="submit" ${TS.st==='load'?'disabled':''}>監督に就任する</button>${tools()}<div class="tfin">${HELP}${window.GVER?`<small class="gver">${esc(window.GVER)} の版</small>`:''}</div></form></div>`;
 }
